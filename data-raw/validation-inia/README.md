@@ -42,9 +42,9 @@ Los Niches and INIA-154 Monte Flor-Tucapel.
 
 ```sh
 # once, in ~/.Renviron (outside the repository):  INIA_API_KEY=...
-Rscript data-raw/validation-inia/01-stations.R
-Rscript data-raw/validation-inia/02-download.R
-Rscript data-raw/validation-inia/03-validate.R
+LC_ALL=C.UTF-8 Rscript data-raw/validation-inia/01-stations.R
+LC_ALL=C.UTF-8 Rscript data-raw/validation-inia/02-download.R
+LC_ALL=C.UTF-8 Rscript data-raw/validation-inia/03-validate.R
 ```
 
 The access is valid until 31 December 2026. During the first month INIA

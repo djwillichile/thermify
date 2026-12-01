@@ -9,6 +9,11 @@
 # Data: Red Agrometeorologica de INIA, www.agrometeorologia.cl
 
 source("data-raw/validation-inia/inia-api.R")
+# Station names have accents and the labels an en dash: in a non-UTF-8
+# locale (e.g. LANG=C) write.csv() would corrupt them.
+if (!isTRUE(l10n_info()[["UTF-8"]])) {
+  stop("Run in a UTF-8 locale, e.g. LC_ALL=C.UTF-8 Rscript ...")
+}
 out_dir <- "data-raw/validation-inia/results"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 

@@ -32,7 +32,7 @@ to <- as.Date(Sys.getenv("INIA_TO", "2026-04-30"))
 pause <- as.numeric(Sys.getenv("INIA_PAUSE", "2"))
 
 stations <- utils::read.csv("data-raw/validation-inia/results/inia-stations.csv",
-                            encoding = "UTF-8")
+                            fileEncoding = "UTF-8")
 
 month_starts <- function(a, b) {
   seq(as.Date(format(a, "%Y-%m-01")), b, by = "month")

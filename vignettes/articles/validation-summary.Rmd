@@ -1,0 +1,100 @@
+---
+title: "Validation across networks: summary"
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", echo = FALSE,
+                      fig.width = 9, fig.height = 7, dpi = 96,
+                      out.width = "100%")
+options(knitr.kable.NA = "-")
+source("validation-helpers.R")
+nets <- list(ceaza = val_read("ceaza"), inia = val_read("inia"))
+```
+
+thermify has been validated against **observed hourly air temperature** in
+two regions of Chile with contrasting climates. Each validation has its own
+article, with the data, the stations, the figures station by station and
+the interpretation for that region:
+
+* [CEAZA-Met network](validation-ceaza.html): semi-arid north-central
+  Chile;
+* [INIA agrometeorological network](validation-inia.html): coastal secano
+  and central valley of the Maule region.
+
+This page puts the two side by side. Both follow the protocol of
+`vignette("validation")`, which also gives the practical guidance for
+choosing a method. Data sources and their citations are given in each
+article.
+
+## Networks
+
+```{r networks}
+val_networks_table(
+  nets,
+  region = c(ceaza = "Coquimbo and Atacama", inia = "Maule"),
+  period = c(ceaza = "2004-2025", inia = "2009-2025"))
+```
+
+## From daily extremes
+
+Relative bias of the season total, pooled over the stations of each
+network, for every method:
+
+```{r daily}
+val_compare_table(nets, "daily")
+```
+
+* **Consistent in both regions**: the Linvill reconstruction is the best
+  method for chill portions and Utah units, and the sine underestimates
+  them; the modified average overestimates degree-days the most.
+* **Depends on the climate**: the bias of the daily degree-day methods (all
+  overestimate in the north; the averaging method is nearly unbiased in
+  Maule), and the bias of chilling hours with the Linvill reconstruction
+  (+1 % in the north, +10 % in Maule).
+
+## Three levels of information
+
+Relative bias with the default method of each index, from the station's
+daily extremes, from its monthly climatology and from the WorldClim 2.1
+30" cell:
+
+```{r levels}
+val_compare_plot(nets)
+```
+
+* **Monthly climatologies** change the sign of the chilling-hour bias
+  between regions (about -25 % in the north, +34 % in Maule). Chill
+  portions and degree-days are much less affected.
+* **WorldClim cells** give large errors for chill in the mountainous north
+  (+43 to +99 % with the Linvill reconstruction) and moderate ones in the
+  gentler terrain of Maule (+12 to +25 %). In the north the error depends
+  strongly on elevation; in Maule WorldClim gives the regional level but
+  does not rank nearby stations.
+
+## Monthly climatologies and WorldClim, all methods
+
+<details>
+<summary>Monthly climatology of each station</summary>
+
+```{r monthly}
+val_compare_table(nets, "monthly")
+```
+
+</details>
+
+<details>
+<summary>WorldClim 2.1 cell of each station</summary>
+
+```{r gridded}
+val_compare_table(nets, "gridded")
+```
+
+</details>
+
+## What is not covered yet
+
+Both networks are in Chile, between 29 and 36 degrees S, and below 2,600 m.
+Humid and cold climates, the south of Chile, the high Andes and the
+northern hemisphere have not been validated. Validations in other
+regions are welcome:
+[How to validate thermify with your own stations](validate-your-data.html).

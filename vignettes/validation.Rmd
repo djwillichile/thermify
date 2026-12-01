@@ -38,7 +38,9 @@ regions of Chile:
   central-south (108 heat and 121 chill seasons, 116-548 m):
   [INIA validation](https://djwillichile.github.io/thermify/articles/validation-inia.html).
 
-Relative bias of the season total from daily extremes (north / Maule):
+Relative bias of the season total from daily extremes (north / Maule);
+the [summary across networks](https://djwillichile.github.io/thermify/articles/validation-summary.html)
+compares all methods and levels:
 
 | Index | Method | Semi-arid north | Maule |
 |---|---|---|---|

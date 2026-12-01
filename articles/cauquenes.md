@@ -225,7 +225,7 @@ maps
 #>   ch_hourly                [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cu_utah                  [chill units]  season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cp_dynamic               [portions]     season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
-#> files in: /tmp/Rtmp7jaQOL/cauquenes-rasters
+#> files in: /tmp/RtmpAazBFz/cauquenes-rasters
 ```
 
 Spatial summary of the seasonal totals over the province:
@@ -323,5 +323,8 @@ round(rbind(gdd_sine_minus_average = summary(valid(d_gdd)),
 - Two modelling layers (monthly to daily, daily to hourly) add
   uncertainty, especially to the non-linear chill indices.
 - The tutorial checks computation and quantifies method differences; it
-  does not validate any method against observations (see
-  [`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md)).
+  does not validate any method against observations. Seven stations of
+  the INIA validation lie in the province of Cauquenes; see
+  [`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md)
+  and the [INIA
+  validation](https://djwillichile.github.io/thermify/articles/validation-inia.html).

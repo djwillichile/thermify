@@ -13,7 +13,8 @@ validation](https://djwillichile.github.io/thermify/articles/validation-ceaza.md
 and the Maule region ([INIA
 validation](https://djwillichile.github.io/thermify/articles/validation-inia.md)).
 Validations in other climates are very welcome: see the [call for
-validations](https://github.com/djwillichile/thermify/issues) on GitHub.
+validations](https://github.com/djwillichile/thermify/issues/59) on
+GitHub.
 
 ## What the validation measures
 
@@ -298,7 +299,7 @@ which assesses them by leaving one station out at a time.
 
 Validations in other climates are the most useful contribution to
 thermify. To share yours, open an issue or comment on the [call for
-validations](https://github.com/djwillichile/thermify/issues) with:
+validations](https://github.com/djwillichile/thermify/issues/59) with:
 
 1.  the stations (name, coordinates, elevation, period, data source and
     its citation);

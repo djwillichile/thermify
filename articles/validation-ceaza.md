@@ -136,8 +136,8 @@ their relative errors are large even when the absolute errors are small.
 
 ![](validation-ceaza_files/figure-html/elevation-1.png)
 
-Each point is one station (Linvill reconstruction); values above 200 %
-are drawn at 200 %.
+Each point is one station: the bias of the WorldClim cell (Linvill
+reconstruction); values above 200 % are drawn at 200 %.
 
 ## Ensembles
 

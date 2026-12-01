@@ -106,8 +106,10 @@ thermify_rast(
   Chilling-hours methods: `"hourly"` (the default; counted on observed
   or reconstructed hourly temperatures), and/or `"sine"`, `"triangle"`
   (analytical estimates from daily extremes). The default was `"sine"`
-  before thermify 0.5.0; validation against observed hourly records
-  showed that the hourly count is much less biased.
+  before thermify 0.5.0. Against observed hourly records, the hourly
+  count (Linvill reconstruction) was within 1 % in the semi-arid north
+  (sine -9 %) and +10 % in the Maule region (sine -7 %); see
+  [`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md).
 
 - ch_lower, ch_upper:
 

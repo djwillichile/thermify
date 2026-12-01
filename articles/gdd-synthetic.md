@@ -13,8 +13,15 @@
 > found daily cycles more skewed than the generator below assumes: with
 > long cool nights the daily mid-range is about 0.9 degrees C above the
 > true daily mean, so every daily method overestimated degree-days and
-> the averaging method was the closest. Read the ranking of methods on
-> this page as specific to the synthetic diurnal shape.
+> the averaging method was the closest. The second validation, with 12
+> INIA stations in the Maule region where the synthetic sites lie
+> ([article](https://djwillichile.github.io/thermify/articles/validation-inia.md)),
+> partly agrees with this page: the averaging method was nearly unbiased
+> (-1.5 %) and the triangles close (+3.6 %). Read the ranking of methods
+> on this page as specific to the synthetic diurnal shape; the [summary
+> across
+> networks](https://djwillichile.github.io/thermify/articles/validation-summary.md)
+> compares both regions.
 
 ## Question
 

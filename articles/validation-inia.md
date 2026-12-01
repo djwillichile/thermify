@@ -131,12 +131,12 @@ Chanco – INIA (-8 to -12 %).
 
 ![](validation-inia_files/figure-html/elevation-1.png)
 
-Each point is one station (Linvill reconstruction). For chilling hours
-the bias ranges from -17 % (Lomas – INIA) to +37 % (San Jorge Los Niches
-– INIA), and the three highest stations (221-548 m) are among the most
-overestimated (+23 to +37 %). For chill portions WorldClim overestimates
-at every station, from +3 % at Santa Amada – INIA to +22 % at Santa
-Sofía – INIA.
+Each point is one station: the bias of the WorldClim cell (Linvill
+reconstruction). For chilling hours the bias ranges from -17 % (Lomas –
+INIA) to +37 % (San Jorge Los Niches – INIA), and the three highest
+stations (221-548 m) are among the most overestimated (+23 to +37 %).
+For chill portions WorldClim overestimates at every station, from +3 %
+at Santa Amada – INIA to +22 % at Santa Sofía – INIA.
 
 ## Ensembles
 

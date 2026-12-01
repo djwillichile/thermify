@@ -11,15 +11,31 @@ library(thermify)
 `thermify` separates the stages of a thermal-index workflow so that each
 can be tested and replaced independently:
 
-    monthly normals --densify_monthly()--> daily Tmin/Tmax --hourly_temperatures()--> hourly T
-                                                |                                        |
-                           degree_days(), chill_hours()        degree_hours(), chill_hours_hourly(),
-                                                |              chill_units(), chill_portions()
-                                                +------------------+---------------------+
-                                                                   |
-                                        season_days() / aggregation (thermify(), thermify_rast())
-                                                                   |
-                                                   data frames, GeoTIFF, NetCDF, provenance
+![Diagram of the thermify pipeline: monthly normals are densified to
+daily minimum and maximum temperatures, which are reconstructed to
+hourly temperature; indices are computed from daily extremes or from
+hourly temperature, then aggregated by season and written as data
+frames, GeoTIFF or NetCDF with provenance.](architecture.svg)
+
+1.  **Monthly normals** (12 values per site, or a 12-layer `SpatRaster`)
+    become daily minimum and maximum temperatures with
+    [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md).
+2.  **Daily extremes**, observed or densified, give the daily indices
+    ([`degree_days()`](https://djwillichile.github.io/thermify/reference/degree_days.md),
+    [`chill_hours()`](https://djwillichile.github.io/thermify/reference/chill_hours.md))
+    and are reconstructed to hourly temperature with
+    [`hourly_temperatures()`](https://djwillichile.github.io/thermify/reference/hourly_temperatures.md).
+3.  **Hourly temperature**, observed or reconstructed, gives the hourly
+    indices
+    ([`degree_hours()`](https://djwillichile.github.io/thermify/reference/degree_hours.md),
+    [`chill_hours_hourly()`](https://djwillichile.github.io/thermify/reference/chill_hours_hourly.md),
+    [`chill_units()`](https://djwillichile.github.io/thermify/reference/chill_units.md),
+    [`chill_portions()`](https://djwillichile.github.io/thermify/reference/chill_portions.md)).
+4.  **Seasons and aggregation**
+    ([`season_days()`](https://djwillichile.github.io/thermify/reference/season_days.md),
+    [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md),
+    [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md))
+    produce data frames, GeoTIFF or NetCDF files, with their provenance.
 
 Scientific functions never read or write files;
 [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)

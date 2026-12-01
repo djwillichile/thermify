@@ -91,15 +91,28 @@
 </h2>
 <p><code>thermify</code> separates the stages of a thermal-index
 workflow so that each can be tested and replaced independently:</p>
-<pre><code>monthly normals --densify_monthly()--&gt; daily Tmin/Tmax --hourly_temperatures()--&gt; hourly T
-                                            |                                        |
-                       degree_days(), chill_hours()        degree_hours(), chill_hours_hourly(),
-                                            |              chill_units(), chill_portions()
-                                            +------------------+---------------------+
-                                                               |
-                                    season_days() / aggregation (thermify(), thermify_rast())
-                                                               |
-                                               data frames, GeoTIFF, NetCDF, provenance</code></pre>
+<p><img src="architecture.svg" class="r-plt" alt="Diagram of the thermify pipeline: monthly normals are densified to daily minimum and maximum temperatures, which are reconstructed to hourly temperature; indices are computed from daily extremes or from hourly temperature, then aggregated by season and written as data frames, GeoTIFF or NetCDF with provenance." width="100%" style="max-width: 560px; display: block; margin: auto;"></p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Monthly normals</strong> (12 values per site, or a 12-layer
+<code>SpatRaster</code>) become daily minimum and maximum temperatures
+with <code><a href="../reference/densify_monthly.html">densify_monthly()</a></code>.</li>
+<li>
+<strong>Daily extremes</strong>, observed or densified, give the
+daily indices (<code><a href="../reference/degree_days.html">degree_days()</a></code>, <code><a href="../reference/chill_hours.html">chill_hours()</a></code>)
+and are reconstructed to hourly temperature with
+<code><a href="../reference/hourly_temperatures.html">hourly_temperatures()</a></code>.</li>
+<li>
+<strong>Hourly temperature</strong>, observed or reconstructed,
+gives the hourly indices (<code><a href="../reference/degree_hours.html">degree_hours()</a></code>,
+<code><a href="../reference/chill_hours_hourly.html">chill_hours_hourly()</a></code>, <code><a href="../reference/chill_units.html">chill_units()</a></code>,
+<code><a href="../reference/chill_portions.html">chill_portions()</a></code>).</li>
+<li>
+<strong>Seasons and aggregation</strong>
+(<code><a href="../reference/season_days.html">season_days()</a></code>, <code><a href="../reference/thermify.html">thermify()</a></code>,
+<code><a href="../reference/thermify_rast.html">thermify_rast()</a></code>) produce data frames, GeoTIFF or NetCDF
+files, with their provenance.</li>
+</ol>
 <p>Scientific functions never read or write files;
 <code><a href="../reference/thermify.html">thermify()</a></code> and <code><a href="../reference/thermify_rast.html">thermify_rast()</a></code> orchestrate
 them.</p>
@@ -111,7 +124,7 @@ them.</p>
 functions take <code>tmin</code> and <code>tmax</code>; hourly functions
 take <code>temperature</code>; monthly workflows are selected with
 <code>input = "monthly"</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tmin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">9</span>, <span class="fl">12</span><span class="op">)</span></span>
 <span><span class="va">tmax</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">14</span>, <span class="fl">19</span>, <span class="fl">25</span>, <span class="fl">31</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/degree_days.html">degree_days</a></span><span class="op">(</span><span class="va">tmin</span>, <span class="va">tmax</span>, method <span class="op">=</span> <span class="st">"average"</span>, base <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -124,7 +137,7 @@ take <code>temperature</code>; monthly workflows are selected with
 <div class="section level2">
 <h2 id="monthly-climatology-for-one-site">Monthly climatology for one site<a class="anchor" aria-label="anchor" href="#monthly-climatology-for-one-site"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tmin_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">11.4</span>, <span class="fl">11.1</span>, <span class="fl">9.2</span>, <span class="fl">6.8</span>, <span class="fl">5.3</span>, <span class="fl">3.9</span>, <span class="fl">3.1</span>, <span class="fl">3.6</span>, <span class="fl">4.6</span>, <span class="fl">6.3</span>, <span class="fl">8.4</span>, <span class="fl">10.3</span><span class="op">)</span></span>
 <span><span class="va">tmax_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">29.6</span>, <span class="fl">29.2</span>, <span class="fl">26.5</span>, <span class="fl">21.9</span>, <span class="fl">17.2</span>, <span class="fl">13.9</span>, <span class="fl">13.6</span>, <span class="fl">15.3</span>, <span class="fl">17.9</span>, <span class="fl">21.2</span>,</span>
 <span>            <span class="fl">24.9</span>, <span class="fl">28.2</span><span class="op">)</span></span>
@@ -151,7 +164,7 @@ take <code>temperature</code>; monthly workflows are selected with
 <span><span class="co">#&gt;           cp_dynamic      season   81.8    portions</span></span></code></pre></div>
 <p>The <code>daily</code>, <code>hourly</code> and <code>summary</code>
 elements are ordinary data frames:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">daily</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">date</span>, <span class="fu"><a href="https://rdrr.io/r/base/cumsum.html" class="external-link">cumsum</a></span><span class="op">(</span><span class="va">gdd_single_sine_b10</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"l"</span>,</span>
 <span>                     ylab <span class="op">=</span> <span class="st">"Cumulative GDD base 10 (degC day)"</span>, xlab <span class="op">=</span> <span class="st">""</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="thermify_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="672"></p>
@@ -165,7 +178,7 @@ reference 365-day year, not observations of 2023.</p>
 and returns the first date on which a requirement is reached, for
 example a degree-day target or a cultivar’s chill requirement. With
 observed daily data for a season:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2022-09-01"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2023-04-30"</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"day"</span><span class="op">)</span></span>
 <span><span class="va">doy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="va">dates</span>, <span class="st">"%j"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">tmax</span> <span class="op">&lt;-</span> <span class="fl">22</span> <span class="op">+</span> <span class="fl">8</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">*</span> <span class="op">(</span><span class="va">doy</span> <span class="op">-</span> <span class="fl">15</span><span class="op">)</span> <span class="op">/</span> <span class="fl">365</span><span class="op">)</span></span>

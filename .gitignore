@@ -12,3 +12,8 @@ examples/cauquenes/output/rasters/*.nc
 examples/cauquenes/output/rasters/daily_*
 /doc/
 /Meta/
+# Personal credentials (INIA_API_KEY, CEAZA_USER) never enter the repository
+.Renviron
+.env
+# INIA per-season values: kept local until INIA confirms they may be published
+data-raw/validation-inia/results/inia-seasons.csv

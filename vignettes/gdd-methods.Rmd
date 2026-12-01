@@ -110,15 +110,23 @@ the climate, and on the data available (hourly, daily or monthly).
   (+5.4 %) and the Linvill reconstruction (`gdd_methods = "hourly"`,
   +6.0 %, lowest absolute error) are the closest; triangle +7.2 %, sine
   +8.4 %, modified average +12.2 % (base 10 degrees C, heat season).
+* **Observed data, Maule region** (12 INIA stations,
+  [validation article](https://djwillichile.github.io/thermify/articles/validation-inia.html)):
+  the averaging method is nearly unbiased (-1.5 %, lowest absolute error);
+  triangle +3.6 %, Linvill reconstruction +4.4 %, sine +6.5 %, modified
+  average +15.5 %. The mid-range is still above the true mean, but by less
+  than in the north, and the averaging method ignores heat on days whose
+  mid-range is below the base.
 * **Synthetic data** ([article](https://djwillichile.github.io/thermify/articles/gdd-synthetic.html)):
   with a less skewed diurnal cycle the triangle methods and the Linvill
   reconstruction were within about 1 % and the averaging method
-  underestimated. The observed stations contradict this ranking for
-  semi-arid climates, which shows how strongly the answer depends on the
-  diurnal cycle.
+  underestimated. The observed stations contradict this ranking, which
+  shows how strongly the answer depends on the diurnal cycle.
 
-Until the central-south of Chile is validated, use the averaging method or
-the Linvill reconstruction in dry climates with large diurnal ranges, report
+The averaging method had the lowest error in Maule and the second lowest in
+the semi-arid north, so it is a sound general choice; the Linvill
+reconstruction is a good alternative in dry climates with large diurnal
+ranges. Report
 which method was used, and treat differences of a few percent between
 methods as part of the uncertainty. The modified average reproduces a
 published convention (the "86/50" rule for maize) and should not be used as

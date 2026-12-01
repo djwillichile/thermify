@@ -23,10 +23,10 @@ uses the WorldClim 2.1 downscaled CMIP6 projections, read with
 scenarios (SSP2-4.5 and SSP5-8.5) and the period **2041-2060**, against the
 WorldClim 1970-2000 baseline.
 
-> **Read these numbers as changes, not as future values.** The validation
+> **Read these numbers as changes, not as future values.** The validations
 > with observed stations
-> ([CEAZA-Met article](validation-ceaza.html)) showed that WorldClim and
-> monthly climatologies have large errors for chill, so this page reports
+> ([summary across networks](validation-summary.html)) showed that
+> WorldClim and monthly climatologies have large errors for chill, so this page reports
 > the **change** between the future and the baseline of the same data,
 > where much of that error cancels. It also reports the spread between
 > models: a single GCM can be far from the consensus.
@@ -444,8 +444,11 @@ from the projections.
   centred on 2041-2060, not any particular year.
 * **Monthly data in Cauquenes.** The province maps are computed from
   monthly climatologies, which lose day-to-day variability and bias absolute
-  chill values (about -25 % for chilling hours in the validation); changes
-  are less affected but not immune. The station analysis avoids this by
+  chill values. The sign depends on the climate: chilling hours from
+  monthly climatologies were underestimated by about 25 % in the semi-arid
+  north and overestimated by 34 % in the Maule region, which includes
+  Cauquenes; chill portions were less affected (-11 % and +6 %). Changes
+  are less affected than absolute values but not immune. The station analysis avoids this by
   using the observed hourly records, but assumes that day-to-day and
   diurnal variability stay as they are.
 * **Model spread.** The table shows the range of 14 GCMs; some (for
@@ -456,8 +459,10 @@ from the projections.
   measures them from the period of each record, interpolating each model's
   trajectory between 1985 and 2021-2040; this assumes that the model's
   warming is roughly linear over those decades.
-* **Validation.** Chill estimates have been validated only in semi-arid
-  north-central Chile; the central-south is pending.
+* **Validation.** The estimates have been validated against observed hourly
+  records in the semi-arid north (CEAZA-Met) and in the Maule region (INIA,
+  including 7 stations in the province of Cauquenes); see the
+  [summary across networks](validation-summary.html).
 
 ## References
 

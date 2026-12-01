@@ -18,7 +18,7 @@ So far the methods have been validated in two regions of Chile: the
 semi-arid north ([CEAZA-Met validation](validation-ceaza.html)) and the
 Maule region ([INIA validation](validation-inia.html)). Validations in other
 climates are very welcome: see the
-[call for validations](https://github.com/djwillichile/thermify/issues) on
+[call for validations](https://github.com/djwillichile/thermify/issues/59) on
 GitHub.
 
 ## What the validation measures
@@ -230,7 +230,7 @@ assesses them by leaving one station out at a time.
 
 Validations in other climates are the most useful contribution to thermify.
 To share yours, open an issue or comment on the
-[call for validations](https://github.com/djwillichile/thermify/issues) with:
+[call for validations](https://github.com/djwillichile/thermify/issues/59) with:
 
 1. the stations (name, coordinates, elevation, period, data source and its
    citation);

@@ -150,8 +150,11 @@ progress (blocks done, elapsed time and estimated time remaining).
   seasons):
   [results](https://djwillichile.github.io/thermify/articles/validation-inia.html).
   From daily extremes, chill portions and Utah units with the Linvill
-  reconstruction are within 1 %, and degree-days with the averaging method
-  within -1.5 %.
+  reconstruction are within 1 %, and the bias of degree-days with the
+  averaging method is -1.5 %. Chilling hours with the Linvill
+  reconstruction, within 1 % in the north, are overestimated by 10 % here.
+* **Summary across networks**: both validations side by side,
+  [summary](https://djwillichile.github.io/thermify/articles/validation-summary.html).
 
 * About 400 expectations in unit, acceptance (one per
   [user story](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)), integration and error-path tests,
@@ -167,9 +170,12 @@ Computational verification is not empirical validation; see
 
 ## Documentation
 
-Site: <https://djwillichile.github.io/thermify/>. Articles
-cover GDD methods, chill models, the tempify integration, the Cauquenes
-tutorial and the validation protocol.
+Site: <https://djwillichile.github.io/thermify/>. Articles cover GDD
+methods, chill models, the tempify integration, the Cauquenes tutorial, the
+validation protocol and how to validate thermify with your own stations,
+the validations with CEAZA-Met and INIA stations and their summary, a
+comparison of degree-day methods on synthetic temperatures, and the
+projected change of the indices under climate change.
 
 ## Citation
 

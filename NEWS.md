@@ -2,6 +2,10 @@
 
 ## Documentation
 
+* `vignette("thermify")`: the architecture diagram is now a vector figure
+  drawn with R (`data-raw/architecture.R`), laid out vertically so that it
+  reads well on narrow and wide screens, followed by the same steps as a
+  list.
 * New article "Validation with observed hourly temperature: INIA
   agrometeorological network": second empirical validation, at 12 stations
   of the Maule region (108 heat and 121 chill seasons, 2009-2025), with

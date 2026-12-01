@@ -80,8 +80,13 @@ inia_samples <- function(station, from, to, variable = 2002, pause = 2) {
 
 # Hourly means from 15-minute samples. The samples at H:00, H:15, H:30 and
 # H:45 form hour H (the hour is labelled by its start, as in the CEAZA-Met
-# validation). An hour needs at least `min_samples` valid samples.
-inia_hourly <- function(samples, min_samples = 3) {
+# validation). Samples outside `range` (sensor spikes; INIA has not
+# validated every value) are removed before counting and averaging, so a
+# single spike cannot pull an hourly mean into the plausible range. An hour
+# needs at least `min_samples` valid samples.
+inia_hourly <- function(samples, min_samples = 3, range = c(-15, 45)) {
+  v <- samples$value
+  samples$value[!is.na(v) & (v < range[1] | v > range[2])] <- NA
   s <- samples[!is.na(samples$time) & !is.na(samples$value), ]
   if (!nrow(s)) {
     return(data.frame(time = as.POSIXct(character(), tz = "Etc/GMT+4"),

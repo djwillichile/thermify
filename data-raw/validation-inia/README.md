@@ -37,7 +37,7 @@ Los Niches and INIA-154 Monte Flor-Tucapel.
 |---|---|
 | `inia-api.R` | API client; reads the key from `INIA_API_KEY` and never prints it. Aggregates 15-minute samples to hourly means. |
 | `01-stations.R` | Writes the metadata of the authorised stations (`results/inia-stations.csv`). |
-| `02-download.R` | Downloads the 15-minute air temperature one station-month at a time into a local cache, resuming where it stopped, and builds the hourly series. |
+| `02-download.R` | Downloads the 15-minute air temperature one station-month at a time into a local cache, resuming where it stopped (a month cached only in part is downloaded again when a later run asks for more of it), and builds the hourly series. |
 | `03-validate.R` | Runs `validate_station()` (base 10 degrees C, 0-7.2 degrees C chilling interval) with the WorldClim 2.1 30" cell of each station, keeps stations with at least 5 complete heat and chill seasons and writes the results. |
 
 ```sh
@@ -60,8 +60,9 @@ from the registered server.
   valid samples. (Whether each sample is instantaneous or the mean of the
   preceding 15 minutes shifts the hours by at most 15 minutes, which has a
   negligible effect on season totals.)
-- INIA has not validated all values: values outside -15 to 45 degrees C are
-  removed, then gaps of up to 2 hours are filled; days still incomplete
+- INIA has not validated all values: samples outside -15 to 45 degrees C
+  are removed before the hourly means are computed, then gaps of up to 2
+  hours are filled; days still incomplete
   exclude their season (`results/inia-excluded.csv`, `results/inia-quality.csv`).
 - Seasons: heat 1 September - 30 April, chill 1 May - 31 August.
 

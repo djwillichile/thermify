@@ -45,17 +45,32 @@ for (i in seq_len(nrow(stations))) {
   if (is.na(first) || is.na(last) || first > last) next
   months <- month_starts(first, last)
   dir.create(file.path(cache, "raw", st$station), showWarnings = FALSE)
-  todo <- months[!file.exists(file.path(cache, "raw", st$station,
-                                        paste0(format(months, "%Y-%m"),
-                                               ".rds")))]
+  month_file <- function(m0) {
+    file.path(cache, "raw", st$station, paste0(format(m0, "%Y-%m"), ".rds"))
+  }
+  # Last day each month must cover in this run (the end of the month, or
+  # the end of the requested period).
+  month_end <- function(m0) min(seq(m0, by = "month", length.out = 2)[2] - 1,
+                                last)
+  # A cached month is reused only if it covers the requested interval: a
+  # month cached partially (because the period or the record ended within
+  # it) is downloaded again when a later run asks for more of it.
+  covered <- function(m0) {
+    f <- month_file(m0)
+    if (!file.exists(f)) return(FALSE)
+    to <- attr(readRDS(f), "covered_to")
+    !is.null(to) && as.Date(to) >= month_end(m0)
+  }
+  todo <- months[!vapply(seq_along(months), function(j) covered(months[j]),
+                         TRUE)]
   message(sprintf("[%d/%d] %s: %d months, %d to download", i,
                   nrow(stations), st$label, length(months), length(todo)))
   for (k in seq_along(todo)) {
     m0 <- todo[k]
-    m1 <- min(seq(m0, by = "month", length.out = 2)[2] - 1, last)
+    m1 <- month_end(m0)
     x <- inia_samples(st$station, m0, m1, variable = 2002, pause = pause)
-    saveRDS(x, file.path(cache, "raw", st$station,
-                         paste0(format(m0, "%Y-%m"), ".rds")))
+    attr(x, "covered_to") <- format(m1)
+    saveRDS(x, month_file(m0))
     if (k %% 12 == 0) message("    ", format(m0, "%Y-%m"))
   }
   # Hourly means of the whole record.

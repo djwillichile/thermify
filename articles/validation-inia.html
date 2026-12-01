@@ -82,37 +82,45 @@
 
     
     
-<div class="float">
-<img src="../reference/figures/inia-agromet-logo.png" width="320" alt="Red Agrometeorológica de INIA"><div class="figcaption">Red Agrometeorológica de INIA</div>
-</div>
 <p>This page compares thermify estimates with indices computed from
 <strong>observed hourly air temperature</strong> at 12 stations of the
 agrometeorological network of the Instituto de Investigaciones
 Agropecuarias (INIA), in the Maule region of central-south Chile. It is
 the second empirical validation of the package, after the one in the
 semi-arid north (<a href="validation-ceaza.html">CEAZA-Met network</a>),
-and follows the same protocol (<code><a href="../articles/validation.html">vignette("validation")</a></code>).</p>
-<p>Data: Red Agrometeorológica de INIA (1 December 2026).
-Agrometeorología: red agrometeorológica del Instituto de Investigaciones
-Agropecuarias (INIA). Available at: <a href="https://agrometeorologia.cl" class="external-link">www.agrometeorologia.cl</a>. The data
+with the same structure. Both follow the protocol of
+<code><a href="../articles/validation.html">vignette("validation")</a></code>, which also summarises what the two
+validations mean for the choice of a method.</p>
+<div class="section level2">
+<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+</h2>
+<div class="float">
+<img src="../reference/figures/inia-agromet-logo.png" width="320" alt="Red Agrometeorológica de INIA"><div class="figcaption">Red Agrometeorológica de INIA</div>
+</div>
+<p>Red Agrometeorológica de INIA (1 December 2026). Agrometeorología:
+red agrometeorológica del Instituto de Investigaciones Agropecuarias
+(INIA). Available at: <a href="https://agrometeorologia.cl" class="external-link">www.agrometeorologia.cl</a>. The data
 were obtained through the network’s API in a collaboration between INIA
 and Universidad San Sebastián. The 15-minute records are not
 redistributed; this page uses only metrics derived from them. Scripts:
 <code>data-raw/validation-inia/</code>.</p>
+</div>
 <div class="section level2">
 <h2 id="stations-and-design">Stations and design<a class="anchor" aria-label="anchor" href="#stations-and-design"></a>
 </h2>
-<table class="table">
+<details><summary>
+The 12 stations
+</summary><table style="width:100%;" class="table">
 <colgroup>
-<col width="35%">
-<col width="12%">
+<col width="33%">
 <col width="17%">
 <col width="16%">
-<col width="17%">
+<col width="15%">
+<col width="16%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Station</th>
-<th align="left">Province</th>
+<th align="right">Latitude (deg)</th>
 <th align="right">Elevation (m)</th>
 <th align="right">Heat seasons</th>
 <th align="right">Chill seasons</th>
@@ -120,101 +128,100 @@ redistributed; this page uses only metrics derived from them. Scripts:
 <tbody>
 <tr class="odd">
 <td align="left">San Jorge Los Niches – INIA</td>
-<td align="left">Curicó</td>
+<td align="right">-35.09</td>
 <td align="right">310</td>
 <td align="right">6</td>
 <td align="right">5</td>
 </tr>
 <tr class="even">
 <td align="left">San Clemente – INIA</td>
-<td align="left">Talca</td>
+<td align="right">-35.53</td>
 <td align="right">221</td>
 <td align="right">7</td>
 <td align="right">11</td>
 </tr>
 <tr class="odd">
 <td align="left">Chanco – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-35.71</td>
 <td align="right">116</td>
 <td align="right">10</td>
 <td align="right">14</td>
 </tr>
 <tr class="even">
 <td align="left">Sauzal – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-35.72</td>
 <td align="right">164</td>
 <td align="right">11</td>
 <td align="right">13</td>
 </tr>
 <tr class="odd">
 <td align="left">Santa Amada – INIA</td>
-<td align="left">Linares</td>
+<td align="right">-35.76</td>
 <td align="right">150</td>
 <td align="right">5</td>
 <td align="right">9</td>
 </tr>
 <tr class="even">
 <td align="left">Miraflores – INIA</td>
-<td align="left">Linares</td>
+<td align="right">-35.82</td>
 <td align="right">124</td>
 <td align="right">5</td>
 <td align="right">6</td>
 </tr>
 <tr class="odd">
 <td align="left">Lomas – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-35.84</td>
 <td align="right">172</td>
 <td align="right">5</td>
 <td align="right">6</td>
 </tr>
 <tr class="even">
 <td align="left">Cauquenes – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-35.96</td>
 <td align="right">162</td>
 <td align="right">11</td>
 <td align="right">9</td>
 </tr>
 <tr class="odd">
 <td align="left">Santa Sofía – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-35.98</td>
 <td align="right">151</td>
 <td align="right">14</td>
 <td align="right">13</td>
 </tr>
 <tr class="even">
 <td align="left">Coronel de Maule – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-36.06</td>
 <td align="right">172</td>
 <td align="right">13</td>
 <td align="right">12</td>
 </tr>
 <tr class="odd">
 <td align="left">Los Despachos – INIA</td>
-<td align="left">Cauquenes</td>
+<td align="right">-36.06</td>
 <td align="right">167</td>
 <td align="right">13</td>
 <td align="right">13</td>
 </tr>
 <tr class="even">
 <td align="left">Monte Flor-Tucapel – INIA</td>
-<td align="left">Linares</td>
+<td align="right">-36.24</td>
 <td align="right">548</td>
 <td align="right">8</td>
 <td align="right">10</td>
 </tr>
 </tbody>
-</table>
-<ul>
+</table></details><ul>
 <li>12 stations of the coastal secano and central valley of the Maule
-region (provinces of Cauquenes, Linares, Talca and Curicó), latitude
-35.1-36.2 degrees S, elevation 116-548 m. Every station has at least 5
-complete heat and chill seasons.</li>
+region (provinces of Cauquenes, Linares, Talca and Curicó), all with at
+least 5 complete heat and chill seasons, latitude 35.1-36.2 degrees S,
+elevation 116-548 m.</li>
 <li>
 <strong>Reference</strong>: each index computed directly from the
 observed series. INIA records air temperature at 2 m every 15 minutes in
 fixed UTC-4; the four samples of each hour are averaged (at least 3
-valid samples per hour), as in the CEAZA-Met validation, which uses
-hourly means.</li>
+valid samples per hour), so that the reference is an hourly mean, as in
+the CEAZA-Met validation.</li>
 <li>
 <strong>Estimates</strong> at three levels of information:
 <ul>
@@ -243,8 +250,8 @@ value has been validated by INIA.</li>
 <table class="table">
 <caption>Bias and mean absolute error (MAE, in the units of each index)
 of the season total, pooled over 12 stations, with the relative bias of
-the same method at the 30 CEAZA-Met stations. Methods ordered by
-absolute bias within each index.</caption>
+the same method in the other network (CEAZA-Met (north)). Methods
+ordered by absolute bias within each index.</caption>
 <colgroup>
 <col width="30%">
 <col width="18%">
@@ -388,29 +395,17 @@ absolute bias within each index.</caption>
 <li>
 <strong>Chill portions and Utah units: the Linvill reconstruction is
 almost unbiased</strong> (-0.7 % and +0.9 %), and again much better than
-the sine (-5.7 % and -10.1 %). With the CEAZA-Met results, this is the
-most consistent result of both validations.</li>
+the sine (-5.7 % and -10.1 %).</li>
 <li>
 <strong>Degree-days: the averaging method is the closest</strong>
 (-1.5 %, lowest MAE), followed by the triangles (+3.6 %) and the Linvill
 reconstruction (+4.4 %); the sines overestimate by +6.5 % and the
-modified average by +15.5 %. In the north every method
-overestimated.</li>
+modified average by +15.5 %.</li>
 <li>
-<strong>Chilling hours are the least stable index across
-climates</strong>: the Linvill reconstruction overestimates them by
-+10.2 % here (+1.0 % in the north), and the sine underestimates them by
-about 6 % (about 9 % in the north).</li>
+<strong>Chilling hours</strong>: the Linvill reconstruction
+overestimates them by +10.2 %, and the sine underestimates them by about
+6 %.</li>
 </ul>
-<p>Why the averaging method is nearly unbiased here: the daily mid-range
-(T<sub>min</sub> + T<sub>max</sub>) / 2 is still above the true daily
-mean, but by less than in the north (0.4 degrees C on average over the
-heat seasons of these stations, against 0.9 degrees C at Illapel). In
-addition, the averaging method gives no degree-days to a day whose
-mid-range is below the base, even if part of the day was above it; such
-days are frequent in the cooler spring and autumn of the central-south.
-The two effects have opposite signs and largely cancel. This explanation
-is consistent with the data but the two effects were not separated.</p>
 </div>
 <div class="section level2">
 <h2 id="station-by-station">Station by station<a class="anchor" aria-label="anchor" href="#station-by-station"></a>
@@ -429,35 +424,25 @@ Chanco – INIA (-8 to -12 %).</p>
 <p><img src="validation-inia_files/figure-html/levels-1.png" class="r-plt" alt="" width="100%"></p>
 <ul>
 <li>
-<strong>Monthly climatologies overestimate chilling hours
-here</strong> (+34 % with Linvill, +10 % with the sine), while they
-underestimated them by about a quarter in the north. A densified
-climatology has no day-to-day variability. In Maule the mean winter
-night falls inside the 0-7.2 degrees C window, and the real variability
-(frosts below 0 degrees C, cloudy nights above 7.2 degrees C) moves
-hours out of it; in the north the mean night is above the window and the
-variability moves hours into it. This interpretation is not tested here.
-Utah units show the same sign (+25 % with Linvill); chill portions (+6
-%) and degree-days (-2 %) are much less affected.</li>
+<strong>Monthly climatologies overestimate chilling hours</strong>
+(+34 % with Linvill, +10 % with the sine) and Utah units (+25 % with
+Linvill); chill portions (+6 %) and degree-days (-2 %) are much less
+affected.</li>
 <li>
-<strong>WorldClim cells perform far better than in the
-north</strong>: degree-days -5 to -10 % (except the modified average, +1
-%), chilling hours -5 to +12 %, chill portions +6 to +13 % and Utah
-units +12 to +25 %, against +28 to +99 % for chill at the CEAZA-Met
-stations. The terrain here is gentler than the valleys and slopes of the
-north. Even so, WorldClim does not rank the stations: the correlation
-between its chill portions and the observed seasons, pooled over
-stations, is negative (r = -0.4). It gives the right regional level but
-not the differences between nearby sites.</li>
+<strong>WorldClim cells give moderate errors</strong>: degree-days
+-5 to -10 % (except the modified average, +1 %), chilling hours -5 to
++12 %, chill portions +6 to +13 % and Utah units +12 to +25 %. Even so,
+WorldClim does not rank the stations: the correlation between its chill
+portions and the observed seasons, pooled over stations, is negative (r
+= -0.4).</li>
 </ul>
-<p><img src="validation-inia_files/figure-html/gridded-cp-1.png" class="r-plt" alt="" width="100%"></p>
-<p>Each point is one station. WorldClim overestimates chill portions at
-every station, from +3 % at Santa Amada – INIA to +22 % at Santa Sofía –
-INIA. The three highest stations (221-548 m) lie between +5 and +6 %;
-below 175 m the bias ranges from +3 to +22 %, with no clear relation to
-elevation. The reference periods also differ (1970-2000 normals against
-seasons of 2009-2025, a period of warming), and that effect is not
-separated.</p>
+<p><img src="validation-inia_files/figure-html/elevation-1.png" class="r-plt" alt="" width="100%"></p>
+<p>Each point is one station (Linvill reconstruction). For chilling
+hours the bias ranges from -17 % (Lomas – INIA) to +37 % (San Jorge Los
+Niches – INIA), and the three highest stations (221-548 m) are among the
+most overestimated (+23 to +37 %). For chill portions WorldClim
+overestimates at every station, from +3 % at Santa Amada – INIA to +22 %
+at Santa Sofía – INIA.</p>
 </div>
 <div class="section level2">
 <h2 id="ensembles">Ensembles<a class="anchor" aria-label="anchor" href="#ensembles"></a>
@@ -524,31 +509,35 @@ day). Akaike weights put the whole weight on the averaging method.</p>
 </table>
 </div>
 <div class="section level2">
-<h2 id="what-this-means-in-practice">What this means in practice<a class="anchor" aria-label="anchor" href="#what-this-means-in-practice"></a>
+<h2 id="interpretation">Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>
 </h2>
-<p>Taking both validations together:</p>
 <ul>
 <li>
-<strong>Chill portions and Utah units from daily extremes</strong>:
-use the Linvill reconstruction (<code>hourly_method = "linvill"</code>,
-the default). Its bias was within ±10 % in both regions, and within ±1 %
+<strong>Why the averaging method is nearly unbiased here.</strong>
+The daily mid-range (T<sub>min</sub> + T<sub>max</sub>) / 2 is still
+above the true daily mean, but by less than in the north (0.4 degrees C
+on average over the heat seasons of these stations, against 0.9 degrees
+C at Illapel). In addition, the averaging method gives no degree-days to
+a day whose mid-range is below the base, even if part of the day was
+above it; such days are frequent in the cooler spring and autumn of the
+central-south. The two effects have opposite signs and largely cancel.
+This explanation is consistent with the data, but the two effects were
+not separated.</li>
+<li>
+<strong>Why monthly climatologies overestimate chilling hours
+here</strong>, while they underestimated them in the north. A densified
+climatology has no day-to-day variability. In Maule the mean winter
+night falls inside the 0-7.2 degrees C window, and the real variability
+(frosts below 0 degrees C, cloudy nights above 7.2 degrees C) moves
+hours out of it; in the north the mean night is above the window and the
+variability moves hours into it. This interpretation is not tested
 here.</li>
 <li>
-<strong>Degree-days from daily extremes</strong>: the averaging
-method is the best general choice (lowest error here, second to the
-Linvill reconstruction in the north); expect from about -2 %
-(central-south) to +5 % (semi-arid north). Avoid the modified average
-except to reproduce a published convention.</li>
-<li>
-<strong>Chilling hours</strong>: prefer chill portions where
-possible. Chilling hours depend on a fixed 0-7.2 degrees C window, and
-small shifts of the diurnal curve change the count: with the Linvill
-reconstruction their bias changed by about 9 points (daily extremes) and
-60 points (monthly climatologies) between the two regions.</li>
-<li>
-<strong>Monthly climatologies and WorldClim</strong>: useful for
-regional levels, not for differences between nearby sites; report chill
-from them as approximate.</li>
+<strong>WorldClim in gentle terrain.</strong> Its errors are far
+smaller than in the valleys and slopes of the north, but it gives the
+regional level, not the differences between nearby sites. The reference
+periods also differ (1970-2000 normals against seasons of 2009-2025, a
+period of warming), and that effect is not separated.</li>
 </ul>
 </div>
 <div class="section level2">

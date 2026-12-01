@@ -181,6 +181,38 @@ Maule; WorldClim cells give large, elevation-dependent errors in the
 mountainous north and much smaller ones in Maule.</p>
 </div>
 <div class="section level2">
+<h2 id="choosing-a-method-what-the-two-validations-suggest">Choosing a method: what the two validations suggest<a class="anchor" aria-label="anchor" href="#choosing-a-method-what-the-two-validations-suggest"></a>
+</h2>
+<ul>
+<li>
+<strong>Chill portions and Utah units from daily extremes</strong>:
+use the Linvill reconstruction (<code>hourly_method = "linvill"</code>,
+the default). Its bias was within ±10 % in both regions, and within ±1 %
+in Maule; the sine underestimates, by up to 44 % for Utah units in the
+north.</li>
+<li>
+<strong>Degree-days from daily extremes</strong>: the averaging
+method is the best general choice (lowest error in Maule, second to the
+Linvill reconstruction in the north); expect from about -2 % (Maule) to
++5 % (semi-arid north). Avoid the modified average except to reproduce a
+published convention.</li>
+<li>
+<strong>Chilling hours</strong>: prefer chill portions where
+possible. Chilling hours depend on a fixed 0-7.2 degrees C window, and
+small shifts of the diurnal curve change the count: with the Linvill
+reconstruction their bias changed by about 9 points (daily extremes) and
+60 points (monthly climatologies) between the two regions.
+<code><a href="../reference/thermify.html">thermify()</a></code> and <code><a href="../reference/thermify_rast.html">thermify_rast()</a></code> count them on
+the hourly reconstruction by default
+(<code>ch_methods = "hourly"</code>).</li>
+<li>
+<strong>Monthly climatologies and WorldClim</strong>: useful for
+regional levels, not for differences between nearby sites; report chill
+from them as approximate, and treat WorldClim in mountainous terrain
+with great caution.</li>
+</ul>
+</div>
+<div class="section level2">
 <h2 id="verification-summary">Verification summary<a class="anchor" aria-label="anchor" href="#verification-summary"></a>
 </h2>
 <table class="table">

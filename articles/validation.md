@@ -46,6 +46,32 @@ underestimate chilling hours in the north and overestimate them in
 Maule; WorldClim cells give large, elevation-dependent errors in the
 mountainous north and much smaller ones in Maule.
 
+## Choosing a method: what the two validations suggest
+
+- **Chill portions and Utah units from daily extremes**: use the Linvill
+  reconstruction (`hourly_method = "linvill"`, the default). Its bias
+  was within ±10 % in both regions, and within ±1 % in Maule; the sine
+  underestimates, by up to 44 % for Utah units in the north.
+- **Degree-days from daily extremes**: the averaging method is the best
+  general choice (lowest error in Maule, second to the Linvill
+  reconstruction in the north); expect from about -2 % (Maule) to +5 %
+  (semi-arid north). Avoid the modified average except to reproduce a
+  published convention.
+- **Chilling hours**: prefer chill portions where possible. Chilling
+  hours depend on a fixed 0-7.2 degrees C window, and small shifts of
+  the diurnal curve change the count: with the Linvill reconstruction
+  their bias changed by about 9 points (daily extremes) and 60 points
+  (monthly climatologies) between the two regions.
+  [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
+  and
+  [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
+  count them on the hourly reconstruction by default
+  (`ch_methods = "hourly"`).
+- **Monthly climatologies and WorldClim**: useful for regional levels,
+  not for differences between nearby sites; report chill from them as
+  approximate, and treat WorldClim in mountainous terrain with great
+  caution.
+
 ## Verification summary
 
 | Check | Reference | Max. abs. difference |

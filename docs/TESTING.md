@@ -7,7 +7,7 @@ processing, file output and provenance.
 
 | Level | Files | What it shows |
 |---|---|---|
-| Unit | `test-degree-days.R`, `test-chill-*.R`, `test-hourly.R`, `test-densify.R`, `test-periods.R`, `test-thermify.R`, `test-rast.R`, `test-worldclim.R`, `test-cauquenes-boundary.R` | Each method reproduces closed forms, numerical integration or an independent transcription of the published equations; edge cases and missing values. |
+| Unit | `test-degree-days.R`, `test-chill-*.R`, `test-hourly.R`, `test-densify.R`, `test-periods.R`, `test-thermify.R`, `test-rast.R`, `test-plot.R`, `test-ensemble.R`, `test-validation.R`, `test-tempify-install.R`, `test-worldclim.R`, `test-cauquenes-boundary.R` | Each method reproduces closed forms, numerical integration or an independent transcription of the published equations; edge cases and missing values. |
 | Acceptance | `test-story-01.R` ... `test-story-10.R` | Each user story in [`USER_STORIES.md`](USER_STORIES.md) meets its acceptance criteria. |
 | Integration | `test-integration.R` | The stages fit together: layers on disk add up (months to year and season), NetCDF equals GeoTIFF, block size does not change results, tempify and native engines agree on rasters, multi-season series restart the Dynamic model, and the case-study script runs end to end. |
 | Error paths | `test-errors.R` | Invalid input is rejected with informative messages instead of producing numbers. |
@@ -31,16 +31,22 @@ are skipped with an explicit message:
 
 The CI job `full tests` sets all of them and fails if any test is skipped.
 
-## Status at v0.1.0
+## Status (development version after 0.5.1)
 
-With every group enabled: 397 expectations, 0 failures, 0 warnings,
-0 skipped; line coverage 93.6 % (`covr::package_coverage()`).
+Default run (`NOT_CRAN=true`, without the optional groups): 624
+expectations in 27 files, 0 failures, 6 skipped; line coverage 87.6 %
+(`covr::package_coverage()`).
 
 | File | Coverage |
 |---|---|
-| chill_hours, chill_portions, chill_units, engine, hourly, profiles, threshold, utils-validate | 100 % |
-| thermify, thermify_rast, progress, degree_days, densify, periods | 95-98 % |
-| worldclim | 68 % |
+| chill_hours, chill_portions, chill_units, data, profiles, threshold, utils-validate | 100 % |
+| engine, thermify, hourly, thermify_rast, degree_days | 97-99 % |
+| validation, plot, progress, densify, periods, tempify-install | 89-95 % |
+| ensemble | 81 % |
+| worldclim | 37 % (its remote reads run only with `THERMIFY_ONLINE_TESTS=true`) |
+
+With every optional group enabled, v0.1.0 had 397 expectations and 93.6 %
+line coverage.
 
 ## Known gaps
 

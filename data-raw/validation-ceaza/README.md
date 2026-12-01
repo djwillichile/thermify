@@ -16,11 +16,13 @@ only station metadata, seasonal totals and metrics derived from them are.
 | `01-screen.R` | Picks each station's air temperature sensor (closest to 2 m) and counts seasons whose months are at least 98 % complete. |
 | `02-download.R` | Downloads the hourly series of the selected stations into a local cache (one request per station-year, spaced). |
 | `03-validate.R` | Runs `validate_station()` (base 10 degrees C, 0-7.2 degrees C chilling interval) with the WorldClim 2.1 30" cell of each station and writes the results. |
+| `04-article-data.R` | Copies the derived metrics used by the article `vignettes/articles/validation-ceaza.Rmd`. |
 
 ```sh
 CEAZA_USER=name@institution Rscript data-raw/validation-ceaza/01-screen.R
 CEAZA_USER=name@institution Rscript data-raw/validation-ceaza/02-download.R
 Rscript data-raw/validation-ceaza/03-validate.R
+Rscript data-raw/validation-ceaza/04-article-data.R
 ```
 
 ## Stations and seasons

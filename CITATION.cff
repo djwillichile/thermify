@@ -8,17 +8,22 @@ authors:
     orcid: https://orcid.org/0000-0002-7864-4899
     email: gfuentesj@correo.uss.cl
     affiliation: >-
-      Facultad de Ingeniería, Universidad San Sebastián, Chile;
-      Instituto de Ciencias y Tecnología Ambiental ICTA Ltda., Chile
+      EARTH Lab, Faculty of Engineering, Universidad San Sebastián,
+      Concepción, Chile; Instituto de Ciencias y Tecnología Ambiental
+      (ICTA Ltda.), Santiago, Chile
 abstract: >-
   thermify is an R package for efficient, reproducible and spatially explicit
-  agroclimatic thermal indices: growing degree-days (average, single and
-  double sine, single and double triangle, with horizontal, vertical and
-  intermediate cutoffs), degree-hours, chilling hours, Utah model chill units
+  agroclimatic thermal indices: growing degree-days (average, modified
+  average, single and double sine, single and double triangle, with
+  horizontal, vertical and intermediate cutoffs, and experimental weighted
+  ensembles of these methods), degree-hours, chilling hours, Utah model chill units
   and Dynamic model chill portions. It computes them from hourly, daily or
   monthly temperatures; monthly climatologies such as WorldClim 2.1 are
   densified with a mean-preserving method (natively or through tempify) and
   disaggregated to hours, and rasters are processed in blocks with terra.
+  Tools to validate the estimates against hourly station records are
+  included, with validations at 30 CEAZA-Met stations in semi-arid
+  north-central Chile and 12 INIA stations in the Maule region.
 keywords:
   - agroclimatology
   - growing degree-days

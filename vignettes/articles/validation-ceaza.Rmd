@@ -104,8 +104,8 @@ val_levels_plot(v$metrics)
 val_elevation_plot(v$per_station, v$stations)
 ```
 
-Each point is one station (Linvill reconstruction); values above 200 % are
-drawn at 200 %.
+Each point is one station: the bias of the WorldClim cell (Linvill
+reconstruction); values above 200 % are drawn at 200 %.
 
 ## Ensembles
 

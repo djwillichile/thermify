@@ -67,8 +67,10 @@ temperatures.}
 \item{ch_methods}{Chilling-hours methods: \code{"hourly"} (the default;
 counted on observed or reconstructed hourly temperatures), and/or
 \code{"sine"}, \code{"triangle"} (analytical estimates from daily extremes). The
-default was \code{"sine"} before thermify 0.5.0; validation against observed
-hourly records showed that the hourly count is much less biased.}
+default was \code{"sine"} before thermify 0.5.0. Against observed hourly
+records, the hourly count (Linvill reconstruction) was within 1 \% in
+the semi-arid north (sine -9 \%) and +10 \% in the Maule region (sine
+-7 \%); see \code{vignette("validation")}.}
 
 \item{ch_lower, ch_upper}{Chilling interval (degrees Celsius).}
 

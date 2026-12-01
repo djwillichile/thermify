@@ -17,9 +17,14 @@
   collaboration between INIA and Universidad San Sebastián. The Linvill
   reconstruction is within 1 % for chill portions and Utah units; the
   averaging method is the closest for degree-days (-1.5 %); chilling hours
-  from monthly climatologies are overestimated (+34 %), unlike in the
-  north. Scripts in `data-raw/validation-inia/`; the 15-minute records are
+  are overestimated from daily extremes (+10 %, against +1 % in the north)
+  and from monthly climatologies (+34 %, against -25 %). Scripts in `data-raw/validation-inia/`; the 15-minute records are
   not stored in the repository.
+* `vignette("validation")` compares the two validations and gives guidance
+  for choosing a method; the documentation of `ch_methods` in `thermify()`
+  and `thermify_rast()`, the GDD methods vignette, the climate-change and
+  synthetic-comparison articles and the Cauquenes tutorial now reflect both
+  regions.
 * New article "How to validate thermify with your own stations": a
   step-by-step guide (reading the data, quality control, seasons in either
   hemisphere, the three levels of `validate_station()`, interpretation,

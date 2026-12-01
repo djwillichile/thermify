@@ -238,5 +238,7 @@ round(rbind(gdd_sine_minus_average = summary(valid(d_gdd)),
 * Two modelling layers (monthly to daily, daily to hourly) add uncertainty,
   especially to the non-linear chill indices.
 * The tutorial checks computation and quantifies method differences; it
-  does not validate any method against observations (see
-  `vignette("validation")`).
+  does not validate any method against observations. Seven stations of the
+  INIA validation lie in the province of Cauquenes; see
+  `vignette("validation")` and the
+  [INIA validation](https://djwillichile.github.io/thermify/articles/validation-inia.html).

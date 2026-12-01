@@ -17,6 +17,8 @@
   2.1](https://djwillichile.github.io/thermify/articles/cauquenes.md):
 - [Verification and validation
   protocol](https://djwillichile.github.io/thermify/articles/validation.md):
+- [Validation across networks:
+  summary](https://djwillichile.github.io/thermify/articles/validation-summary.md):
 - [Validation with observed hourly temperature: CEAZA-Met
   network](https://djwillichile.github.io/thermify/articles/validation-ceaza.md):
 - [Validation with observed hourly temperature: INIA agrometeorological

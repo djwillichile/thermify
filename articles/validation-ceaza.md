@@ -9,7 +9,9 @@ article](https://djwillichile.github.io/thermify/articles/validation-inia.md)
 with the same structure. Both follow the protocol of
 [`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md),
 which also summarises what the two validations mean for the choice of a
-method.
+method. The [summary across
+networks](https://djwillichile.github.io/thermify/articles/validation-summary.md)
+puts both side by side.
 
 ## Data
 

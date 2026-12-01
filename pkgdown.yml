@@ -12,8 +12,9 @@ articles:
   articles/validate-your-data: validate-your-data.html
   articles/validation-ceaza: validation-ceaza.html
   articles/validation-inia: validation-inia.html
+  articles/validation-summary: validation-summary.html
   validation: validation.html
-last_built: 2026-12-01T21:57Z
+last_built: 2026-12-01T22:10Z
 urls:
   reference: https://djwillichile.github.io/thermify/reference
   article: https://djwillichile.github.io/thermify/articles

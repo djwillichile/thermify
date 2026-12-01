@@ -145,6 +145,13 @@ progress (blocks done, elapsed time and estimated time remaining).
   From daily extremes, chilling hours with the Linvill reconstruction are
   within 1 % and degree-days are overestimated by 5-8 % depending on the
   method.
+* **Second empirical validation** at 12 stations of the INIA
+  agrometeorological network in the Maule region (108 heat and 121 chill
+  seasons):
+  [results](https://djwillichile.github.io/thermify/articles/validation-inia.html).
+  From daily extremes, chill portions and Utah units with the Linvill
+  reconstruction are within 1 %, and degree-days with the averaging method
+  within -1.5 %.
 
 * About 400 expectations in unit, acceptance (one per
   [user story](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)), integration and error-path tests,
@@ -195,7 +202,13 @@ you agree to abide by its terms.
 
 Hourly temperature records for the validation of thermify were provided by
 the [Centro de Estudios Avanzados en Zonas Áridas (CEAZA)](https://www.ceaza.cl)
-through the CEAZA-Met network ([www.ceazamet.cl](https://www.ceazamet.cl)).
+through the CEAZA-Met network ([www.ceazamet.cl](https://www.ceazamet.cl)),
+and by the Red Agrometeorológica de INIA
+([www.agrometeorologia.cl](https://agrometeorologia.cl)) in a collaboration
+between INIA and Universidad San Sebastián.
+
+<img src="man/figures/inia-agromet-logo.png" alt="Red Agrometeorológica de INIA" width="240">
+
 Monthly climate normals come from
 [WorldClim 2.1](https://www.worldclim.org) (Fick & Hijmans 2017).
 

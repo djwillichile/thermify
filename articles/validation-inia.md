@@ -15,13 +15,14 @@ network](https://djwillichile.github.io/thermify/articles/validation-ceaza.md)),
 and follows the same protocol
 ([`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md)).
 
-Data: Red Agrometeorológica de INIA (2026). Agrometeorología: red
-agrometeorológica del Instituto de Investigaciones Agropecuarias (INIA).
-Available at: [www.agrometeorologia.cl](https://agrometeorologia.cl).
-The data were obtained through the network’s API in a collaboration
-between INIA and Universidad San Sebastián. The 15-minute records are
-not redistributed; this page uses only metrics derived from them.
-Scripts: `data-raw/validation-inia/`.
+Data: Red Agrometeorológica de INIA (1 December 2026). Agrometeorología:
+red agrometeorológica del Instituto de Investigaciones Agropecuarias
+(INIA). Available at:
+[www.agrometeorologia.cl](https://agrometeorologia.cl). The data were
+obtained through the network’s API in a collaboration between INIA and
+Universidad San Sebastián. The 15-minute records are not redistributed;
+this page uses only metrics derived from them. Scripts:
+`data-raw/validation-inia/`.
 
 ## Stations and design
 
@@ -116,8 +117,8 @@ Each point is one station (daily extremes); the orange bar is the
 median; the grey band marks ±5 %. The Linvill reconstruction
 overestimates chilling hours at every station (+4 to +16 %). For
 degree-days the averaging method is within ±5 % at 9 of the 12 stations;
-it underestimates most at Lomas, San Jorge Los Niches and Chanco (-8 to
--12 %).
+it underestimates most at Lomas – INIA, San Jorge Los Niches – INIA and
+Chanco – INIA (-8 to -12 %).
 
 ## Monthly climatologies and WorldClim
 
@@ -146,11 +147,12 @@ it underestimates most at Lomas, San Jorge Los Niches and Chanco (-8 to
 ![](validation-inia_files/figure-html/gridded-cp-1.png)
 
 Each point is one station. WorldClim overestimates chill portions at
-every station, from +3 % at Santa Amada to +22 % at Santa Sofía. The
-three highest stations (221-548 m) lie between +5 and +6 %; below 175 m
-the bias ranges from +3 to +22 %, with no clear relation to elevation.
-The reference periods also differ (1970-2000 normals against seasons of
-2009-2025, a period of warming), and that effect is not separated.
+every station, from +3 % at Santa Amada – INIA to +22 % at Santa Sofía –
+INIA. The three highest stations (221-548 m) lie between +5 and +6 %;
+below 175 m the bias ranges from +3 to +22 %, with no clear relation to
+elevation. The reference periods also differ (1970-2000 normals against
+seasons of 2009-2025, a period of warming), and that effect is not
+separated.
 
 ## Ensembles
 

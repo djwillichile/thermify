@@ -2,6 +2,15 @@
 
 ## thermify (development version)
 
+### New features
+
+- [`summary()`](https://rspatial.github.io/terra/reference/summary.html)
+  method for the results of
+  [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md):
+  spatial statistics of one layer of every index (cells, mean, minimum,
+  5th percentile, median, 95th percentile, maximum) with their units
+  ([\#29](https://github.com/djwillichile/thermify/issues/29)).
+
 ### Documentation
 
 - New article “Validation across networks: summary”: the CEAZA-Met and

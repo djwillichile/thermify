@@ -225,30 +225,30 @@ maps
 #>   ch_hourly                [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cu_utah                  [chill units]  season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cp_dynamic               [portions]     season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
-#> files in: /tmp/RtmpAazBFz/cauquenes-rasters
+#> files in: /tmp/Rtmpgg8iJj/cauquenes-rasters
 ```
 
-Spatial summary of the seasonal totals over the province:
+[`summary()`](https://rspatial.github.io/terra/reference/summary.html)
+gives the spatial statistics of the seasonal totals over the province
+(`type` selects another layer, such as `"annual"` or `"m07"`):
 
 ``` r
 
-stats <- do.call(rbind, lapply(names(maps), function(k) {
-  v <- values(maps[[k]]$season, mat = FALSE)
-  v <- v[!is.na(v)]
-  data.frame(index = k, cells = length(v),
-             mean = mean(v), min = min(v),
-             p05 = unname(quantile(v, 0.05)), median = stats::median(v),
-             p95 = unname(quantile(v, 0.95)), max = max(v))
-}))
-stats[, -(1:2)] <- round(stats[, -(1:2)], 1)
-stats
-#>                 index cells   mean    min    p05 median    p95    max
-#> 1     gdd_average_b10  4554 1247.1  573.3  800.0 1280.9 1546.9 1583.4
-#> 2 gdd_single_sine_b10  4554 1331.1  747.1  935.8 1360.1 1613.1 1653.9
-#> 3             ch_sine  4554  942.9  305.5  553.3  934.8 1301.6 1624.2
-#> 4           ch_hourly  4554 1117.1  254.0  558.0 1117.0 1599.0 1901.0
-#> 5             cu_utah  4554 2087.3 1695.5 1789.0 2044.0 2414.5 2594.5
-#> 6          cp_dynamic  4554   92.9   86.6   89.6   93.0   95.6   97.5
+summary(maps, digits = 1)
+#>                 index  layer       units cells   mean    min    p05 median
+#> 1     gdd_average_b10 season    degC day  4554 1247.1  573.3  800.0 1280.9
+#> 2 gdd_single_sine_b10 season    degC day  4554 1331.1  747.1  935.8 1360.1
+#> 3             ch_sine season           h  4554  942.9  305.5  553.3  934.8
+#> 4           ch_hourly season           h  4554 1117.1  254.0  558.0 1117.0
+#> 5             cu_utah season chill units  4554 2087.3 1695.5 1789.0 2044.0
+#> 6          cp_dynamic season    portions  4554   92.9   86.6   89.6   93.0
+#>      p95    max
+#> 1 1546.9 1583.4
+#> 2 1613.1 1653.9
+#> 3 1301.6 1624.2
+#> 4 1599.0 1901.0
+#> 5 2414.5 2594.5
+#> 6   95.6   97.5
 ```
 
 [`plot()`](https://rspatial.github.io/terra/reference/plot.html) draws

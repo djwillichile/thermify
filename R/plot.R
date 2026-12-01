@@ -224,6 +224,70 @@ print.thermify_rast <- function(x, ...) {
   invisible(x)
 }
 
+#' Spatial statistics of the maps produced by thermify_rast()
+#'
+#' Summarises one layer of every index returned by [thermify_rast()] over
+#' the cells with data: number of cells, mean, minimum, 5th percentile,
+#' median, 95th percentile and maximum.
+#'
+#' @param object An object returned by [thermify_rast()].
+#' @param type Layer to summarise: `"season"` (default), `"annual"`, or a
+#'   month layer such as `"m07"`. Indices without that layer (Utah units and
+#'   chill portions have no `"annual"` layer) are left out with a message.
+#' @param digits Number of decimal places of the statistics, or `NULL`
+#'   (default) to keep them unrounded.
+#' @param ... Not used.
+#' @return A data frame with one row per index and the columns `index`,
+#'   `layer`, `units`, `cells`, `mean`, `min`, `p05`, `median`, `p95` and
+#'   `max`. The values of each layer are read into memory.
+#' @seealso [thermify_rast()], [plot.thermify_rast()]
+#' @examples
+#' r <- rast(nrows = 4, ncols = 4, nlyrs = 12,
+#'           xmin = -72.4, xmax = -72.3, ymin = -36, ymax = -35.9)
+#' base_min <- c(11, 11, 9, 7, 5, 4, 3, 4, 5, 6, 8, 10)
+#' base_max <- c(29, 29, 26, 22, 17, 14, 13, 15, 18, 21, 25, 28)
+#' tmin <- setValues(r, outer(seq(-1, 1, length.out = 16), base_min, "+"))
+#' tmax <- setValues(r, outer(seq(-1, 1, length.out = 16), base_max, "+"))
+#' maps <- thermify_rast(tmin, tmax, output_dir = tempfile(),
+#'                       temporal = "native", indices = c("gdd", "cp"),
+#'                       gdd_methods = "single_sine", base = 10,
+#'                       progress = FALSE)
+#' summary(maps)
+#' summary(maps, type = "m07", digits = 1)
+#' @export
+summary.thermify_rast <- function(object, type = "season", digits = NULL,
+                                  ...) {
+  if (!is.character(type) || length(type) != 1L || is.na(type)) {
+    stop("`type` must be a single layer name, such as \"season\", ",
+         "\"annual\" or \"m07\".", call. = FALSE)
+  }
+  if (!is.null(digits)) check_scalar(digits, "digits")
+  has_layer <- vapply(object, function(r) type %in% names(r), TRUE)
+  if (!any(has_layer)) {
+    stop("No index has a layer named \"", type, "\". Layers: ",
+         paste(names(object[[1]]), collapse = ", "), ".", call. = FALSE)
+  }
+  if (!all(has_layer)) {
+    message("Left out (no \"", type, "\" layer): ",
+            paste(names(object)[!has_layer], collapse = ", "), ".")
+  }
+  rows <- lapply(names(object)[has_layer], function(k) {
+    v <- terra::values(object[[k]][[type]], mat = FALSE)
+    v <- v[!is.na(v)]
+    stats <- if (length(v)) {
+      q <- stats::quantile(v, c(0.05, 0.5, 0.95), names = FALSE)
+      c(mean = mean(v), min = min(v), p05 = q[1], median = q[2],
+        p95 = q[3], max = max(v))
+    } else {
+      c(mean = NA, min = NA, p05 = NA, median = NA, p95 = NA, max = NA)
+    }
+    if (!is.null(digits)) stats <- round(stats, digits)
+    data.frame(index = k, layer = type, units = index_units(k),
+               cells = length(v), as.list(stats))
+  })
+  do.call(rbind, rows)
+}
+
 # Width (inches) available for a title over one panel: the width of the
 # plot region, since the title is centred on the map and must not run into
 # the legend on its right.

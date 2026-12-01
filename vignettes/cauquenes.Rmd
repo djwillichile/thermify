@@ -171,19 +171,11 @@ maps <- thermify_rast(
 maps
 ```
 
-Spatial summary of the seasonal totals over the province:
+`summary()` gives the spatial statistics of the seasonal totals over the
+province (`type` selects another layer, such as `"annual"` or `"m07"`):
 
 ```{r stats}
-stats <- do.call(rbind, lapply(names(maps), function(k) {
-  v <- values(maps[[k]]$season, mat = FALSE)
-  v <- v[!is.na(v)]
-  data.frame(index = k, cells = length(v),
-             mean = mean(v), min = min(v),
-             p05 = unname(quantile(v, 0.05)), median = stats::median(v),
-             p95 = unname(quantile(v, 0.95)), max = max(v))
-}))
-stats[, -(1:2)] <- round(stats[, -(1:2)], 1)
-stats
+summary(maps, digits = 1)
 ```
 
 `plot()` draws every index for the season, with titles, units and one

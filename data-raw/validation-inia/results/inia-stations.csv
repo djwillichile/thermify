@@ -1,13 +1,13 @@
-"station","name","label","commune","province","region","lat","lon","elevation","interval_min","first_record","last_record"
-"INIA-215","San Jorge Los Niches","San Jorge Los Niches – INIA","Curicó","Curicó","Maule",-35.0918,-71.120579,310,15,"2017-08-06","2026-12-01"
-"INIA-135","San Clemente","San Clemente – INIA","San Clemente","Talca","Maule",-35.530653,-71.479505,221,15,"2014-11-19","2026-11-25"
-"INIA-22","Chanco","Chanco – INIA","Chanco","Cauquenes","Maule",-35.714077,-72.521301,116,15,"2010-05-01","2026-12-01"
-"INIA-11","Sauzal","Sauzal – INIA","Cauquenes","Cauquenes","Maule",-35.719059,-72.117767,164,15,"2009-09-01","2026-12-01"
-"INIA-136","Santa Amada","Santa Amada – INIA","Linares","Linares","Maule",-35.764696,-71.574996,150,15,"2014-11-09","2026-12-01"
-"INIA-227","Miraflores","Miraflores – INIA","Longaví","Linares","Maule",-35.818051,-71.775019,124,15,"2017-11-06","2026-12-01"
-"INIA-212","Lomas","Lomas – INIA","Pelluhue","Cauquenes","Maule",-35.8354491,-72.587489,172,15,"2017-08-06","2026-12-01"
-"INIA-46","Cauquenes","Cauquenes – INIA","Cauquenes","Cauquenes","Maule",-35.95597397,-72.2899376,162,15,"2010-01-07","2026-11-25"
-"INIA-7","Santa Sofía","Santa Sofía – INIA","Cauquenes","Cauquenes","Maule",-35.97764359,-72.35986381,151,15,"2009-08-12","2026-12-01"
-"INIA-12","Coronel de Maule","Coronel de Maule – INIA","Cauquenes","Cauquenes","Maule",-36.05909279,-72.47768878,172,15,"2009-09-01","2026-12-01"
-"INIA-14","Los Despachos","Los Despachos – INIA","Cauquenes","Cauquenes","Maule",-36.06211462,-72.37143919,167,15,"2010-04-02","2026-12-01"
-"INIA-154","Monte Flor-Tucapel","Monte Flor-Tucapel – INIA","Parral","Linares","Maule",-36.244802,-71.934291,548,15,"2015-12-01","2026-12-01"
+"station","name","label","commune","province","region","lat","lon","elevation","interval_min","first_record","last_record","heat_seasons","chill_seasons","selected"
+"INIA-215","San Jorge Los Niches","San Jorge Los Niches – INIA","Curicó","Curicó","Maule",-35.0918,-71.120579,310,15,"2017-08-06","2026-12-01",6,5,TRUE
+"INIA-135","San Clemente","San Clemente – INIA","San Clemente","Talca","Maule",-35.530653,-71.479505,221,15,"2014-11-19","2026-11-25",7,11,TRUE
+"INIA-22","Chanco","Chanco – INIA","Chanco","Cauquenes","Maule",-35.714077,-72.521301,116,15,"2010-05-01","2026-12-01",10,14,TRUE
+"INIA-11","Sauzal","Sauzal – INIA","Cauquenes","Cauquenes","Maule",-35.719059,-72.117767,164,15,"2009-09-01","2026-12-01",11,13,TRUE
+"INIA-136","Santa Amada","Santa Amada – INIA","Linares","Linares","Maule",-35.764696,-71.574996,150,15,"2014-11-09","2026-12-01",5,9,TRUE
+"INIA-227","Miraflores","Miraflores – INIA","Longaví","Linares","Maule",-35.818051,-71.775019,124,15,"2017-11-06","2026-12-01",5,6,TRUE
+"INIA-212","Lomas","Lomas – INIA","Pelluhue","Cauquenes","Maule",-35.8354491,-72.587489,172,15,"2017-08-06","2026-12-01",5,6,TRUE
+"INIA-46","Cauquenes","Cauquenes – INIA","Cauquenes","Cauquenes","Maule",-35.95597397,-72.2899376,162,15,"2010-01-07","2026-11-25",11,9,TRUE
+"INIA-7","Santa Sofía","Santa Sofía – INIA","Cauquenes","Cauquenes","Maule",-35.97764359,-72.35986381,151,15,"2009-08-12","2026-12-01",14,13,TRUE
+"INIA-12","Coronel de Maule","Coronel de Maule – INIA","Cauquenes","Cauquenes","Maule",-36.05909279,-72.47768878,172,15,"2009-09-01","2026-12-01",13,12,TRUE
+"INIA-14","Los Despachos","Los Despachos – INIA","Cauquenes","Cauquenes","Maule",-36.06211462,-72.37143919,167,15,"2010-04-02","2026-12-01",13,13,TRUE
+"INIA-154","Monte Flor-Tucapel","Monte Flor-Tucapel – INIA","Parral","Linares","Maule",-36.244802,-71.934291,548,15,"2015-12-01","2026-12-01",8,10,TRUE

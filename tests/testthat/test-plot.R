@@ -264,3 +264,44 @@ test_that("invalid arguments give informative errors", {
   expect_error(plot(m, boundary = "x"), "SpatVector")
   expect_error(plot(m, range = "all"), "should be one of")
 })
+
+test_that("summary() gives spatial statistics of one layer per index", {
+  m <- plot_maps(c("gdd", "cp"))
+  s <- summary(m)
+  expect_s3_class(s, "data.frame")
+  expect_named(s, c("index", "layer", "units", "cells", "mean", "min",
+                    "p05", "median", "p95", "max"))
+  expect_equal(s$index, names(m))
+  expect_true(all(s$layer == "season"))
+  expect_equal(s$units, c("degC day", "degC day", "portions"))
+  expect_equal(s$cells, rep(9L, 3))
+  # Matches a direct computation on the layer values.
+  v <- terra::values(m$cp_dynamic$season, mat = FALSE)
+  row <- s[s$index == "cp_dynamic", ]
+  expect_equal(row$mean, mean(v))
+  expect_equal(row$median, stats::median(v))
+  expect_equal(row$p95, unname(stats::quantile(v, 0.95)))
+  expect_true(all(s$min <= s$p05 & s$p05 <= s$median & s$median <= s$p95 &
+                    s$p95 <= s$max))
+})
+
+test_that("summary() takes other layers, rounds, and leaves out missing ones", {
+  m <- plot_maps(c("gdd", "cp"))
+  s <- summary(m, type = "m07", digits = 1)
+  expect_true(all(s$layer == "m07"))
+  expect_equal(s$mean, round(s$mean, 1))
+  expect_message(a <- summary(m, type = "annual"), "cp_dynamic")
+  expect_equal(a$index, c("gdd_average_b10", "gdd_single_sine_b10"))
+  expect_error(summary(m, type = "m13"), "No index has a layer")
+  expect_error(summary(m, type = c("season", "m01")), "single layer name")
+  expect_error(summary(m, digits = "a"), "digits")
+})
+
+test_that("summary() counts only cells with data", {
+  m <- plot_maps("gdd")
+  r <- m$gdd_average_b10
+  r[1] <- NA
+  m$gdd_average_b10 <- r
+  s <- summary(m)
+  expect_equal(s$cells[s$index == "gdd_average_b10"], 8L)
+})

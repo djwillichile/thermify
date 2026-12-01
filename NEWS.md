@@ -1,5 +1,11 @@
 # thermify (development version)
 
+## New features
+
+* `summary()` method for the results of `thermify_rast()`: spatial
+  statistics of one layer of every index (cells, mean, minimum, 5th
+  percentile, median, 95th percentile, maximum) with their units (#29).
+
 ## Documentation
 
 * New article "Validation across networks: summary": the CEAZA-Met and INIA

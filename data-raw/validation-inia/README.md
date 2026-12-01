@@ -26,10 +26,11 @@ Agropecuarias (INIA). Available at: www.agrometeorologia.cl
 
 ## Stations
 
-INIA-22 Chanco, INIA-212 Lomas, INIA-46 Cauquenes, INIA-7 Santa Sofía,
-INIA-11 Sauzal, INIA-12 Coronel de Maule, INIA-14 Los Despachos, INIA-135
-San Clemente, INIA-136 Santa Amada, INIA-227 Miraflores, INIA-215 San Jorge
-Los Niches and INIA-154 Monte Flor-Tucapel.
+Chanco – INIA (INIA-22), Lomas – INIA (INIA-212), Cauquenes – INIA
+(INIA-46), Santa Sofía – INIA (INIA-7), Sauzal – INIA (INIA-11), Coronel de
+Maule – INIA (INIA-12), Los Despachos – INIA (INIA-14), San Clemente – INIA
+(INIA-135), Santa Amada – INIA (INIA-136), Miraflores – INIA (INIA-227), San
+Jorge Los Niches – INIA (INIA-215) and Monte Flor-Tucapel – INIA (INIA-154).
 
 ## Steps
 

@@ -14,8 +14,8 @@
 #   THERMIFY_INIA_CACHE  cache directory
 #                        (default tools::R_user_dir("thermify", "cache")/inia)
 #   INIA_FROM, INIA_TO   period to download (default 2000-01-01 to
-#                        2026-04-30, so that the 2025 heat season is
-#                        complete); each station starts at its first record
+#                        2025-12-31, the last date the project's key may
+#                        query); each station starts at its first record
 #   INIA_PAUSE           seconds between requests (default 2)
 #
 # The access granted by INIA is valid until 31 December 2026.
@@ -28,11 +28,11 @@ cache <- Sys.getenv("THERMIFY_INIA_CACHE",
 dir.create(file.path(cache, "raw"), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(cache, "hourly"), recursive = TRUE, showWarnings = FALSE)
 from <- as.Date(Sys.getenv("INIA_FROM", "2000-01-01"))
-to <- as.Date(Sys.getenv("INIA_TO", "2026-04-30"))
+to <- as.Date(Sys.getenv("INIA_TO", "2025-12-31"))
 pause <- as.numeric(Sys.getenv("INIA_PAUSE", "2"))
 
 stations <- utils::read.csv("data-raw/validation-inia/results/inia-stations.csv",
-                            encoding = "UTF-8")
+                            fileEncoding = "UTF-8")
 
 month_starts <- function(a, b) {
   seq(as.Date(format(a, "%Y-%m-01")), b, by = "month")

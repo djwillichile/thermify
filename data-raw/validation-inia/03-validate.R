@@ -27,7 +27,7 @@ out_dir <- "data-raw/validation-inia/results"
 min_seasons <- 5
 
 stations <- utils::read.csv(file.path(out_dir, "inia-stations.csv"),
-                            encoding = "UTF-8")
+                            fileEncoding = "UTF-8")
 hourly_file <- function(code) file.path(cache, "hourly", paste0(code, ".rds"))
 stations <- stations[file.exists(hourly_file(stations$station)), ]
 message(nrow(stations), " stations with cached data")

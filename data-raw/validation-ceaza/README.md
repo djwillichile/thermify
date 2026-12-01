@@ -103,8 +103,8 @@ mean absolute errors several times larger than at the other levels.
 
 ## Limitations
 
-- Arid and semi-arid sites only. The validation in the central-south (INIA
-  network, Maule-Ñuble-O'Higgins) is pending.
+- Arid and semi-arid sites only. The validation in the Maule region with
+  the INIA network is in `data-raw/validation-inia/`.
 - Hourly values are hourly means; daily extremes taken from them are
   slightly narrower than those of sub-hourly records.
 - One base temperature (10 degrees C) and no upper threshold.

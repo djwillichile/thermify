@@ -2,6 +2,16 @@
 
 ## Documentation
 
+* New article "Validation with observed hourly temperature: INIA
+  agrometeorological network": second empirical validation, at 12 stations
+  of the Maule region (108 heat and 121 chill seasons, 2009-2025), with
+  data of the Red Agrometeorológica de INIA obtained through its API in a
+  collaboration between INIA and Universidad San Sebastián. The Linvill
+  reconstruction is within 1 % for chill portions and Utah units; the
+  averaging method is the closest for degree-days (-1.5 %); chilling hours
+  from monthly climatologies are overestimated (+34 %), unlike in the
+  north. Scripts in `data-raw/validation-inia/`; the 15-minute records are
+  not stored in the repository.
 * New article "How to validate thermify with your own stations": a
   step-by-step guide (reading the data, quality control, seasons in either
   hemisphere, the three levels of `validate_station()`, interpretation,

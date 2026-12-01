@@ -9,11 +9,16 @@
 # Data: Red Agrometeorologica de INIA, www.agrometeorologia.cl
 
 source("data-raw/validation-inia/inia-api.R")
+# Station names have accents and the labels an en dash: in a non-UTF-8
+# locale (e.g. LANG=C) write.csv() would corrupt them.
+if (!isTRUE(l10n_info()[["UTF-8"]])) {
+  stop("Run in a UTF-8 locale, e.g. LC_ALL=C.UTF-8 Rscript ...")
+}
 out_dir <- "data-raw/validation-inia/results"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Stations authorised by INIA for the project (secano and central valley of
-# Maule and Nuble, around the province of Cauquenes).
+# the Maule region, around the province of Cauquenes).
 authorised <- c("INIA-22", "INIA-212", "INIA-46", "INIA-7", "INIA-11",
                 "INIA-12", "INIA-14", "INIA-135", "INIA-136", "INIA-227",
                 "INIA-215", "INIA-154")

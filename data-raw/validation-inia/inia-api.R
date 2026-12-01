@@ -69,10 +69,22 @@ inia_samples <- function(station, from, to, variable = 2002, pause = 2) {
   r <- inia_get("muestras", estacion = station, variable = variable,
                 desde = format(as.Date(from)), hasta = format(as.Date(to)),
                 pause = pause)
-  if (!length(r) || !NROW(r)) {
-    return(data.frame(time = as.POSIXct(character(), tz = "Etc/GMT+4"),
-                      value = numeric()))
+  empty <- data.frame(time = as.POSIXct(character(), tz = "Etc/GMT+4"),
+                      value = numeric())
+  # A period without data (e.g. a sensor failure) is answered with the text
+  # "no se encontraron datos": an empty month, not an error.
+  if (is.character(r) && any(grepl("no se encontraron datos", r,
+                                   ignore.case = TRUE))) {
+    return(empty)
   }
+  if (length(r) && !is.data.frame(r)) {
+    # The API answers with a text message instead of samples, e.g. when the
+    # period is beyond the last date the key may query.
+    stop("INIA API, station ", station, ", ", format(as.Date(from)), " to ",
+         format(as.Date(to)), ": ", paste(as.character(r), collapse = " "),
+         call. = FALSE)
+  }
+  if (!length(r) || !NROW(r)) return(empty)
   data.frame(time = as.POSIXct(r$tiempo, format = "%Y-%m-%d %H:%M",
                                tz = "Etc/GMT+4"),
              value = suppressWarnings(as.numeric(r$valor)))

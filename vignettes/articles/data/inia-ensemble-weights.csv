@@ -1,0 +1,16 @@
+"scheme","method","weight","cv_rmse","cv_bias"
+"stacking","average",0.553,63.26,10.975
+"stacking","single_sine",0,63.26,10.975
+"stacking","single_triangle",0.447,63.26,10.975
+"stacking","double_sine",0,63.26,10.975
+"stacking","double_triangle",0,63.26,10.975
+"bma","average",0.658,64.175,2.708
+"bma","single_sine",0,64.175,2.708
+"bma","single_triangle",0.342,64.175,2.708
+"bma","double_sine",0,64.175,2.708
+"bma","double_triangle",0,64.175,2.708
+"akaike","average",0.999,81.082,-10.366
+"akaike","single_sine",0,81.082,-10.366
+"akaike","single_triangle",0.001,81.082,-10.366
+"akaike","double_sine",0,81.082,-10.366
+"akaike","double_triangle",0,81.082,-10.366

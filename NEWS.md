@@ -2,6 +2,10 @@
 
 ## Documentation
 
+* New article "Validation across networks: summary": the CEAZA-Met and INIA
+  validations side by side (all methods, the three levels of information).
+  The two network articles now share one structure and the same tables and
+  figures.
 * `vignette("thermify")`: the architecture diagram is now a vector figure
   drawn with R (`data-raw/architecture.R`), laid out vertically so that it
   reads well on narrow and wide screens, followed by the same steps as a

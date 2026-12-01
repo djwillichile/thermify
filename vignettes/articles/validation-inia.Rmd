@@ -19,7 +19,8 @@ Maule region of central-south Chile. It is the second empirical validation
 of the package, after the one in the semi-arid north
 ([CEAZA-Met network](validation-ceaza.html)), with the same structure. Both
 follow the protocol of `vignette("validation")`, which also summarises
-what the two validations mean for the choice of a method.
+what the two validations mean for the choice of a method. The
+[summary across networks](validation-summary.html) puts both side by side.
 
 ## Data
 

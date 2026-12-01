@@ -155,3 +155,77 @@ val_weights_table <- function(weights) {
                 "CV RMSE (degC day)", "CV bias (degC day)")
   knitr::kable(w, row.names = FALSE, digits = 3)
 }
+
+# ---- Comparison across networks (validation-summary.Rmd) ------------------
+
+# One row per network: region, stations, elevation and seasons evaluated.
+val_networks_table <- function(nets, region, period) {
+  rows <- lapply(names(nets), function(k) {
+    v <- nets[[k]]
+    n <- function(ix, m) {
+      v$metrics$n[v$metrics$index == ix & v$metrics$level == "daily" &
+                    v$metrics$method == m]
+    }
+    data.frame(Network = val_networks[[k]], Region = region[[k]],
+               Stations = nrow(v$stations),
+               `Elevation (m)` = paste(range(v$stations$elevation),
+                                       collapse = "-"),
+               `Heat seasons` = n("gdd", "average"),
+               `Chill seasons` = n("cp", "hourly_linvill"),
+               Period = period[[k]], check.names = FALSE)
+  })
+  knitr::kable(do.call(rbind, rows), row.names = FALSE)
+}
+
+# Relative bias of every method and level, one column per network.
+val_compare_table <- function(nets, level = "daily") {
+  cols <- lapply(names(nets), function(k) {
+    m <- nets[[k]]$metrics
+    m <- m[m$level == level, c("index", "method", "rel_bias")]
+    names(m)[3] <- k
+    m
+  })
+  d <- Reduce(function(a, b) merge(a, b, by = c("index", "method"),
+                                   all = TRUE), cols)
+  d$index <- factor(val_index[d$index], levels = val_index)
+  d <- d[order(d$index, abs(d[[names(nets)[1]]])), ]
+  tab <- data.frame(Index = d$index, Method = val_label[d$method])
+  for (k in names(nets)) tab[[val_networks[[k]]]] <- sprintf("%+.1f %%", d[[k]])
+  knitr::kable(tab, row.names = FALSE)
+}
+
+# Relative bias at the three levels of information, by network, for the
+# default method of each index.
+val_compare_plot <- function(nets) {
+  sel <- c(gdd = "average", ch = "hourly_linvill", cu = "hourly_linvill",
+           cp = "hourly_linvill")
+  levels <- c("daily", "monthly", "gridded")
+  op <- graphics::par(mfrow = c(2, 2), mar = c(3, 4.5, 2.5, 1),
+                      oma = c(2.5, 0, 0, 0))
+  on.exit(graphics::par(op))
+  for (ix in names(sel)) {
+    mat <- sapply(names(nets), function(k) {
+      m <- nets[[k]]$metrics
+      sapply(levels, function(lv) {
+        m$rel_bias[m$index == ix & m$level == lv & m$method == sel[[ix]]]
+      })
+    })
+    graphics::barplot(mat, beside = TRUE, col = val_level_col, border = NA,
+                      names.arg = c(ceaza = "CEAZA-Met (north)",
+                                    inia = "INIA (Maule)")[names(nets)],
+                      ylim = range(mat, 0) * 1.15, las = 1,
+                      ylab = "Relative bias (%)",
+                      main = paste0(val_index[[ix]], ", ",
+                                    val_label[[sel[[ix]]]]),
+                      cex.main = 0.9)
+    graphics::abline(h = 0, col = "grey40")
+  }
+  # One legend below the four panels.
+  graphics::par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0),
+                new = TRUE)
+  graphics::plot.new()
+  graphics::legend("bottom", legend = c("Daily extremes",
+                                        "Monthly climatology",
+                                        "WorldClim cell"),
+                   fill = val_level_col, border = NA, bty = "n", horiz = TRUE)
+}

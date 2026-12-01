@@ -18,7 +18,8 @@ in semi-arid north-central Chile. It was the first empirical validation of
 the package; the second, in the Maule region, is in
 [a companion article](validation-inia.html) with the same structure. Both
 follow the protocol of `vignette("validation")`, which also summarises
-what the two validations mean for the choice of a method.
+what the two validations mean for the choice of a method. The
+[summary across networks](validation-summary.html) puts both side by side.
 
 ## Data
 

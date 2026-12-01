@@ -79,6 +79,7 @@ articles:
     contents:
       - cauquenes
       - validation
+      - articles/validation-summary
       - articles/validation-ceaza
       - articles/validation-inia
       - articles/validate-your-data

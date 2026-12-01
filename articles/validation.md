@@ -16,24 +16,35 @@ made without empirical validation.
 
 ## Empirical validation so far
 
-thermify has been validated against observed hourly temperature at 30
-stations of the CEAZA-Met network in north-central Chile (264 heat and
-313 chill seasons, 7-2,543 m); see [Validation with observed hourly
-temperature: CEAZA-Met
-network](https://djwillichile.github.io/thermify/articles/validation-ceaza.html).
-In short, from daily extremes:
+thermify has been validated against observed hourly temperature in two
+regions of Chile:
 
-| Index | Best method | Bias of the season total |
-|----|----|----|
-| Degree-days, base 10 degC | average / Linvill reconstruction | +5.4 % / +6.0 % (sine +8.4 %) |
-| Chilling hours, 0-7.2 degC | Linvill reconstruction | +1.0 % (sine -9.4 %) |
-| Utah chill units | Linvill reconstruction | -9.3 % (sine -43.6 %) |
-| Chill portions | Linvill reconstruction | -4.3 % (sine -16.3 %) |
+- 30 stations of the CEAZA-Met network in the semi-arid north (264 heat
+  and 313 chill seasons, 7-2,543 m): [CEAZA-Met
+  validation](https://djwillichile.github.io/thermify/articles/validation-ceaza.html);
+- 12 stations of the INIA agrometeorological network in the Maule
+  region, central-south (108 heat and 121 chill seasons, 116-548 m):
+  [INIA
+  validation](https://djwillichile.github.io/thermify/articles/validation-inia.html).
 
-Monthly climatologies underestimate chilling hours by about a quarter,
-and WorldClim cells give much larger errors, which depend on elevation.
-These results come from arid and semi-arid sites; the central-south of
-Chile has not been validated yet.
+Relative bias of the season total from daily extremes (north / Maule):
+
+| Index                      | Method                 | Semi-arid north | Maule   |
+|----------------------------|------------------------|-----------------|---------|
+| Degree-days, base 10 degC  | average                | +5.4 %          | -1.5 %  |
+|                            | Linvill reconstruction | +6.0 %          | +4.4 %  |
+|                            | sine                   | +8.4 %          | +6.5 %  |
+| Chilling hours, 0-7.2 degC | Linvill reconstruction | +1.0 %          | +10.2 % |
+|                            | sine                   | -9.4 %          | -6.6 %  |
+| Utah chill units           | Linvill reconstruction | -9.3 %          | +0.9 %  |
+| Chill portions             | Linvill reconstruction | -4.3 %          | -0.7 %  |
+
+The Linvill reconstruction is the method for chill portions and Utah
+units in both regions. The bias of the daily degree-day methods and of
+chilling hours depends on the climate. Monthly climatologies
+underestimate chilling hours in the north and overestimate them in
+Maule; WorldClim cells give large, elevation-dependent errors in the
+mountainous north and much smaller ones in Maule.
 
 ## Verification summary
 

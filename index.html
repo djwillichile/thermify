@@ -53,6 +53,7 @@
     <li><a class="dropdown-item" href="articles/cauquenes.html">Tutorial: Cauquenes (Maule, Chile) from WorldClim 2.1</a></li>
     <li><a class="dropdown-item" href="articles/validation.html">Verification and validation protocol</a></li>
     <li><a class="dropdown-item" href="articles/validation-ceaza.html">Validation with observed hourly temperature: CEAZA-Met network</a></li>
+    <li><a class="dropdown-item" href="articles/validation-inia.html">Validation with observed hourly temperature: INIA agrometeorological network</a></li>
     <li><a class="dropdown-item" href="articles/validate-your-data.html">How to validate thermify with your own stations</a></li>
     <li><a class="dropdown-item" href="articles/climate-change.html">Projected change of thermal indices: WorldClim CMIP6</a></li>
   </ul>
@@ -190,6 +191,7 @@
 <li><p>The native <code>pchip_mp</code> engine reproduces tempify to within 1e-13 degC.</p></li>
 <li><p>A controlled experiment on <strong>synthetic</strong> temperatures (generated from WorldClim normals at four Maule sites) compares every degree-day method against hourly integrals at the daily, monthly and climatological levels: <a href="https://djwillichile.github.io/thermify/articles/gdd-synthetic.html">Degree-day methods compared on synthetic temperatures</a>. It complements, and does not replace, validation against observed stations.</p></li>
 <li><p><strong>Empirical validation</strong> against observed hourly temperature at 30 CEAZA-Met stations in north-central Chile (264 heat and 313 chill seasons): <a href="https://djwillichile.github.io/thermify/articles/validation-ceaza.html">results</a>. From daily extremes, chilling hours with the Linvill reconstruction are within 1 % and degree-days are overestimated by 5-8 % depending on the method.</p></li>
+<li><p><strong>Second empirical validation</strong> at 12 stations of the INIA agrometeorological network in the Maule region (108 heat and 121 chill seasons): <a href="https://djwillichile.github.io/thermify/articles/validation-inia.html">results</a>. From daily extremes, chill portions and Utah units with the Linvill reconstruction are within 1 %, and degree-days with the averaging method within -1.5 %.</p></li>
 <li><p>About 400 expectations in unit, acceptance (one per <a href="https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md" class="external-link">user story</a>), integration and error-path tests, with 94 % line coverage; see <a href="https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md" class="external-link"><code>docs/TESTING.md</code></a>.</p></li>
 </ul>
 <p>Computational verification is not empirical validation; see <code><a href="articles/validation.html">vignette("validation")</a></code> for the station-based protocol.</p>
@@ -223,7 +225,9 @@
 <div class="section level2">
 <h2 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
 </h2>
-<p>Hourly temperature records for the validation of thermify were provided by the <a href="https://www.ceaza.cl" class="external-link">Centro de Estudios Avanzados en Zonas Áridas (CEAZA)</a> through the CEAZA-Met network (<a href="https://www.ceazamet.cl" class="external-link">www.ceazamet.cl</a>). Monthly climate normals come from <a href="https://www.worldclim.org" class="external-link">WorldClim 2.1</a> (Fick &amp; Hijmans 2017).</p>
+<p>Hourly temperature records for the validation of thermify were provided by the <a href="https://www.ceaza.cl" class="external-link">Centro de Estudios Avanzados en Zonas Áridas (CEAZA)</a> through the CEAZA-Met network (<a href="https://www.ceazamet.cl" class="external-link">www.ceazamet.cl</a>), and by the Red Agrometeorológica de INIA (<a href="https://agrometeorologia.cl" class="external-link">www.agrometeorologia.cl</a>) in a collaboration between INIA and Universidad San Sebastián.</p>
+<p><img src="reference/figures/inia-agromet-logo.png" alt="Red Agrometeorológica de INIA" width="240"></p>
+<p>Monthly climate normals come from <a href="https://www.worldclim.org" class="external-link">WorldClim 2.1</a> (Fick &amp; Hijmans 2017).</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>

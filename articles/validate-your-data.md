@@ -7,9 +7,11 @@ hourly temperature**. This guide shows how to do that with your own
 stations, step by step, and how to share the results so that they help
 other users.
 
-So far the methods have been validated only in semi-arid north-central
-Chile ([CEAZA-Met
-validation](https://djwillichile.github.io/thermify/articles/validation-ceaza.md)).
+So far the methods have been validated in two regions of Chile: the
+semi-arid north ([CEAZA-Met
+validation](https://djwillichile.github.io/thermify/articles/validation-ceaza.md))
+and the Maule region ([INIA
+validation](https://djwillichile.github.io/thermify/articles/validation-inia.md)).
 Validations in other climates are very welcome: see the [call for
 validations](https://github.com/djwillichile/thermify/issues) on GitHub.
 

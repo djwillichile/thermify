@@ -19,6 +19,8 @@
   protocol](https://djwillichile.github.io/thermify/articles/validation.md):
 - [Validation with observed hourly temperature: CEAZA-Met
   network](https://djwillichile.github.io/thermify/articles/validation-ceaza.md):
+- [Validation with observed hourly temperature: INIA agrometeorological
+  network](https://djwillichile.github.io/thermify/articles/validation-inia.md):
 - [How to validate thermify with your own
   stations](https://djwillichile.github.io/thermify/articles/validate-your-data.md):
 - [Projected change of thermal indices: WorldClim

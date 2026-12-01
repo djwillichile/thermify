@@ -148,9 +148,12 @@ For semi-arid climates like north-central Chile:
 
 ## Limitations
 
-- Arid and semi-arid sites only. The central-south of Chile (INIA
-  agrometeorological network, Maule, Ñuble and O’Higgins) has not been
-  validated yet, and the conclusions may change in more humid climates.
+- Arid and semi-arid sites only. The validation in the Maule region,
+  with stations of the INIA agrometeorological network, is in [a
+  separate
+  article](https://djwillichile.github.io/thermify/articles/validation-inia.md);
+  several conclusions change there (degree-day and chilling-hour
+  biases).
 - Hourly means, not instantaneous or sub-hourly values, are the
   reference.
 - One base temperature (10 degrees C), no upper threshold; season

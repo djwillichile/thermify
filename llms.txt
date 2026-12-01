@@ -157,6 +157,14 @@ time and estimated time remaining).
   are within 1 % and degree-days are overestimated by 5-8 % depending on
   the method.
 
+- **Second empirical validation** at 12 stations of the INIA
+  agrometeorological network in the Maule region (108 heat and 121 chill
+  seasons):
+  [results](https://djwillichile.github.io/thermify/articles/validation-inia.html).
+  From daily extremes, chill portions and Utah units with the Linvill
+  reconstruction are within 1 %, and degree-days with the averaging
+  method within -1.5 %.
+
 - About 400 expectations in unit, acceptance (one per [user
   story](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)),
   integration and error-path tests, with 94 % line coverage; see
@@ -215,9 +223,16 @@ by participating you agree to abide by its terms.
 Hourly temperature records for the validation of thermify were provided
 by the [Centro de Estudios Avanzados en Zonas Áridas
 (CEAZA)](https://www.ceaza.cl) through the CEAZA-Met network
-([www.ceazamet.cl](https://www.ceazamet.cl)). Monthly climate normals
-come from [WorldClim 2.1](https://www.worldclim.org) (Fick & Hijmans
-2017).
+([www.ceazamet.cl](https://www.ceazamet.cl)), and by the Red
+Agrometeorológica de INIA
+([www.agrometeorologia.cl](https://agrometeorologia.cl)) in a
+collaboration between INIA and Universidad San Sebastián.
+
+![Red Agrometeorológica de
+INIA](reference/figures/inia-agromet-logo.png)
+
+Monthly climate normals come from [WorldClim
+2.1](https://www.worldclim.org) (Fick & Hijmans 2017).
 
 ## License
 
@@ -330,6 +345,8 @@ the code; data from third parties keep their own terms of use.
   protocol](https://djwillichile.github.io/thermify/articles/validation.md):
 - [Validation with observed hourly temperature: CEAZA-Met
   network](https://djwillichile.github.io/thermify/articles/validation-ceaza.md):
+- [Validation with observed hourly temperature: INIA agrometeorological
+  network](https://djwillichile.github.io/thermify/articles/validation-inia.md):
 - [How to validate thermify with your own
   stations](https://djwillichile.github.io/thermify/articles/validate-your-data.md):
 - [Projected change of thermal indices: WorldClim

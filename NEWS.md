@@ -2,6 +2,10 @@
 
 ## Documentation
 
+* New article "Validation across networks: summary": the CEAZA-Met and INIA
+  validations side by side (all methods, the three levels of information).
+  The two network articles now share one structure and the same tables and
+  figures.
 * New article "Validation with observed hourly temperature: INIA
   agrometeorological network": second empirical validation, at 12 stations
   of the Maule region (108 heat and 121 chill seasons, 2009-2025), with

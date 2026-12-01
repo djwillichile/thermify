@@ -70,8 +70,11 @@ inia_samples <- function(station, from, to, variable = 2002, pause = 2) {
                 desde = format(as.Date(from)), hasta = format(as.Date(to)),
                 pause = pause)
   if (length(r) && !is.data.frame(r)) {
-    stop("Unexpected samples from the INIA API for station ", station, ", ",
-         format(as.Date(from)), " to ", format(as.Date(to)), call. = FALSE)
+    # The API answers with a text message instead of samples, e.g. when the
+    # period is beyond the last date the key may query.
+    stop("INIA API, station ", station, ", ", format(as.Date(from)), " to ",
+         format(as.Date(to)), ": ", paste(as.character(r), collapse = " "),
+         call. = FALSE)
   }
   if (!length(r) || !NROW(r)) {
     return(data.frame(time = as.POSIXct(character(), tz = "Etc/GMT+4"),

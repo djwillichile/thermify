@@ -47,7 +47,9 @@ LC_ALL=C.UTF-8 Rscript data-raw/validation-inia/02-download.R
 LC_ALL=C.UTF-8 Rscript data-raw/validation-inia/03-validate.R
 ```
 
-The access is valid until 31 December 2026. During the first month INIA
+The access is valid until 31 December 2026 and covers data up to 31 December
+2025, so the last complete heat season is 2024 (September 2024 - April 2025)
+and the last chill season is 2025. During the first month INIA
 does not restrict the IP address; afterwards requests are accepted only
 from the registered server.
 

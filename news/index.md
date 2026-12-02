@@ -1,6 +1,12 @@
 # Changelog
 
-## thermify (development version)
+## thermify 0.6.1
+
+Prepares the first submission to CRAN. Computed results are unchanged.
+
+- The maintainer’s contact address is now <guillermo.f1990@gmail.com>.
+- `DESCRIPTION` declares the optional use of Python and the tempify
+  package through reticulate (`SystemRequirements`).
 
 ### Documentation
 

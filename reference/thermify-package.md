@@ -39,5 +39,5 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Guillermo Fuentes-Jaque <gfuentesj@correo.uss.cl>
+**Maintainer**: Guillermo Fuentes-Jaque <guillermo.f1990@gmail.com>
 ([ORCID](https://orcid.org/0000-0002-7864-4899))

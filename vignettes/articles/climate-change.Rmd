@@ -94,15 +94,19 @@ some, from a moderate warming.
 
 ### The choice of chill model changes the conclusion
 
-Under the same warming, **chilling hours fall by about half, but chill
-portions fall by less than a tenth**. Chilling hours count every hour
-between 0 and 7.2 degrees C and ignore that slightly warmer hours still
-contribute to chill accumulation; the Dynamic model, which describes chill
-accumulation and its reversal by heat, responds much less to a moderate
-warming. Studies that report future chill only as chilling hours therefore
-tend to overstate the loss (Luedeling et al. 2011). For planning,
-**prefer chill portions**, and report chilling hours only for comparison
-with older literature.
+In these maps, **chilling hours fall by about half, but chill portions fall
+by less than a tenth**. Part of that contrast is real: chilling hours count
+every hour between 0 and 7.2 degrees C and ignore that slightly warmer
+hours still contribute to chill accumulation, while the Dynamic model,
+which describes chill accumulation and its reversal by heat, responds much
+less to a moderate warming (Luedeling et al. 2011). But a large part comes
+from the monthly data: the observed hourly records of the INIA stations in
+the same area show a much smaller loss of chilling hours under the same
+warming ([below](#inia-stations-maule-region-delta-method)), while the
+change of chill portions is the same with both kinds of data. For
+planning, **prefer chill portions**: their change is robust to the data
+used, and chilling hours are best reported only for comparison with older
+literature.
 
 ## CEAZA-Met stations (north-central Chile): delta method
 
@@ -187,11 +191,10 @@ knitr::kable(tab, row.names = FALSE, caption = sprintf(paste(
 Because the changes are measured from the period of the records (about
 2015), the warming applied at the stations, about +1.0 degrees C under
 SSP2-4.5 and +1.4 degrees C under SSP5-8.5, is smaller than in the
-Cauquenes maps, which are measured from 1970-2000. Even so, the semi-arid
-north loses a larger share of its chill: the median station loses about
-**a fifth of its chill portions** (19 % under SSP2-4.5, 25 % under
-SSP5-8.5), against less than a tenth in Cauquenes for a larger warming.
-Under SSP2-4.5 the losses are largest on the coast (about 37 % at Coquimbo
+Cauquenes maps, which are measured from 1970-2000. The median station
+loses about **a fifth of its chill portions** (19 % under SSP2-4.5, 25 %
+under SSP5-8.5); the comparison with the Maule region, with the same
+method, is given in the next section. Under SSP2-4.5 the losses are largest on the coast (about 37 % at Coquimbo
 and Caleta El Toro and 31-33 % at La Serena, below 170 m) and smallest at
 the highest station (4 % at Los Molles, 2,543 m). No station loses all its chill
 portions. Chilling hours fall by about a third at the median station and
@@ -200,6 +203,197 @@ baseline is below 2 hours per season. Utah units can be negative because
 the Utah model subtracts chill for warm hours, so their relative changes
 are unstable near zero and exceed -100 % at some stations; use them with
 care in mild climates.
+
+## INIA stations (Maule region): delta method
+
+The same delta method is applied to the 12 stations of the
+[INIA validation](validation-inia.html), in the coastal secano and central
+valley of the Maule region; 7 of them are in the province of Cauquenes.
+Their records cover 2009-2025, and their midpoints (about 2017-2021) are
+later than those of the CEAZA-Met records, so the warming applied to them
+is smaller.
+
+![Red Agrometeorológica de INIA](../reference/figures/inia-agromet-logo.png){width=240px}
+
+Data: Red Agrometeorológica de INIA (1 December 2026). Agrometeorología:
+red agrometeorológica del Instituto de Investigaciones Agropecuarias
+(INIA). Available at: [www.agrometeorologia.cl](https://agrometeorologia.cl).
+The data were obtained in a collaboration between INIA and Universidad San
+Sebastián; only season means derived from them are published. Script:
+`data-raw/climate-change/04-inia-stations.R`.
+
+To test the method of the Cauquenes maps, **the same warming** is also
+applied to the WorldClim 1970-2000 monthly values of each station's cell,
+and the indices are computed with the method of the maps (monthly values
+densified to daily, hourly reconstruction with the Linvill model). Both
+estimates then receive exactly the same change, so their difference
+isolates the effect of the data: observed hourly records against a
+monthly climatology.
+
+```{r inia-table}
+inia_cc <- read.csv("data/cc-inia-stations.csv")
+inia_st <- read.csv("data/inia-stations.csv", encoding = "UTF-8")
+# Relative changes are computed for each model before taking the median
+# over the 14 GCMs: the monthly baseline includes each model's warming up
+# to the record period, so it differs between models.
+model_rel <- function(d) {
+  d <- d[abs(d$baseline) > 1e-9, ]
+  d$rel <- 100 * d$change / d$baseline
+  d$dt <- (d$delta_tmin + d$delta_tmax) / 2
+  d$per_degree <- d$rel / d$dt
+  if ("monthly_change" %in% names(d)) {
+    d$mrel <- 100 * d$monthly_change / d$monthly_baseline
+  }
+  d
+}
+station_median <- function(d) {
+  cols <- intersect(c("rel", "mrel", "per_degree", "dt", "delta_tmin",
+                      "delta_tmax"), names(d))
+  stats::aggregate(d[cols], d[c("station", "ssp", "index")], stats::median)
+}
+inia_med <- station_median(model_rel(inia_cc))
+pct <- function(v) sprintf("%+.0f", ifelse(abs(v) < 0.5, 0, v))
+pct_range <- function(v) sprintf("%s %% (%s to %s)", pct(stats::median(v)),
+                                 pct(min(v)), pct(max(v)))
+agree <- stats::aggregate(change ~ station + ssp + index, data = inia_cc,
+                          FUN = function(v) all(v < 0) || all(v > 0))
+tab <- do.call(rbind, lapply(c("245", "585"), function(s) {
+  do.call(rbind, lapply(names(index_label), function(ix) {
+    x <- inia_med[inia_med$ssp == as.integer(s) & inia_med$index == ix, ]
+    a <- agree[agree$ssp == as.integer(s) & agree$index == ix, ]
+    data.frame(Scenario = ssp_label[[s]], Index = index_label[[ix]],
+               `Observed records` = pct_range(x$rel),
+               `Monthly climatology` = pct_range(x$mrel),
+               `Stations where all GCMs agree on the sign` =
+                 sprintf("%d of %d", sum(a$change), nrow(a)),
+               check.names = FALSE)
+  }))
+}))
+warm_inia <- stats::aggregate(cbind(delta_tmin, delta_tmax) ~ ssp,
+                              data = inia_med, FUN = stats::median)
+knitr::kable(tab, row.names = FALSE, caption = sprintf(paste(
+  "INIA stations, relative change to 2041-2060: median over the 12 stations",
+  "(each station: median of 14 GCMs) and range over the stations, from the",
+  "observed hourly records and from the WorldClim monthly values with the",
+  "same warming. Median warming applied: SSP2-4.5 %+.1f degC (Tmin) and",
+  "%+.1f degC (Tmax); SSP5-8.5 %+.1f and %+.1f degC."),
+  warm_inia$delta_tmin[warm_inia$ssp == 245],
+  warm_inia$delta_tmax[warm_inia$ssp == 245],
+  warm_inia$delta_tmin[warm_inia$ssp == 585],
+  warm_inia$delta_tmax[warm_inia$ssp == 585]))
+```
+
+```{r inia-methods, fig.height = 4.6}
+x <- inia_med[inia_med$ssp == 245, ]
+x$label <- inia_st$label[match(x$station, inia_st$station)]
+x$elevation <- inia_st$elevation[match(x$station, inia_st$station)]
+op <- par(mfrow = c(1, 2), mar = c(4.5, 12, 3, 1))
+for (ix in c("ch", "cp")) {
+  d <- x[x$index == ix, ]
+  d <- d[order(d$elevation, decreasing = TRUE), ]
+  rng <- range(c(d$rel, d$mrel, 0))
+  plot(NA, xlim = rng, ylim = c(0.5, nrow(d) + 0.5), yaxt = "n",
+       xlab = "Relative change, SSP2-4.5 (%)", ylab = "",
+       main = index_label[[ix]], cex.main = 0.95)
+  axis(2, at = seq_len(nrow(d)), labels = d$label, las = 1, cex.axis = 0.75)
+  abline(v = 0, col = "grey50")
+  segments(d$rel, seq_len(nrow(d)), d$mrel, seq_len(nrow(d)), col = "grey70")
+  points(d$rel, seq_len(nrow(d)), pch = 21, bg = "#0B8FA3", col = "white",
+         cex = 1.3)
+  points(d$mrel, seq_len(nrow(d)), pch = 21, bg = "#E8702A", col = "white",
+         cex = 1.3)
+  if (ix == "ch") legend("bottomleft", bty = "n", cex = 0.8, pch = 21,
+                         pt.bg = c("#0B8FA3", "#E8702A"), col = "white",
+                         pt.cex = 1.3,
+                         legend = c("Observed records", "Monthly climatology"))
+}
+par(op)
+```
+
+Each row is a station, ordered by elevation (median of 14 GCMs, SSP2-4.5;
+both estimates receive the same warming).
+
+* **Chill portions are robust to the data, chilling hours are not.** With
+  the same warming, the observed records and the monthly climatology give
+  almost the same change of chill portions, but the monthly climatology
+  more than triples the loss of chilling hours, and at some coastal stations it
+  loses more than half of them where the observed records lose a fifth or
+  less. The validation showed the same weakness: densified monthly
+  climatologies overestimate present-day chilling hours by about a third
+  in this region. A plausible explanation, not tested here, is that a
+  climatology without day-to-day variability puts most winter nights inside
+  the 0-7.2 degrees C window, so that a warming moves them out of it
+  together; in the observed records, part of the loss is offset by frosty
+  hours below 0 degrees C that warm into the window.
+* **Every model projects a loss of chill and a gain of degree-days at every
+  station.** Under SSP2-4.5 the loss of chill portions ranges from
+  `r cp_lo <- x[x$index == "cp", ]; sprintf("%.1f %% at %s", max(cp_lo$rel), cp_lo$label[which.max(cp_lo$rel)])`
+  to `r sprintf("%.1f %% at %s", min(cp_lo$rel), cp_lo$label[which.min(cp_lo$rel)])`,
+  far less than in the north.
+
+### The north and the Maule region compared
+
+Both networks are now analysed with the same method, but the warming
+applied differs between them, because their records cover different
+periods. The table therefore also gives the change per degree of warming
+(the mean of the changes of the minimum and maximum temperature).
+
+```{r networks-compare}
+ceaza_med <- station_median(model_rel(stations_cc))
+per_network <- function(d, net) {
+  do.call(rbind, lapply(c("245", "585"), function(s) {
+    do.call(rbind, lapply(names(index_label), function(ix) {
+      z <- d[d$ssp == as.integer(s) & d$index == ix, ]
+      data.frame(network = net, ssp = s, index = ix,
+                 warming = stats::median(z$dt), rel = stats::median(z$rel),
+                 per_degree = stats::median(z$per_degree))
+    }))
+  }))
+}
+cmp <- rbind(per_network(ceaza_med, "ceaza"), per_network(inia_med, "inia"))
+cmp_tab <- do.call(rbind, lapply(c("245", "585"), function(s) {
+  do.call(rbind, lapply(names(index_label), function(ix) {
+    a <- cmp[cmp$network == "ceaza" & cmp$ssp == s & cmp$index == ix, ]
+    b <- cmp[cmp$network == "inia" & cmp$ssp == s & cmp$index == ix, ]
+    data.frame(Scenario = ssp_label[[s]], Index = index_label[[ix]],
+               `North (CEAZA-Met)` = sprintf("%+.0f %% (%+.0f %%/degC)",
+                                             a$rel, a$per_degree),
+               `Maule (INIA)` = sprintf("%+.0f %% (%+.0f %%/degC)",
+                                        b$rel, b$per_degree),
+               check.names = FALSE)
+  }))
+}))
+w <- cmp[cmp$index == "gdd", ]
+knitr::kable(cmp_tab, row.names = FALSE, caption = sprintf(paste(
+  "Median relative change over the stations of each network to 2041-2060,",
+  "and change per degree of warming, from the observed hourly records",
+  "(delta method). Median warming applied (mean of Tmin and Tmax):",
+  "SSP2-4.5 %+.1f degC in the north and %+.1f degC in the Maule region;",
+  "SSP5-8.5 %+.1f and %+.1f degC."),
+  w$warming[w$network == "ceaza" & w$ssp == "245"],
+  w$warming[w$network == "inia" & w$ssp == "245"],
+  w$warming[w$network == "ceaza" & w$ssp == "585"],
+  w$warming[w$network == "inia" & w$ssp == "585"]))
+```
+
+```{r compare-numbers}
+pd <- function(net, ix, s = "245") {
+  round(abs(cmp$per_degree[cmp$network == net & cmp$index == ix &
+                             cmp$ssp == s]))
+}
+```
+
+* **Degree-days respond alike in both regions**, about
+  `r pd("inia", "gdd")` % more per degree of warming.
+* **Winter chill is two to more than three times as sensitive in the
+  semi-arid north.** Per degree of warming, chill portions fall by about
+  `r pd("ceaza", "cp")` % in the north against `r pd("inia", "cp")` % in
+  the Maule region, chilling hours by `r pd("ceaza", "ch")` % against
+  `r pd("inia", "ch")` %, and Utah units by `r pd("ceaza", "cu")` % against
+  `r pd("inia", "cu")` %. This is consistent with the Dynamic model, in
+  which a cold winter loses little chill from a moderate warming while a
+  mild one loses much more, as the coldest part of the province of
+  Cauquenes already showed in the maps above.
 
 ## Through time: historical series and four scenarios
 
@@ -448,9 +642,12 @@ from the projections.
   monthly climatologies were underestimated by about 25 % in the semi-arid
   north and overestimated by 34 % in the Maule region, which includes
   Cauquenes; chill portions were less affected (-11 % and +6 %). Changes
-  are less affected than absolute values but not immune. The station analysis avoids this by
-  using the observed hourly records, but assumes that day-to-day and
-  diurnal variability stay as they are.
+  are less affected than absolute values but not immune: at the INIA
+  stations, under the same warming, the monthly method gives the same
+  change of chill portions as the observed records but more than three
+  times their loss of chilling hours. The station analysis avoids this by using
+  the observed hourly records, but assumes that day-to-day and diurnal
+  variability stay as they are.
 * **Model spread.** The table shows the range of 14 GCMs; some (for
   example CanESM5 and UKESM1-0-LL) warm more than most models. The median
   is the summary to use.

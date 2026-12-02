@@ -96,9 +96,23 @@ Missing days before the threshold make the date `NA` unless
 
 ## Rasters
 
-`thermify_rast()` takes two 12-layer `SpatRaster` objects and writes one
-multi-layer file per index (season, annual and monthly totals), reporting
+`thermify_rast()` takes two 12-layer monthly `SpatRaster` objects, or two
+daily series with `input = "daily"`, and writes one multi-layer file per
+index (season, annual and monthly totals), reporting
 progress by blocks with elapsed and estimated remaining time
 (`progress = TRUE`, or `options(thermify.progress = TRUE)`). For WorldClim
 2.1 at 30 arc-seconds, `worldclim_region()` reads only the region of
 interest. See `vignette("cauquenes")`.
+
+## Citing thermify
+
+If you use thermify in a publication, report or presentation, please cite
+it:
+
+```{r, eval = FALSE}
+citation("thermify")
+```
+
+Please also cite the original publications of the methods you use (listed
+in the References of each function's help page) and the sources of the
+data, following their terms of use.

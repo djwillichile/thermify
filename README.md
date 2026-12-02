@@ -158,9 +158,9 @@ progress (blocks done, elapsed time and estimated time remaining).
 * **Summary across networks**: both validations side by side,
   [summary](https://djwillichile.github.io/thermify/articles/validation-summary.html).
 
-* About 620 expectations in unit, acceptance (one per
+* About 730 expectations in unit, acceptance (one per
   [user story](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)), integration and error-path tests,
-  with 88 % line coverage without the optional network and Python tests; see [`docs/TESTING.md`](https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md).
+  with 89 % line coverage without the optional network and Python tests; see [`docs/TESTING.md`](https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md).
 
 Computational verification is not empirical validation; see
 `vignette("validation")` for the station-based protocol.

@@ -31,19 +31,19 @@ are skipped with an explicit message:
 
 The CI job `full tests` sets all of them and fails if any test is skipped.
 
-## Status (development version after 0.5.1)
+## Status (thermify 0.6.0)
 
-Default run (`NOT_CRAN=true`, without the optional groups): 624
-expectations in 27 files, 0 failures, 6 skipped; line coverage 87.6 %
+Default run (`NOT_CRAN=true`, without the optional groups): 733
+expectations in 29 files, 0 failures, 7 skipped; line coverage 89.2 %
 (`covr::package_coverage()`).
 
 | File | Coverage |
 |---|---|
 | chill_hours, chill_portions, chill_units, data, profiles, threshold, utils-validate | 100 % |
-| engine, thermify, hourly, thermify_rast, degree_days | 97-99 % |
+| engine, thermify, hourly, degree_days, chelsa, thermify_rast | 96-99 % |
 | validation, plot, progress, densify, periods, tempify-install | 89-95 % |
 | ensemble | 81 % |
-| worldclim | 37 % (its remote reads run only with `THERMIFY_ONLINE_TESTS=true`) |
+| worldclim | 45 % (its remote reads run only with `THERMIFY_ONLINE_TESTS=true`) |
 
 With every optional group enabled, v0.1.0 had 397 expectations and 93.6 %
 line coverage.

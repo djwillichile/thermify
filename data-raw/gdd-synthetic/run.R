@@ -9,7 +9,7 @@
 # vignette("validation")).
 #
 # Design
-#   1. Daily extremes: WorldClim monthly normals densified with pchip_mp
+#   1. Daily extremes: WorldClim monthly normals densified with pchip_mp_smooth
 #      plus day-to-day anomalies (bivariate AR(1), lag-1 0.7, correlated
 #      tmin/tmax shocks) and a yearly anomaly shared by tmin and tmax.
 #   2. Hourly temperature ("truth"): Parton & Logan (1981) diurnal model
@@ -23,7 +23,7 @@
 #        daily     : daily min/max of the hourly series + each daily method,
 #                    and hourly reconstruction (Linvill) + degree-hours;
 #        monthly   : each year's monthly means of the daily extremes,
-#                    densified with pchip_mp, + each daily method;
+#                    densified with pchip_mp_smooth, + each daily method;
 #        climatology: the 30-year mean monthly extremes densified once,
 #                    compared with every year (adds interannual variability).
 #   5. Metrics per site, level, method, base and upper threshold for the

@@ -16,7 +16,9 @@ Version 0.6.1:
 
 0 errors | 0 warnings | 1 note
 
-* New submission.
+* New submission. The same NOTE lists possibly misspelled words in the
+  DESCRIPTION; they are correct (see "Spelling" below). This was the
+  only NOTE on win-builder (R-devel and R-release).
 
 ## Notes for the CRAN team
 

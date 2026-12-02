@@ -49,6 +49,8 @@
 
 ## Documentation
 
+* README in Spanish, `README.es.md`, linked from the English README (#30).
+
 * Article "Projected change of thermal indices": new section with the delta
   method at the 12 INIA stations of the Maule region
   (`data-raw/climate-change/04-inia-stations.R`), and a comparison of the

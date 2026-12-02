@@ -64,4 +64,4 @@ summarised under "Next". `NEWS.md` has the full change log.
       Zalom et al. (1983) (#2).
 - [x] `chelsa_region()` for CHELSA V2.1 climatologies (#67).
 - [ ] CHELSA documented example in the Cauquenes tutorial (#31, PR #64).
-- [ ] README in Spanish (#30).
+- [x] README in Spanish (#30).

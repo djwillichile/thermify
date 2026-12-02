@@ -8,6 +8,7 @@
 ^examples$
 ^bench$
 ^README\.Rmd$
+^README\.es\.md$
 ^codemeta\.json$
 ^\.lintr$
 ^pkgdown-site$

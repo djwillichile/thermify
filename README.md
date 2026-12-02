@@ -9,6 +9,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23841856.svg)](https://doi.org/10.5281/zenodo.23841856)
 <!-- badges: end -->
 
+**English** | [Español](https://github.com/djwillichile/thermify/blob/main/README.es.md)
+
 **Degree-days and winter chill from any temperature data, from a weather
 station to a whole region, in one R call.**
 

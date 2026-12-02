@@ -78,6 +78,62 @@ test_that("cutoffs are distinct when the upper threshold is exceeded", {
                            cutoff = "vertical"), 0)
 })
 
+test_that("cutoffs follow the UC IPM definitions (Zalom et al. 1983)", {
+  # UC IPM (ipm.ucanr.edu/weather/ddconcepts.html), after Zalom et al.
+  # (1983): with a horizontal cutoff "the area above the upper threshold is
+  # subtracted from the area above the lower threshold"; with an
+  # intermediate cutoff it "is subtracted twice"; with a vertical cutoff "no
+  # development occurs when a temperature is above the upper threshold".
+  # DD(T) below is the degree-days above T with no upper threshold.
+  set.seed(7)
+  tmin <- runif(300, -5, 25)
+  tmax <- tmin + runif(300, 0, 22)
+  tnext <- pmin(tmax, tmin + runif(300, -4, 4))
+  L <- 10; U <- 30
+  for (m in c("single_sine", "single_triangle", "double_sine",
+              "double_triangle")) {
+    dd <- function(base, ...) degree_days(tmin, tmax, method = m, base = base,
+                                          tmin_next = tnext, ...)
+    expect_equal(dd(L, upper = U, cutoff = "horizontal"), dd(L) - dd(U))
+    # Below 2U - L (50 degC here) the rate stays positive and the
+    # intermediate cutoff is exactly the published definition.
+    expect_true(all(tmax < 2 * U - L))
+    expect_equal(dd(L, upper = U, cutoff = "intermediate"),
+                 dd(L) - 2 * dd(U))
+    expect_true(all(dd(L, upper = U, cutoff = "vertical") <=
+                      dd(L, upper = U, cutoff = "intermediate") + 1e-12))
+  }
+})
+
+test_that("worked single-triangle example for the three cutoffs", {
+  # Tmin 10, Tmax 40, thresholds 10 and 30 degC. For a single triangle the
+  # fraction of the day above T is (Tmax - T) / (Tmax - Tmin), so
+  #   DD(T) = (Tmax - T)^2 / (2 (Tmax - Tmin)):
+  #   DD(10) = 900 / 60 = 15,  DD(30) = 100 / 60 = 5 / 3,
+  #   fraction above 30 = 10 / 30 = 1 / 3.
+  args <- list(tmin = 10, tmax = 40, method = "single_triangle", base = 10,
+               upper = 30)
+  expect_equal(do.call(degree_days, c(args, cutoff = "horizontal")),
+               15 - 5 / 3)
+  expect_equal(do.call(degree_days, c(args, cutoff = "intermediate")),
+               15 - 2 * 5 / 3)
+  expect_equal(do.call(degree_days, c(args, cutoff = "vertical")),
+               15 - 5 / 3 - 20 / 3)
+})
+
+test_that("intermediate cutoff floors the rate at zero above 2U - L", {
+  # Thresholds 10 and 20 degC, Tmax 40: above 30 degC (2U - L) the
+  # published "subtract twice" rule would give a negative rate. thermify
+  # floors it at zero, adding back DD(2U - L).
+  args <- list(tmin = 10, tmax = 40, method = "single_triangle", base = 10,
+               upper = 20)
+  dd <- function(b) degree_days(10, 40, method = "single_triangle", base = b)
+  expect_equal(do.call(degree_days, c(args, cutoff = "intermediate")),
+               dd(10) - 2 * dd(20) + dd(30))
+  expect_gt(do.call(degree_days, c(args, cutoff = "intermediate")),
+            dd(10) - 2 * dd(20))
+})
+
 test_that("double methods average two half days", {
   tmin <- c(5, 9); tmax <- c(25, 27)
   ss <- degree_days(c(5, 9), c(25, 25), base = 10)

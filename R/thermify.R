@@ -29,7 +29,9 @@
 #'   hourly model.
 #' @param temporal Densification engine for monthly input: `"auto"`,
 #'   `"tempify"` or `"native"` (see [densify_monthly()]).
-#' @param interpolation Densification method, default `"pchip_mp"`.
+#' @param interpolation Densification method, default `"pchip_mp"`;
+#'   `"pchip_mp_smooth"` removes the steps at month boundaries (see
+#'   [densify_monthly()]).
 #' @param consistency `"check"` or `"mean_range"` (see [densify_monthly()]).
 #' @param indices Any of `"gdd"`, `"ch"`, `"cu"`, `"cp"`.
 #' @param gdd_methods GDD methods: `"average"`, `"modified_average"`,

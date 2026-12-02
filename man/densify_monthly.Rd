@@ -20,9 +20,9 @@ location and 12 columns (January to December), in degrees Celsius.}
 \item{year}{Reference calendar year. Default 2023 (365 days); leap years
 give 366 days.}
 
-\item{method}{Interpolation method. \code{"pchip_mp"} (default) or \code{"pchip"}
-for both engines; tempify also offers \code{"linear"}, \code{"akima"}, \code{"cubic"}
-and \code{"fourier"}.}
+\item{method}{Interpolation method. \code{"pchip_mp"} (default),
+\code{"pchip_mp_smooth"} or \code{"pchip"} for both engines; tempify also offers
+\code{"linear"}, \code{"akima"}, \code{"cubic"} and \code{"fourier"}.}
 
 \item{engine}{\code{"auto"}, \code{"tempify"} or \code{"native"}.}
 
@@ -58,11 +58,21 @@ otherwise.
 
 \section{Mean preservation and its side effects}{
 
-The tempify mean-preserving step adds the residual of each month uniformly
-to its days. Monthly means are therefore reproduced exactly (up to the
-convergence tolerance), but the daily curve is piecewise shifted and can
-show small steps at month boundaries. \code{\link[=densify_diagnostics]{densify_diagnostics()}} reports the
-magnitude of those steps.
+The tempify mean-preserving step (\code{"pchip_mp"}) adds the residual of each
+month uniformly to its days. Monthly means are therefore reproduced
+exactly (up to the convergence tolerance), but the daily curve is
+piecewise shifted and shows small steps at month boundaries (up to about
+0.3 degrees C for a typical seasonal cycle, larger than the day-to-day
+changes within months). \code{\link[=densify_diagnostics]{densify_diagnostics()}} reports the magnitude of
+those steps.
+
+\code{"pchip_mp_smooth"} removes the steps. It starts from the same PCHIP curve
+and adds a smooth correction instead of a uniform one: of all the
+corrections that make every monthly mean exact, the one with the
+smallest sum of squared second differences over the (cyclic) year. The
+correction is linear in the monthly residuals, so it is exact in one
+step, and it is the same with both engines (the PCHIP curve comes from
+the engine, the correction is computed in R).
 }
 
 \section{Physical consistency}{

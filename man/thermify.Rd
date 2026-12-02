@@ -49,7 +49,9 @@ hourly model.}
 \item{temporal}{Densification engine for monthly input: \code{"auto"},
 \code{"tempify"} or \code{"native"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
-\item{interpolation}{Densification method, default \code{"pchip_mp"}.}
+\item{interpolation}{Densification method, default \code{"pchip_mp"};
+\code{"pchip_mp_smooth"} removes the steps at month boundaries (see
+\code{\link[=densify_monthly]{densify_monthly()}}).}
 
 \item{consistency}{\code{"check"} or \code{"mean_range"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 

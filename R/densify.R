@@ -19,11 +19,21 @@
 #'   otherwise.
 #'
 #' @section Mean preservation and its side effects:
-#' The tempify mean-preserving step adds the residual of each month uniformly
-#' to its days. Monthly means are therefore reproduced exactly (up to the
-#' convergence tolerance), but the daily curve is piecewise shifted and can
-#' show small steps at month boundaries. [densify_diagnostics()] reports the
-#' magnitude of those steps.
+#' The tempify mean-preserving step (`"pchip_mp"`) adds the residual of each
+#' month uniformly to its days. Monthly means are therefore reproduced
+#' exactly (up to the convergence tolerance), but the daily curve is
+#' piecewise shifted and shows small steps at month boundaries (up to about
+#' 0.3 degrees C for a typical seasonal cycle, larger than the day-to-day
+#' changes within months). [densify_diagnostics()] reports the magnitude of
+#' those steps.
+#'
+#' `"pchip_mp_smooth"` removes the steps. It starts from the same PCHIP curve
+#' and adds a smooth correction instead of a uniform one: of all the
+#' corrections that make every monthly mean exact, the one with the
+#' smallest sum of squared second differences over the (cyclic) year. The
+#' correction is linear in the monthly residuals, so it is exact in one
+#' step, and it is the same with both engines (the PCHIP curve comes from
+#' the engine, the correction is computed in R).
 #'
 #' @section Physical consistency:
 #' Independent interpolation of `tmin` and `tmax` can, in principle, produce
@@ -39,9 +49,9 @@
 #'   location and 12 columns (January to December), in degrees Celsius.
 #' @param year Reference calendar year. Default 2023 (365 days); leap years
 #'   give 366 days.
-#' @param method Interpolation method. `"pchip_mp"` (default) or `"pchip"`
-#'   for both engines; tempify also offers `"linear"`, `"akima"`, `"cubic"`
-#'   and `"fourier"`.
+#' @param method Interpolation method. `"pchip_mp"` (default),
+#'   `"pchip_mp_smooth"` or `"pchip"` for both engines; tempify also offers
+#'   `"linear"`, `"akima"`, `"cubic"` and `"fourier"`.
 #' @param engine `"auto"`, `"tempify"` or `"native"`.
 #' @param consistency `"check"` or `"mean_range"`.
 #'
@@ -84,13 +94,20 @@ densify_monthly <- function(tmin, tmax, year = 2023, method = "pchip_mp",
     engine <- if (tempify_available()) "tempify" else "native"
     if (engine == "native") note_tempify_fallback()
   }
-  if (engine == "native" && !method %in% c("pchip", "pchip_mp")) {
-    stop("The native engine implements \"pchip\" and \"pchip_mp\" only; ",
-         "use engine = \"tempify\" for other methods.", call. = FALSE)
+  if (engine == "native" &&
+      !method %in% c("pchip", "pchip_mp", "pchip_mp_smooth")) {
+    stop("The native engine implements \"pchip\", \"pchip_mp\" and ",
+         "\"pchip_mp_smooth\" only; use engine = \"tempify\" for other ",
+         "methods.", call. = FALSE)
   }
   dates <- seq(as.Date(sprintf("%d-01-01", year)),
                as.Date(sprintf("%d-12-31", year)), by = "day")
   run <- function(x) {
+    if (method == "pchip_mp_smooth") {
+      base <- if (engine == "tempify") densify_tempify(x, year, "pchip") else
+        densify_native(x, year, "pchip")
+      return(smooth_mean_correction(base, x, year))
+    }
     if (engine == "tempify") densify_tempify(x, year, method) else
       densify_native(x, year, method)
   }
@@ -254,6 +271,45 @@ densify_native <- function(m, year, method) {
   }
   out[ok, ] <- daily
   out
+}
+
+# Smooth mean-preserving correction ("pchip_mp_smooth"). For a year of n
+# days and the 12 x n matrix A of monthly averaging weights, the correction
+# c of a daily curve minimises sum((D c)^2), with D the cyclic second
+# difference operator, subject to A c = r (r: monthly residuals of the
+# curve). The solution is linear in r, c = W r, with W (n x 12) from the
+# KKT system
+#   [ D'D  A' ] [ W ]   [ 0 ]
+#   [ A    0  ] [ L ] = [ I ].
+# D'D is singular (constants), but the system is not, because A fixes the
+# level. W depends only on the calendar, so it is cached per year length.
+smooth_mean_weights <- function(year) {
+  n <- ncol_days(year)
+  key <- paste0("smooth_mean_weights_", n)
+  if (!is.null(the[[key]])) return(the[[key]])
+  dates <- as.Date(sprintf("%d-01-01", year)) + seq_len(n) - 1L
+  month <- as.integer(format(dates, "%m"))
+  A <- t(vapply(1:12, function(k) (month == k) / sum(month == k),
+                numeric(n)))
+  nxt <- c(2:n, 1L)
+  prv <- c(n, 1:(n - 1L))
+  D <- diag(n)
+  D <- D[nxt, ] - 2 * D + D[prv, ]
+  K <- rbind(cbind(crossprod(D), t(A)), cbind(A, matrix(0, 12L, 12L)))
+  W <- solve(K, rbind(matrix(0, n, 12L), diag(12L)))[seq_len(n), ]
+  the[[key]] <- W
+  W
+}
+
+smooth_mean_correction <- function(daily, monthly, year) {
+  n <- ncol_days(year)
+  dates <- as.Date(sprintf("%d-01-01", year)) + seq_len(n) - 1L
+  month <- as.integer(format(dates, "%m"))
+  recon <- vapply(1:12, function(k) rowMeans(daily[, month == k,
+                                                   drop = FALSE]),
+                  numeric(nrow(daily)))
+  recon <- matrix(recon, nrow = nrow(daily))
+  daily + (monthly - recon) %*% t(smooth_mean_weights(year))
 }
 
 # ---------------------------------------------------------------------------

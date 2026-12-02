@@ -21,7 +21,7 @@ thermify_rast(
   year = 2023,
   latitude = NULL,
   temporal = c("auto", "tempify", "native"),
-  interpolation = "pchip_mp",
+  interpolation = "pchip_mp_smooth",
   consistency = c("check", "mean_range"),
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"),
@@ -76,8 +76,9 @@ thermify_rast(
 
 - interpolation:
 
-  Densification method, default `"pchip_mp"`; `"pchip_mp_smooth"`
-  removes the steps at month boundaries (see
+  Densification method: `"pchip_mp_smooth"` (default), `"pchip_mp"` (the
+  tempify algorithm, with small steps at month boundaries) or `"pchip"`
+  (see
   [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md)).
 
 - consistency:
@@ -252,9 +253,9 @@ out$gdd_single_sine_b10
 #> extent      : -72.4, -72.3, -36, -35.9  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
 #> source      : gdd_single_sine_b10.tif
-#> names       :      season,      annual, m01, m02,        m03,       m04, ...
-#> min values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...
-#> max values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...
+#> names       :      season,      annual, m01, m02,        m03,        m04, ...
+#> min values  : 1686.115479, 1865.506104, 310, 280, 236.399139, 152.888092, ...
+#> max values  : 1686.115479, 1865.506104, 310, 280, 236.399139, 152.888092, ...
 #> unit        : degC day
 
 # Daily input: one layer per day, dates in terra::time() or `dates`

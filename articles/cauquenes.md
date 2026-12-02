@@ -122,7 +122,7 @@ legend("top", c("tmin", "tmax"), col = c("#2c7bb6", "#d7191c"), pch = 19,
 
 [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
 densifies the 12 monthly values of a cell to daily values with a
-mean-preserving interpolation (`pchip_mp`), reconstructs hourly
+mean-preserving interpolation (`pchip_mp_smooth`), reconstructs hourly
 temperatures (Linvill model) and accumulates the indices over the heat
 season (1 September - 30 April) and the chill season (1 May - 31
 August).
@@ -143,7 +143,7 @@ tmin_town <- unlist(extract(tmin, town, ID = FALSE))
 tmax_town <- unlist(extract(tmax, town, ID = FALSE))
 
 res <- thermify(tmin_town, tmax_town, input = "monthly", latitude = -35.97,
-                temporal = "native", interpolation = "pchip_mp",
+                temporal = "native", interpolation = "pchip_mp_smooth",
                 indices = c("gdd", "ch", "cu", "cp"),
                 gdd_methods = c("average", "single_sine", "double_sine"),
                 base = c(5, 10), ch_methods = c("sine", "hourly"))
@@ -159,10 +159,10 @@ season
 #> 3   gdd_single_sine_b5 2690.4    degC day
 #> 4  gdd_single_sine_b10 1542.0    degC day
 #> 5   gdd_double_sine_b5 2690.9    degC day
-#> 6  gdd_double_sine_b10 1542.1    degC day
-#> 7              ch_sine  827.3           h
-#> 8            ch_hourly  970.0           h
-#> 9              cu_utah 1944.5 chill units
+#> 6  gdd_double_sine_b10 1542.2    degC day
+#> 7              ch_sine  828.1           h
+#> 8            ch_hourly  973.0           h
+#> 9              cu_utah 1943.0 chill units
 #> 10          cp_dynamic   92.7    portions
 ```
 
@@ -212,20 +212,20 @@ indices, their units and layers:
 
 maps <- thermify_rast(
   tmin, tmax, output_dir = file.path(tempdir(), "cauquenes-rasters"),
-  temporal = "native", interpolation = "pchip_mp",
+  temporal = "native", interpolation = "pchip_mp_smooth",
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"), base = 10,
   ch_methods = c("sine", "hourly"), progress = FALSE)
 maps
 #> <thermify_rast> 6 indices, 88 x 98 cells, 4554 valid
-#> engine: native | interpolation: pchip_mp | reference year: 2023 
+#> engine: native | interpolation: pchip_mp_smooth | reference year: 2023 
 #>   gdd_average_b10          [degC day]     season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   gdd_single_sine_b10      [degC day]     season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   ch_sine                  [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   ch_hourly                [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cu_utah                  [chill units]  season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cp_dynamic               [portions]     season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
-#> files in: /tmp/RtmpMemsYj/cauquenes-rasters
+#> files in: /tmp/RtmpqcdWLR/cauquenes-rasters
 ```
 
 [`summary()`](https://rspatial.github.io/terra/reference/summary.html)
@@ -236,19 +236,19 @@ gives the spatial statistics of the seasonal totals over the province
 
 summary(maps, digits = 1)
 #>                 index  layer       units cells   mean    min    p05 median
-#> 1     gdd_average_b10 season    degC day  4554 1247.1  573.3  800.0 1280.9
-#> 2 gdd_single_sine_b10 season    degC day  4554 1331.1  747.1  935.8 1360.1
-#> 3             ch_sine season           h  4554  942.9  305.5  553.3  934.8
-#> 4           ch_hourly season           h  4554 1117.1  254.0  558.0 1117.0
-#> 5             cu_utah season chill units  4554 2087.3 1695.5 1789.0 2044.0
-#> 6          cp_dynamic season    portions  4554   92.9   86.6   89.6   93.0
+#> 1     gdd_average_b10 season    degC day  4554 1247.1  573.1  800.0 1280.9
+#> 2 gdd_single_sine_b10 season    degC day  4554 1331.1  747.2  935.8 1360.1
+#> 3             ch_sine season           h  4554  943.2  305.7  554.2  935.2
+#> 4           ch_hourly season           h  4554 1117.2  262.0  560.0 1117.0
+#> 5             cu_utah season chill units  4554 2087.5 1693.0 1790.0 2045.2
+#> 6          cp_dynamic season    portions  4554   92.9   86.6   89.6   92.9
 #>      p95    max
 #> 1 1546.9 1583.4
 #> 2 1613.1 1653.9
-#> 3 1301.6 1624.2
-#> 4 1599.0 1901.0
-#> 5 2414.5 2594.5
-#> 6   95.6   97.5
+#> 3 1301.7 1624.4
+#> 4 1599.3 1901.0
+#> 5 2415.3 2595.0
+#> 6   95.5   97.4
 ```
 
 [`plot()`](https://rspatial.github.io/terra/reference/plot.html) draws
@@ -311,9 +311,9 @@ par(op)
 valid <- function(r) stats::na.omit(values(r, mat = FALSE))
 round(rbind(gdd_sine_minus_average = summary(valid(d_gdd)),
             ch_hourly_minus_sine = summary(valid(d_ch))), 1)
-#>                         Min. 1st Qu. Median  Mean 3rd Qu.  Max.
-#> gdd_sine_minus_average  46.5    67.8   74.2  84.0    94.2 173.8
-#> ch_hourly_minus_sine   -55.2   148.2  182.1 174.2   212.4 304.1
+#>                         Min. 1st Qu. Median Mean 3rd Qu.  Max.
+#> gdd_sine_minus_average  46.5    67.8   74.2   84    94.2 174.0
+#> ch_hourly_minus_sine   -56.0   148.2  181.3  174   212.9 305.1
 ```
 
 ## Interpretation

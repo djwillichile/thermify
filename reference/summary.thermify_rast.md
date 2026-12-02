@@ -60,13 +60,13 @@ maps <- thermify_rast(tmin, tmax, output_dir = tempfile(),
                       progress = FALSE)
 summary(maps)
 #>                 index  layer    units cells       mean        min        p05
-#> 1 gdd_single_sine_b10 season degC day    16 1688.29928 1495.03491 1513.57260
-#> 2          cp_dynamic season portions    16   84.07947   83.32497   83.60877
+#> 1 gdd_single_sine_b10 season degC day    16 1688.34604 1495.11951 1513.64145
+#> 2          cp_dynamic season portions    16   84.00272   83.16486   83.39154
 #>       median        p95        max
-#> 1 1686.09052 1868.17651 1888.93591
-#> 2   84.06791   84.59551   84.63271
+#> 1 1686.14166 1868.20959 1888.96826
+#> 2   84.00507   84.65689   84.73389
 summary(maps, type = "m07", digits = 1)
-#>                 index layer    units cells mean  min p05 median  p95  max
-#> 1 gdd_single_sine_b10   m07 degC day    16 22.8 12.1  13   22.4 33.5 34.8
-#> 2          cp_dynamic   m07 portions    16 21.9 21.0  21   22.0 22.5 22.5
+#>                 index layer    units cells mean  min  p05 median  p95  max
+#> 1 gdd_single_sine_b10   m07 degC day    16 22.8 12.1 13.0   22.4 33.5 34.9
+#> 2          cp_dynamic   m07 portions    16 22.1 21.7 21.7   22.1 22.8 23.5
 ```

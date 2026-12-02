@@ -61,7 +61,7 @@ The 12 stations
   - **daily**: the station’s own daily minimum and maximum, with each
     daily method and with the hourly reconstructions (Linvill, sine);
   - **monthly**: the station’s monthly climatology, densified with
-    `pchip_mp`;
+    `pchip_mp_smooth`;
   - **gridded**: the WorldClim 2.1 30” cell of the station (1970-2000).
 - Seasons: heat 1 September - 30 April (108 seasons, 2009-2024), chill 1
   May - 31 August (121 seasons, 2010-2025). The data available to the

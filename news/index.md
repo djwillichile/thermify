@@ -37,8 +37,19 @@
   changes from one day to the next at month boundaries (about 0.27
   degrees C with `"pchip_mp"` for a typical seasonal cycle) are no
   larger than those within months. Season totals hardly change: by less
-  than 1.5 % at the 12 INIA validation stations. `"pchip_mp"` remains
-  the default, as the tempify reference algorithm.
+  than 1.5 % at the 12 INIA validation stations.
+- `"pchip_mp_smooth"` is the new default of
+  [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md),
+  [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
+  and
+  [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md);
+  a one-time message per session announces the change, and
+  `interpolation = "pchip_mp"` (the tempify algorithm) gives the
+  previous estimate. The published results that use monthly
+  densification were regenerated: the monthly and WorldClim levels of
+  the CEAZA-Met and INIA validations, the climate-change article and the
+  synthetic experiment. Pooled biases change by at most 0.5 percentage
+  points and no conclusion changes.
 - [`summary()`](https://rspatial.github.io/terra/reference/summary.html)
   method for the results of
   [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md):

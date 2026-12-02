@@ -85,7 +85,7 @@ to disk. Hourly rasters are never held for the whole extent.</p>
 <span>  year <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>  latitude <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  temporal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"tempify"</span>, <span class="st">"native"</span><span class="op">)</span>,</span>
-<span>  interpolation <span class="op">=</span> <span class="st">"pchip_mp"</span>,</span>
+<span>  interpolation <span class="op">=</span> <span class="st">"pchip_mp_smooth"</span>,</span>
 <span>  consistency <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"check"</span>, <span class="st">"mean_range"</span><span class="op">)</span>,</span>
 <span>  indices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gdd"</span>, <span class="st">"ch"</span>, <span class="st">"cu"</span>, <span class="st">"cp"</span><span class="op">)</span>,</span>
 <span>  gdd_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"average"</span>, <span class="st">"single_sine"</span><span class="op">)</span>,</span>
@@ -140,9 +140,9 @@ EPSG:4326 when the CRS is not geographic).</p></dd>
 
 
 <dt id="arg-interpolation">interpolation<a class="anchor" aria-label="anchor" href="#arg-interpolation"></a></dt>
-<dd><p>Densification method, default <code>"pchip_mp"</code>;
-<code>"pchip_mp_smooth"</code> removes the steps at month boundaries (see
-<code><a href="densify_monthly.html">densify_monthly()</a></code>).</p></dd>
+<dd><p>Densification method: <code>"pchip_mp_smooth"</code>
+(default), <code>"pchip_mp"</code> (the tempify algorithm, with small steps at
+month boundaries) or <code>"pchip"</code> (see <code><a href="densify_monthly.html">densify_monthly()</a></code>).</p></dd>
 
 
 <dt id="arg-consistency">consistency<a class="anchor" aria-label="anchor" href="#arg-consistency"></a></dt>
@@ -310,9 +310,9 @@ memory.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> extent      : -72.4, -72.3, -36, -35.9  (xmin, xmax, ymin, ymax)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> coord. ref. : lon/lat WGS 84 (EPSG:4326)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> source      : gdd_single_sine_b10.tif</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> names       :      season,      annual, m01, m02,        m03,       m04, ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> min values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> max values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> names       :      season,      annual, m01, m02,        m03,        m04, ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> min values  : 1686.115479, 1865.506104, 310, 280, 236.399139, 152.888092, ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> max values  : 1686.115479, 1865.506104, 310, 280, 236.399139, 152.888092, ...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> unit        : degC day</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Daily input: one layer per day, dates in terra::time() or `dates`</span></span></span>

@@ -72,23 +72,24 @@ res <- thermify(tmin_m, tmax_m, input = "monthly", latitude = -35.97,
                 temporal = "native", gdd_methods = c("average", "single_sine"),
                 base = c(5, 10))
 #> `ch_methods` now defaults to "hourly" (thermify 0.5.0). Set `ch_methods = "sine"` for the previous estimate. This message is shown once per session.
+#> `interpolation` now defaults to "pchip_mp_smooth" (after thermify 0.5.1), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
 res
 #> <thermify> monthly input, 365 days (climatological cycle)
-#> Densification: pchip_mp via native (max |monthly mean error| = 4.4e-16 degC)
+#> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)
 #> Hourly temperatures: linvill
 #>                  key aggregation  value       units
-#>       gdd_average_b5      season 2833.6    degC day
+#>       gdd_average_b5      season 2833.5    degC day
 #>       gdd_average_b5      annual 3386.1    degC day
 #>      gdd_average_b10      season 1623.6    degC day
 #>      gdd_average_b10      annual 1663.1    degC day
 #>   gdd_single_sine_b5      season 2834.8    degC day
 #>   gdd_single_sine_b5      annual 3409.8    degC day
 #>  gdd_single_sine_b10      season 1724.6    degC day
-#>  gdd_single_sine_b10      annual 1915.4    degC day
-#>            ch_hourly      season 1307.0           h
-#>            ch_hourly      annual 1669.0           h
-#>              cu_utah      season 1867.0 chill units
-#>           cp_dynamic      season   81.8    portions
+#>  gdd_single_sine_b10      annual 1915.5    degC day
+#>            ch_hourly      season 1304.0           h
+#>            ch_hourly      annual 1666.0           h
+#>              cu_utah      season 1866.5 chill units
+#>           cp_dynamic      season   81.9    portions
 ```
 
 The `daily`, `hourly` and `summary` elements are ordinary data frames:

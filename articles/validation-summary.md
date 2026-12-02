@@ -86,13 +86,13 @@ Monthly climatology of each station
 | Degree-days (base 10 degC) | Hourly (sine) | +6.6 % | +4.9 % |
 | Degree-days (base 10 degC) | Double sine | +6.6 % | +4.9 % |
 | Degree-days (base 10 degC) | Modified average | +9.8 % | +13.3 % |
-| Chilling hours (0-7.2 degC) | Hourly (Linvill) | -24.7 % | +34.1 % |
-| Chilling hours (0-7.2 degC) | Hourly (sine) | -28.4 % | +10.3 % |
+| Chilling hours (0-7.2 degC) | Hourly (Linvill) | -24.8 % | +34.1 % |
+| Chilling hours (0-7.2 degC) | Hourly (sine) | -28.3 % | +10.1 % |
 | Chilling hours (0-7.2 degC) | Sine (daily) | -28.5 % | +10.4 % |
-| Utah chill units | Hourly (Linvill) | -0.9 % | +25.4 % |
-| Utah chill units | Hourly (sine) | -40.8 % | +11.9 % |
-| Chill portions (Dynamic) | Hourly (Linvill) | -10.7 % | +6.1 % |
-| Chill portions (Dynamic) | Hourly (sine) | -31.6 % | +0.9 % |
+| Utah chill units | Hourly (Linvill) | -1.0 % | +25.4 % |
+| Utah chill units | Hourly (sine) | -40.9 % | +12.0 % |
+| Chill portions (Dynamic) | Hourly (Linvill) | -10.7 % | +6.4 % |
+| Chill portions (Dynamic) | Hourly (sine) | -32.0 % | +1.3 % |
 
 WorldClim 2.1 cell of each station
 
@@ -106,13 +106,13 @@ WorldClim 2.1 cell of each station
 | Degree-days (base 10 degC) | Single triangle | -9.7 % | -6.6 % |
 | Degree-days (base 10 degC) | Hourly (Linvill) | -10.6 % | -6.5 % |
 | Degree-days (base 10 degC) | Average | -11.8 % | -9.6 % |
-| Chilling hours (0-7.2 degC) | Hourly (sine) | +27.9 % | -4.8 % |
-| Chilling hours (0-7.2 degC) | Sine (daily) | +28.3 % | -5.2 % |
+| Chilling hours (0-7.2 degC) | Hourly (sine) | +28.0 % | -4.8 % |
+| Chilling hours (0-7.2 degC) | Sine (daily) | +28.3 % | -5.1 % |
 | Chilling hours (0-7.2 degC) | Hourly (Linvill) | +44.0 % | +12.0 % |
 | Utah chill units | Hourly (sine) | +68.8 % | +12.3 % |
-| Utah chill units | Hourly (Linvill) | +99.4 % | +25.4 % |
-| Chill portions (Dynamic) | Hourly (sine) | +31.3 % | +6.3 % |
-| Chill portions (Dynamic) | Hourly (Linvill) | +43.3 % | +12.5 % |
+| Utah chill units | Hourly (Linvill) | +99.6 % | +25.4 % |
+| Chill portions (Dynamic) | Hourly (sine) | +30.8 % | +6.3 % |
+| Chill portions (Dynamic) | Hourly (Linvill) | +43.3 % | +12.4 % |
 
 ## What is not covered yet
 

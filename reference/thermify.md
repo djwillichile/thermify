@@ -17,7 +17,7 @@ thermify(
   year = 2023,
   latitude = NULL,
   temporal = c("auto", "tempify", "native"),
-  interpolation = "pchip_mp",
+  interpolation = "pchip_mp_smooth",
   consistency = c("check", "mean_range"),
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"),
@@ -69,8 +69,9 @@ thermify(
 
 - interpolation:
 
-  Densification method, default `"pchip_mp"`; `"pchip_mp_smooth"`
-  removes the steps at month boundaries (see
+  Densification method: `"pchip_mp_smooth"` (default), `"pchip_mp"` (the
+  tempify algorithm, with small steps at month boundaries) or `"pchip"`
+  (see
   [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md)).
 
 - consistency:
@@ -169,34 +170,34 @@ res <- thermify(tmin, tmax, input = "monthly", latitude = -35.97,
 #> `ch_methods` now defaults to "hourly" (thermify 0.5.0). Set `ch_methods = "sine"` for the previous estimate. This message is shown once per session.
 res
 #> <thermify> monthly input, 365 days (climatological cycle)
-#> Densification: pchip_mp via native (max |monthly mean error| = 4.4e-16 degC)
+#> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)
 #> Hourly temperatures: linvill
 #>                  key aggregation  value       units
-#>       gdd_average_b5      season 2833.6    degC day
+#>       gdd_average_b5      season 2833.5    degC day
 #>       gdd_average_b5      annual 3386.1    degC day
 #>      gdd_average_b10      season 1623.6    degC day
 #>      gdd_average_b10      annual 1663.1    degC day
 #>   gdd_single_sine_b5      season 2834.8    degC day
 #>   gdd_single_sine_b5      annual 3409.8    degC day
 #>  gdd_single_sine_b10      season 1724.6    degC day
-#>  gdd_single_sine_b10      annual 1915.4    degC day
-#>            ch_hourly      season 1307.0           h
-#>            ch_hourly      annual 1669.0           h
-#>              cu_utah      season 1867.0 chill units
-#>           cp_dynamic      season   81.8    portions
+#>  gdd_single_sine_b10      annual 1915.5    degC day
+#>            ch_hourly      season 1304.0           h
+#>            ch_hourly      annual 1666.0           h
+#>              cu_utah      season 1866.5 chill units
+#>           cp_dynamic      season   81.9    portions
 head(res$daily)
 #>         date doy month     tmin     tmax gdd_average_b5 gdd_average_b10
-#> 1 2023-01-01   1     1 11.12849 29.27355       15.20102        10.20102
-#> 2 2023-01-02   2     1 11.16894 29.32330       15.24612        10.24612
-#> 3 2023-01-03   3     1 11.20770 29.37075       15.28923        10.28923
-#> 4 2023-01-04   4     1 11.24460 29.41574       15.33017        10.33017
-#> 5 2023-01-05   5     1 11.27949 29.45810       15.36879        10.36879
-#> 6 2023-01-06   6     1 11.31219 29.49765       15.40492        10.40492
+#> 1 2023-01-01   1     1 11.10136 29.28254       15.19195        10.19195
+#> 2 2023-01-02   2     1 11.14375 29.33081       15.23728        10.23728
+#> 3 2023-01-03   3     1 11.18444 29.37672       15.28058        10.28058
+#> 4 2023-01-04   4     1 11.22326 29.42013       15.32169        10.32169
+#> 5 2023-01-05   5     1 11.26006 29.46090       15.36048        10.36048
+#> 6 2023-01-06   6     1 11.29466 29.49890       15.39678        10.39678
 #>   gdd_single_sine_b5 gdd_single_sine_b10 ch_hourly cu_utah cp_dynamic
-#> 1           15.20102            10.20102         0      NA         NA
-#> 2           15.24612            10.24612         0      NA         NA
-#> 3           15.28923            10.28923         0      NA         NA
-#> 4           15.33017            10.33017         0      NA         NA
-#> 5           15.36879            10.36879         0      NA         NA
-#> 6           15.40492            10.40492         0      NA         NA
+#> 1           15.19195            10.19195         0      NA         NA
+#> 2           15.23728            10.23728         0      NA         NA
+#> 3           15.28058            10.28058         0      NA         NA
+#> 4           15.32169            10.32169         0      NA         NA
+#> 5           15.36048            10.36048         0      NA         NA
+#> 6           15.39678            10.39678         0      NA         NA
 ```

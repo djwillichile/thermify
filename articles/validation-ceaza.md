@@ -68,7 +68,7 @@ The 30 stations
   - **daily**: the station’s own daily minimum and maximum, with each
     daily method and with the hourly reconstructions (Linvill, sine);
   - **monthly**: the station’s monthly climatology, densified with
-    `pchip_mp`;
+    `pchip_mp_smooth`;
   - **gridded**: the WorldClim 2.1 30” cell of the station (1970-2000).
 - Seasons: heat 1 September - 30 April (264 seasons), chill 1 May - 31
   August (313 seasons), 2004-2025. Seasons with a gap longer than 2
@@ -125,7 +125,7 @@ their relative errors are large even when the absolute errors are small.
 - **Monthly climatologies lose the cold nights.** Densified monthly
   values have no day-to-day variability, so chilling hours are
   underestimated by about 25 %. Utah units are almost unbiased on
-  average (-0.9 % with Linvill), but with a much larger error per
+  average (-1.0 % with Linvill), but with a much larger error per
   season.
 - **WorldClim cells are the least reliable here**, and the pooled bias
   hides two opposite errors (figure below). For chilling hours, the

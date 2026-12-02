@@ -105,7 +105,7 @@ mountainous north and much smaller ones in Maule.
     1.  daily extremes from the station plus each daily method
         (analytical GDD and chilling hours; Linvill or sine
         reconstruction for Utah/Dynamic);
-    2.  monthly station climatology densified with `pchip_mp`;
+    2.  monthly station climatology densified with `pchip_mp_smooth`;
     3.  WorldClim cell containing the station. Level (a) isolates the
         diurnal model error, (b) adds densification error,
     4.  adds spatial interpolation error.

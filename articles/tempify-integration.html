@@ -104,8 +104,9 @@ dependence on reticulate’s NumPy ABI support. The tempify version and
 git commit are stored in the provenance.</li>
 <li>
 <code>engine = "native"</code>: a pure R implementation of
-<code>"pchip"</code> and <code>"pchip_mp"</code> that reproduces tempify
-to within 1e-13 degC (tested for 365 and 366 days).</li>
+<code>"pchip"</code>, <code>"pchip_mp"</code> and
+<code>"pchip_mp_smooth"</code>; it reproduces tempify to within 1e-13
+degC (tested for 365 and 366 days).</li>
 </ul>
 <div class="section level3">
 <h3 id="installing-tempify">Installing tempify<a class="anchor" aria-label="anchor" href="#installing-tempify"></a>
@@ -196,10 +197,11 @@ for season totals: at the 12 INIA stations of the <a href="https://djwillichile.
 the season totals of degree-days, chilling hours, Utah units and chill
 portions estimated from the monthly climatologies change by less than
 1.5 % at any station, and the pooled biases by less than 0.2 percentage
-points. <code>pchip_mp</code> remains the default because it is the
-tempify reference algorithm; tempify does not offer
-<code>pchip_mp_smooth</code>, so with <code>engine = "tempify"</code>
-its PCHIP curve is corrected in R.</p>
+points. <code>pchip_mp_smooth</code> is the default after thermify 0.5.1
+(up to 0.5.1 it was <code>pchip_mp</code>). tempify does not offer it,
+so with <code>engine = "tempify"</code> the tempify PCHIP curve is
+corrected in R; <code>pchip_mp</code> remains available and is identical
+in both engines.</p>
 </div>
 <div class="section level2">
 <h2 id="physical-consistency">Physical consistency<a class="anchor" aria-label="anchor" href="#physical-consistency"></a>

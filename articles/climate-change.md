@@ -30,12 +30,12 @@ method; chill with the Linvill hourly reconstruction,
 | Scenario | Index | Baseline | Median change | Range of 14 GCMs |
 |:---|:---|:---|:---|:---|
 | SSP2-4.5 | Degree-days (base 10 degC) | 1247 degC day | +361 (+29 %) | +249 to +579 |
-| SSP2-4.5 | Chilling hours (0-7.2 degC) | 1117 h | -542 (-49 %) | -828 to -310 |
-| SSP2-4.5 | Utah chill units | 2087 units | -388 (-19 %) | -636 to -215 |
+| SSP2-4.5 | Chilling hours (0-7.2 degC) | 1117 h | -542 (-49 %) | -829 to -310 |
+| SSP2-4.5 | Utah chill units | 2088 units | -388 (-19 %) | -636 to -215 |
 | SSP2-4.5 | Chill portions (Dynamic) | 93 portions | -7 (-8 %) | -14 to -3 |
 | SSP5-8.5 | Degree-days (base 10 degC) | 1247 degC day | +450 (+36 %) | +334 to +726 |
-| SSP5-8.5 | Chilling hours (0-7.2 degC) | 1117 h | -609 (-54 %) | -984 to -432 |
-| SSP5-8.5 | Utah chill units | 2087 units | -474 (-23 %) | -908 to -322 |
+| SSP5-8.5 | Chilling hours (0-7.2 degC) | 1117 h | -609 (-55 %) | -983 to -432 |
+| SSP5-8.5 | Utah chill units | 2088 units | -474 (-23 %) | -909 to -323 |
 | SSP5-8.5 | Chill portions (Dynamic) | 93 portions | -9 (-10 %) | -24 to -6 |
 
 Province mean, 2041-2060 against 1970-2000. Baselines are WorldClim
@@ -172,11 +172,11 @@ against a monthly climatology.
 | Scenario | Index | Observed records | Monthly climatology | Stations where all GCMs agree on the sign |
 |:---|:---|:---|:---|:---|
 | SSP2-4.5 | Degree-days (base 10 degC) | +10 % (+9 to +16) | +12 % (+11 to +13) | 12 of 12 |
-| SSP2-4.5 | Chilling hours (0-7.2 degC) | -12 % (-20 to -7) | -40 % (-75 to -16) | 12 of 12 |
+| SSP2-4.5 | Chilling hours (0-7.2 degC) | -12 % (-20 to -7) | -39 % (-75 to -17) | 12 of 12 |
 | SSP2-4.5 | Utah chill units | -9 % (-15 to -6) | -12 % (-14 to -10) | 12 of 12 |
 | SSP2-4.5 | Chill portions (Dynamic) | -6 % (-9 to -5) | -6 % (-9 to +0) | 12 of 12 |
 | SSP5-8.5 | Degree-days (base 10 degC) | +15 % (+13 to +23) | +17 % (+16 to +19) | 12 of 12 |
-| SSP5-8.5 | Chilling hours (0-7.2 degC) | -15 % (-27 to -10) | -47 % (-86 to -22) | 12 of 12 |
+| SSP5-8.5 | Chilling hours (0-7.2 degC) | -15 % (-27 to -10) | -47 % (-86 to -23) | 12 of 12 |
 | SSP5-8.5 | Utah chill units | -13 % (-21 to -10) | -18 % (-21 to -15) | 12 of 12 |
 | SSP5-8.5 | Chill portions (Dynamic) | -8 % (-14 to -7) | -9 % (-12 to -2) | 12 of 12 |
 
@@ -278,7 +278,7 @@ show.
   about 2015) to each future period, so that the warming already
   contained in the record is not counted twice. All three are shown as
   **relative change from 2005-2023**, the period of the record: the
-  historical series and the observed record differ in level (about 76
+  historical series and the observed record differ in level (about 75
   chill portions per season at the 2.5-arc-minute cell with the monthly
   method, against 37 observed at the station; the cell averages about
   4.6 km of terrain around a station on the valley floor, and the
@@ -298,7 +298,7 @@ What the figure shows:
 - **Chill has not yet changed in Cauquenes, but it will under high
   emissions.** Chill portions have stayed near 91 per season since 1951.
   Under SSP1-2.6 they hardly change (89 in 2081-2100); under SSP5-8.5
-  they fall to 60 by 2081-2100.
+  they fall to 61 by 2081-2100.
 
 - **The semi-arid north is far more exposed.** At Vicuna the observed
   mean is 37 chill portions per season; by 2081-2100 the median is 28

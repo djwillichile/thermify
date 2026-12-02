@@ -37,11 +37,11 @@ this page (seed 20261119, about 10 seconds).
 1.  **Sites.** Four WorldClim 2.1 cells in the Maule Region: coast
     (Chanco area, 69 m), coastal dryland (Cauquenes, 157 m), central
     valley (Talca area, 98 m) and Andean foothills (480 m).
-2.  **Daily extremes.** The monthly normals densified with `pchip_mp`,
-    plus day-to-day anomalies (first-order autoregressive, lag-1
-    correlation 0.7, standard deviation 2.8 degrees C for the maximum
-    and 2.0 for the minimum, correlated shocks) and a yearly anomaly. 31
-    years per site.
+2.  **Daily extremes.** The monthly normals densified with
+    `pchip_mp_smooth`, plus day-to-day anomalies (first-order
+    autoregressive, lag-1 correlation 0.7, standard deviation 2.8
+    degrees C for the maximum and 2.0 for the minimum, correlated
+    shocks) and a yearly anomaly. 31 years per site.
 3.  **Hourly “truth”.** The Parton & Logan (1981) diurnal model: a sine
     by day with the maximum lagging solar noon, an exponential decay at
     night towards the next minimum, plus autocorrelated hourly noise.
@@ -54,7 +54,7 @@ this page (seed 20261119, about 10 seconds).
     - **daily**: the daily minimum and maximum of the hourly series with
       each daily method, and the Linvill hourly reconstruction;
     - **monthly**: each year’s monthly means of those extremes,
-      densified with `pchip_mp`, then each daily method;
+      densified with `pchip_mp_smooth`, then each daily method;
     - **climatology**: the 30-year mean monthly extremes, densified once
       and compared with every year.
 6.  **Metrics** for the heat season (1 September - 30 April), 30 seasons
@@ -87,12 +87,12 @@ Relative bias (%) of the season total, base 10 degrees C, daily level.
 
 | method           | coast | dryland | valley | foothills |
 |:-----------------|:------|:--------|:-------|:----------|
-| average          | -4.9  | -4.1    | -2.7   | -7.1      |
-| modified_average | +7.1  | +6.4    | +5.8   | +9.0      |
-| single_triangle  | -1.9  | -1.1    | -0.3   | -2.0      |
-| double_triangle  | -1.8  | -1.1    | -0.3   | -2.0      |
-| single_sine      | +0.2  | +0.7    | +1.1   | +0.7      |
-| double_sine      | +0.2  | +0.7    | +1.1   | +0.7      |
+| average          | -4.9  | -4.0    | -2.7   | -7.1      |
+| modified_average | +7.2  | +6.4    | +5.8   | +9.1      |
+| single_triangle  | -1.8  | -1.1    | -0.3   | -1.9      |
+| double_triangle  | -1.8  | -1.1    | -0.3   | -1.9      |
+| single_sine      | +0.3  | +0.7    | +1.1   | +0.8      |
+| double_sine      | +0.3  | +0.7    | +1.2   | +0.8      |
 
 Relative bias (%) of the season total, base 10 degrees C, monthly level.
 {.table}
@@ -121,12 +121,12 @@ Relative bias (%) of the season total, base 10 degrees C, monthly level.
 
 | method           | daily | monthly | climatology |
 |:-----------------|------:|--------:|------------:|
-| average          |    47 |      61 |          97 |
+| average          |    47 |      60 |          97 |
 | modified_average |   124 |      96 |         122 |
 | single_triangle  |     6 |      17 |          87 |
 | double_triangle  |     6 |      17 |          87 |
-| single_sine      |    32 |      10 |          90 |
-| double_sine      |    31 |      10 |          90 |
+| single_sine      |    32 |      11 |          90 |
+| double_sine      |    31 |      11 |          90 |
 | hourly_linvill   |     7 |      \- |          \- |
 
 Mean absolute error (degrees C day) of the season total at the dryland

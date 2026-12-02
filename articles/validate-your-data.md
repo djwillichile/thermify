@@ -135,6 +135,7 @@ v <- validate_station(st, latitude = -33,
                       indices = c("gdd", "ch", "cu", "cp"), base = 10,
                       chill_period = c("05-01", "08-31"),
                       heat_period = c("09-01", "04-30"))
+#> `interpolation` now defaults to "pchip_mp_smooth" (after thermify 0.5.1), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
 v
 #> <thermify_validation> 7 season(s) evaluated, 3 excluded
 #>  index   level          method n    bias    mae   rmse rel_bias    r
@@ -152,20 +153,20 @@ v
 #>     cu   daily     hourly_sine 7 -240.07 240.07 240.53   -12.17 0.92
 #>     cp   daily  hourly_linvill 7   -2.33   2.39   2.69    -2.68 0.44
 #>     cp   daily     hourly_sine 7   -4.24   4.24   4.35    -4.89 0.72
-#>    gdd monthly         average 5  -73.95  73.95  76.97    -5.16   NA
-#>    gdd monthly     single_sine 5   27.44  27.46  34.77     1.92   NA
-#>    gdd monthly single_triangle 5   -7.52  19.22  22.65    -0.53   NA
-#>    gdd monthly     double_sine 5   27.58  27.58  34.89     1.93   NA
-#>    gdd monthly double_triangle 5   -7.33  19.10  22.58    -0.51   NA
-#>    gdd monthly  hourly_linvill 5   -3.80  17.75  21.70    -0.27   NA
-#>     ch monthly            sine 7 -156.67 156.67 167.80   -10.49   NA
-#>     ch monthly  hourly_linvill 7   98.14  98.14 115.08     6.57   NA
-#>     cu monthly  hourly_linvill 7  121.50 121.50 126.78     6.16   NA
-#>     cp monthly  hourly_linvill 7    0.99   1.38   1.63     1.15   NA
-#>    gdd monthly     hourly_sine 5   27.62  27.62  34.91     1.93   NA
-#>     ch monthly     hourly_sine 7 -159.86 159.86 170.78   -10.71   NA
-#>     cu monthly     hourly_sine 7  -45.50  50.21  58.15    -2.31   NA
-#>     cp monthly     hourly_sine 7   -1.03   1.27   1.65    -1.19   NA
+#>    gdd monthly         average 5  -73.96  73.96  76.99    -5.16   NA
+#>    gdd monthly     single_sine 5   27.50  27.50  34.82     1.92   NA
+#>    gdd monthly single_triangle 5   -7.46  19.18  22.63    -0.52   NA
+#>    gdd monthly     double_sine 5   27.64  27.64  34.93     1.93   NA
+#>    gdd monthly double_triangle 5   -7.26  19.06  22.56    -0.51   NA
+#>    gdd monthly  hourly_linvill 5   -3.72  17.73  21.68    -0.26   NA
+#>     ch monthly            sine 7 -156.61 156.61 167.74   -10.49   NA
+#>     ch monthly  hourly_linvill 7   97.14  97.14 114.23     6.51   NA
+#>     cu monthly  hourly_linvill 7  118.50 118.50 123.91     6.01   NA
+#>     cp monthly  hourly_linvill 7    1.40   1.68   1.91     1.62   NA
+#>    gdd monthly     hourly_sine 5   27.68  27.68  34.96     1.93   NA
+#>     ch monthly     hourly_sine 7 -161.86 161.86 172.65   -10.84   NA
+#>     cu monthly     hourly_sine 7  -51.00  54.14  62.55    -2.59   NA
+#>     cp monthly     hourly_sine 7   -1.91   1.91   2.31    -2.20   NA
 ```
 
 To include the **gridded** level, pass the 12 monthly mean minimum and

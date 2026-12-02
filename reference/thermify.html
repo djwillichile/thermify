@@ -75,7 +75,7 @@ chill portions with explicit accumulation periods.</p>
 <span>  year <span class="op">=</span> <span class="fl">2023</span>,</span>
 <span>  latitude <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  temporal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"tempify"</span>, <span class="st">"native"</span><span class="op">)</span>,</span>
-<span>  interpolation <span class="op">=</span> <span class="st">"pchip_mp"</span>,</span>
+<span>  interpolation <span class="op">=</span> <span class="st">"pchip_mp_smooth"</span>,</span>
 <span>  consistency <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"check"</span>, <span class="st">"mean_range"</span><span class="op">)</span>,</span>
 <span>  indices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gdd"</span>, <span class="st">"ch"</span>, <span class="st">"cu"</span>, <span class="st">"cp"</span><span class="op">)</span>,</span>
 <span>  gdd_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"average"</span>, <span class="st">"single_sine"</span><span class="op">)</span>,</span>
@@ -130,9 +130,9 @@ hourly model.</p></dd>
 
 
 <dt id="arg-interpolation">interpolation<a class="anchor" aria-label="anchor" href="#arg-interpolation"></a></dt>
-<dd><p>Densification method, default <code>"pchip_mp"</code>;
-<code>"pchip_mp_smooth"</code> removes the steps at month boundaries (see
-<code><a href="densify_monthly.html">densify_monthly()</a></code>).</p></dd>
+<dd><p>Densification method: <code>"pchip_mp_smooth"</code>
+(default), <code>"pchip_mp"</code> (the tempify algorithm, with small steps at
+month boundaries) or <code>"pchip"</code> (see <code><a href="densify_monthly.html">densify_monthly()</a></code>).</p></dd>
 
 
 <dt id="arg-consistency">consistency<a class="anchor" aria-label="anchor" href="#arg-consistency"></a></dt>
@@ -223,36 +223,36 @@ directly.</p></li>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> `ch_methods` now defaults to "hourly" (thermify 0.5.0). Set `ch_methods = "sine"` for the previous estimate. This message is shown once per session.</span>
 <span class="r-in"><span><span class="va">res</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;thermify&gt; monthly input, 365 days (climatological cycle)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Densification: pchip_mp via native (max |monthly mean error| = 4.4e-16 degC)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Hourly temperatures: linvill</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  key aggregation  value       units</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       gdd_average_b5      season 2833.6    degC day</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       gdd_average_b5      season 2833.5    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       gdd_average_b5      annual 3386.1    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      gdd_average_b10      season 1623.6    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      gdd_average_b10      annual 1663.1    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gdd_single_sine_b5      season 2834.8    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gdd_single_sine_b5      annual 3409.8    degC day</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  gdd_single_sine_b10      season 1724.6    degC day</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  gdd_single_sine_b10      annual 1915.4    degC day</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            ch_hourly      season 1307.0           h</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            ch_hourly      annual 1669.0           h</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              cu_utah      season 1867.0 chill units</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           cp_dynamic      season   81.8    portions</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  gdd_single_sine_b10      annual 1915.5    degC day</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            ch_hourly      season 1304.0           h</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            ch_hourly      annual 1666.0           h</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              cu_utah      season 1866.5 chill units</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           cp_dynamic      season   81.9    portions</span>
 <span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res</span><span class="op">$</span><span class="va">daily</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date doy month     tmin     tmax gdd_average_b5 gdd_average_b10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2023-01-01   1     1 11.12849 29.27355       15.20102        10.20102</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2023-01-02   2     1 11.16894 29.32330       15.24612        10.24612</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2023-01-03   3     1 11.20770 29.37075       15.28923        10.28923</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2023-01-04   4     1 11.24460 29.41574       15.33017        10.33017</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2023-01-05   5     1 11.27949 29.45810       15.36879        10.36879</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2023-01-06   6     1 11.31219 29.49765       15.40492        10.40492</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2023-01-01   1     1 11.10136 29.28254       15.19195        10.19195</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2023-01-02   2     1 11.14375 29.33081       15.23728        10.23728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2023-01-03   3     1 11.18444 29.37672       15.28058        10.28058</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2023-01-04   4     1 11.22326 29.42013       15.32169        10.32169</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2023-01-05   5     1 11.26006 29.46090       15.36048        10.36048</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2023-01-06   6     1 11.29466 29.49890       15.39678        10.39678</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   gdd_single_sine_b5 gdd_single_sine_b10 ch_hourly cu_utah cp_dynamic</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1           15.20102            10.20102         0      NA         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2           15.24612            10.24612         0      NA         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3           15.28923            10.28923         0      NA         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4           15.33017            10.33017         0      NA         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5           15.36879            10.36879         0      NA         NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6           15.40492            10.40492         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1           15.19195            10.19195         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2           15.23728            10.23728         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3           15.28058            10.28058         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4           15.32169            10.32169         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5           15.36048            10.36048         0      NA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6           15.39678            10.39678         0      NA         NA</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

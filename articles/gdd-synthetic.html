@@ -124,7 +124,7 @@ Region: coast (Chanco area, 69 m), coastal dryland (Cauquenes, 157 m),
 central valley (Talca area, 98 m) and Andean foothills (480 m).</li>
 <li>
 <strong>Daily extremes.</strong> The monthly normals densified with
-<code>pchip_mp</code>, plus day-to-day anomalies (first-order
+<code>pchip_mp_smooth</code>, plus day-to-day anomalies (first-order
 autoregressive, lag-1 correlation 0.7, standard deviation 2.8 degrees C
 for the maximum and 2.0 for the minimum, correlated shocks) and a yearly
 anomaly. 31 years per site.</li>
@@ -148,7 +148,7 @@ series with each daily method, and the Linvill hourly
 reconstruction;</li>
 <li>
 <strong>monthly</strong>: each year’s monthly means of those
-extremes, densified with <code>pchip_mp</code>, then each daily
+extremes, densified with <code>pchip_mp_smooth</code>, then each daily
 method;</li>
 <li>
 <strong>climatology</strong>: the 30-year mean monthly extremes,
@@ -247,44 +247,44 @@ monthly level.</caption>
 <tr class="odd">
 <td align="left">average</td>
 <td align="left">-4.9</td>
-<td align="left">-4.1</td>
+<td align="left">-4.0</td>
 <td align="left">-2.7</td>
 <td align="left">-7.1</td>
 </tr>
 <tr class="even">
 <td align="left">modified_average</td>
-<td align="left">+7.1</td>
+<td align="left">+7.2</td>
 <td align="left">+6.4</td>
 <td align="left">+5.8</td>
-<td align="left">+9.0</td>
+<td align="left">+9.1</td>
 </tr>
 <tr class="odd">
 <td align="left">single_triangle</td>
-<td align="left">-1.9</td>
+<td align="left">-1.8</td>
 <td align="left">-1.1</td>
 <td align="left">-0.3</td>
-<td align="left">-2.0</td>
+<td align="left">-1.9</td>
 </tr>
 <tr class="even">
 <td align="left">double_triangle</td>
 <td align="left">-1.8</td>
 <td align="left">-1.1</td>
 <td align="left">-0.3</td>
-<td align="left">-2.0</td>
+<td align="left">-1.9</td>
 </tr>
 <tr class="odd">
 <td align="left">single_sine</td>
-<td align="left">+0.2</td>
+<td align="left">+0.3</td>
 <td align="left">+0.7</td>
 <td align="left">+1.1</td>
-<td align="left">+0.7</td>
+<td align="left">+0.8</td>
 </tr>
 <tr class="even">
 <td align="left">double_sine</td>
-<td align="left">+0.2</td>
+<td align="left">+0.3</td>
 <td align="left">+0.7</td>
-<td align="left">+1.1</td>
-<td align="left">+0.7</td>
+<td align="left">+1.2</td>
+<td align="left">+0.8</td>
 </tr>
 </tbody>
 </table>
@@ -331,7 +331,7 @@ day.</caption>
 <tr class="odd">
 <td align="left">average</td>
 <td align="right">47</td>
-<td align="right">61</td>
+<td align="right">60</td>
 <td align="right">97</td>
 </tr>
 <tr class="even">
@@ -355,13 +355,13 @@ day.</caption>
 <tr class="odd">
 <td align="left">single_sine</td>
 <td align="right">32</td>
-<td align="right">10</td>
+<td align="right">11</td>
 <td align="right">90</td>
 </tr>
 <tr class="even">
 <td align="left">double_sine</td>
 <td align="right">31</td>
-<td align="right">10</td>
+<td align="right">11</td>
 <td align="right">90</td>
 </tr>
 <tr class="odd">

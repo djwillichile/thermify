@@ -126,12 +126,13 @@ maps <- thermify_rast(tmin, tmax, output_dir = tempfile(),
                       temporal = "native", indices = c("gdd", "cp"),
                       gdd_methods = "single_sine", base = 10,
                       progress = FALSE)
+#> `interpolation` now defaults to "pchip_mp_smooth" (after thermify 0.5.1), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
 maps
 #> <thermify_rast> 2 indices, 4 x 4 cells, 16 valid
-#> engine: native | interpolation: pchip_mp | reference year: 2023 
+#> engine: native | interpolation: pchip_mp_smooth | reference year: 2023 
 #>   gdd_single_sine_b10      [degC day]     season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
 #>   cp_dynamic               [portions]     season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12
-#> files in: /tmp/RtmpGEVBoc/file1ccc3d31b09f 
+#> files in: /tmp/Rtmp5DxLPG/file1e7459855309 
 plot(maps)
 
 plot(maps, variable = "gdd", type = "monthly", nrow = 3, ncol = 4)

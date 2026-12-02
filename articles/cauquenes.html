@@ -191,9 +191,9 @@ monthly climatology of the province:</p>
 </h2>
 <p><code><a href="../reference/thermify.html">thermify()</a></code> densifies the 12 monthly values of a cell to
 daily values with a mean-preserving interpolation
-(<code>pchip_mp</code>), reconstructs hourly temperatures (Linvill
-model) and accumulates the indices over the heat season (1 September -
-30 April) and the chill season (1 May - 31 August).</p>
+(<code>pchip_mp_smooth</code>), reconstructs hourly temperatures
+(Linvill model) and accumulates the indices over the heat season (1
+September - 30 April) and the chill season (1 May - 31 August).</p>
 <p>The tutorial uses the native R engine
 (<code>temporal = "native"</code>), which reproduces tempify to within
 1e-13 degC. Once the <a href="https://github.com/djwillichile/tempify" class="external-link">tempify</a> Python
@@ -207,7 +207,7 @@ package is installed (<code><a href="../reference/install_tempify.html">install_
 <span><span class="va">tmax_town</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/extract.html" class="external-link">extract</a></span><span class="op">(</span><span class="va">tmax</span>, <span class="va">town</span>, ID <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/thermify.html">thermify</a></span><span class="op">(</span><span class="va">tmin_town</span>, <span class="va">tmax_town</span>, input <span class="op">=</span> <span class="st">"monthly"</span>, latitude <span class="op">=</span> <span class="op">-</span><span class="fl">35.97</span>,</span>
-<span>                temporal <span class="op">=</span> <span class="st">"native"</span>, interpolation <span class="op">=</span> <span class="st">"pchip_mp"</span>,</span>
+<span>                temporal <span class="op">=</span> <span class="st">"native"</span>, interpolation <span class="op">=</span> <span class="st">"pchip_mp_smooth"</span>,</span>
 <span>                indices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gdd"</span>, <span class="st">"ch"</span>, <span class="st">"cu"</span>, <span class="st">"cp"</span><span class="op">)</span>,</span>
 <span>                gdd_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"average"</span>, <span class="st">"single_sine"</span>, <span class="st">"double_sine"</span><span class="op">)</span>,</span>
 <span>                base <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, ch_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sine"</span>, <span class="st">"hourly"</span><span class="op">)</span><span class="op">)</span></span>
@@ -223,10 +223,10 @@ package is installed (<code><a href="../reference/install_tempify.html">install_
 <span><span class="co">#&gt; 3   gdd_single_sine_b5 2690.4    degC day</span></span>
 <span><span class="co">#&gt; 4  gdd_single_sine_b10 1542.0    degC day</span></span>
 <span><span class="co">#&gt; 5   gdd_double_sine_b5 2690.9    degC day</span></span>
-<span><span class="co">#&gt; 6  gdd_double_sine_b10 1542.1    degC day</span></span>
-<span><span class="co">#&gt; 7              ch_sine  827.3           h</span></span>
-<span><span class="co">#&gt; 8            ch_hourly  970.0           h</span></span>
-<span><span class="co">#&gt; 9              cu_utah 1944.5 chill units</span></span>
+<span><span class="co">#&gt; 6  gdd_double_sine_b10 1542.2    degC day</span></span>
+<span><span class="co">#&gt; 7              ch_sine  828.1           h</span></span>
+<span><span class="co">#&gt; 8            ch_hourly  973.0           h</span></span>
+<span><span class="co">#&gt; 9              cu_utah 1943.0 chill units</span></span>
 <span><span class="co">#&gt; 10          cp_dynamic   92.7    portions</span></span></code></pre></div>
 <p>Growing degree-days (base 10 degC) by month:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -261,39 +261,39 @@ summarises the indices, their units and layers:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">maps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/thermify_rast.html">thermify_rast</a></span><span class="op">(</span></span>
 <span>  <span class="va">tmin</span>, <span class="va">tmax</span>, output_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"cauquenes-rasters"</span><span class="op">)</span>,</span>
-<span>  temporal <span class="op">=</span> <span class="st">"native"</span>, interpolation <span class="op">=</span> <span class="st">"pchip_mp"</span>,</span>
+<span>  temporal <span class="op">=</span> <span class="st">"native"</span>, interpolation <span class="op">=</span> <span class="st">"pchip_mp_smooth"</span>,</span>
 <span>  indices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gdd"</span>, <span class="st">"ch"</span>, <span class="st">"cu"</span>, <span class="st">"cp"</span><span class="op">)</span>,</span>
 <span>  gdd_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"average"</span>, <span class="st">"single_sine"</span><span class="op">)</span>, base <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  ch_methods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sine"</span>, <span class="st">"hourly"</span><span class="op">)</span>, progress <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">maps</span></span>
 <span><span class="co">#&gt; &lt;thermify_rast&gt; 6 indices, 88 x 98 cells, 4554 valid</span></span>
-<span><span class="co">#&gt; engine: native | interpolation: pchip_mp | reference year: 2023 </span></span>
+<span><span class="co">#&gt; engine: native | interpolation: pchip_mp_smooth | reference year: 2023 </span></span>
 <span><span class="co">#&gt;   gdd_average_b10          [degC day]     season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
 <span><span class="co">#&gt;   gdd_single_sine_b10      [degC day]     season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
 <span><span class="co">#&gt;   ch_sine                  [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
 <span><span class="co">#&gt;   ch_hourly                [h]            season annual m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
 <span><span class="co">#&gt;   cu_utah                  [chill units]  season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
 <span><span class="co">#&gt;   cp_dynamic               [portions]     season m01 m02 m03 m04 m05 m06 m07 m08 m09 m10 m11 m12</span></span>
-<span><span class="co">#&gt; files in: /tmp/RtmpMemsYj/cauquenes-rasters</span></span></code></pre></div>
+<span><span class="co">#&gt; files in: /tmp/RtmpqcdWLR/cauquenes-rasters</span></span></code></pre></div>
 <p><code><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary()</a></code> gives the spatial statistics of the seasonal
 totals over the province (<code>type</code> selects another layer, such
 as <code>"annual"</code> or <code>"m07"</code>):</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">maps</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                 index  layer       units cells   mean    min    p05 median</span></span>
-<span><span class="co">#&gt; 1     gdd_average_b10 season    degC day  4554 1247.1  573.3  800.0 1280.9</span></span>
-<span><span class="co">#&gt; 2 gdd_single_sine_b10 season    degC day  4554 1331.1  747.1  935.8 1360.1</span></span>
-<span><span class="co">#&gt; 3             ch_sine season           h  4554  942.9  305.5  553.3  934.8</span></span>
-<span><span class="co">#&gt; 4           ch_hourly season           h  4554 1117.1  254.0  558.0 1117.0</span></span>
-<span><span class="co">#&gt; 5             cu_utah season chill units  4554 2087.3 1695.5 1789.0 2044.0</span></span>
-<span><span class="co">#&gt; 6          cp_dynamic season    portions  4554   92.9   86.6   89.6   93.0</span></span>
+<span><span class="co">#&gt; 1     gdd_average_b10 season    degC day  4554 1247.1  573.1  800.0 1280.9</span></span>
+<span><span class="co">#&gt; 2 gdd_single_sine_b10 season    degC day  4554 1331.1  747.2  935.8 1360.1</span></span>
+<span><span class="co">#&gt; 3             ch_sine season           h  4554  943.2  305.7  554.2  935.2</span></span>
+<span><span class="co">#&gt; 4           ch_hourly season           h  4554 1117.2  262.0  560.0 1117.0</span></span>
+<span><span class="co">#&gt; 5             cu_utah season chill units  4554 2087.5 1693.0 1790.0 2045.2</span></span>
+<span><span class="co">#&gt; 6          cp_dynamic season    portions  4554   92.9   86.6   89.6   92.9</span></span>
 <span><span class="co">#&gt;      p95    max</span></span>
 <span><span class="co">#&gt; 1 1546.9 1583.4</span></span>
 <span><span class="co">#&gt; 2 1613.1 1653.9</span></span>
-<span><span class="co">#&gt; 3 1301.6 1624.2</span></span>
-<span><span class="co">#&gt; 4 1599.0 1901.0</span></span>
-<span><span class="co">#&gt; 5 2414.5 2594.5</span></span>
-<span><span class="co">#&gt; 6   95.6   97.5</span></span></code></pre></div>
+<span><span class="co">#&gt; 3 1301.7 1624.4</span></span>
+<span><span class="co">#&gt; 4 1599.3 1901.0</span></span>
+<span><span class="co">#&gt; 5 2415.3 2595.0</span></span>
+<span><span class="co">#&gt; 6   95.5   97.4</span></span></code></pre></div>
 <p><code><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot()</a></code> draws every index for the season, with titles,
 units and one palette per family; <code>boundary</code> adds the
 province outline:</p>
@@ -338,9 +338,9 @@ sine method is largest where the nights are cold:</p>
 <span><span class="va">valid</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/na.fail.html" class="external-link">na.omit</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">r</span>, mat <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>gdd_sine_minus_average <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu">valid</span><span class="op">(</span><span class="va">d_gdd</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>            ch_hourly_minus_sine <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu">valid</span><span class="op">(</span><span class="va">d_ch</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                         Min. 1st Qu. Median  Mean 3rd Qu.  Max.</span></span>
-<span><span class="co">#&gt; gdd_sine_minus_average  46.5    67.8   74.2  84.0    94.2 173.8</span></span>
-<span><span class="co">#&gt; ch_hourly_minus_sine   -55.2   148.2  182.1 174.2   212.4 304.1</span></span></code></pre></div>
+<span><span class="co">#&gt;                         Min. 1st Qu. Median Mean 3rd Qu.  Max.</span></span>
+<span><span class="co">#&gt; gdd_sine_minus_average  46.5    67.8   74.2   84    94.2 174.0</span></span>
+<span><span class="co">#&gt; ch_hourly_minus_sine   -56.0   148.2  181.3  174   212.9 305.1</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="interpretation">Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>

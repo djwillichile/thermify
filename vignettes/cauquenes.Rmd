@@ -101,7 +101,7 @@ legend("top", c("tmin", "tmax"), col = c("#2c7bb6", "#d7191c"), pch = 19,
 ## 3. One location: the town of Cauquenes
 
 `thermify()` densifies the 12 monthly values of a cell to daily values with a
-mean-preserving interpolation (`pchip_mp`), reconstructs hourly temperatures
+mean-preserving interpolation (`pchip_mp_smooth`), reconstructs hourly temperatures
 (Linvill model) and accumulates the indices over the heat season
 (1 September - 30 April) and the chill season (1 May - 31 August).
 
@@ -118,7 +118,7 @@ tmin_town <- unlist(extract(tmin, town, ID = FALSE))
 tmax_town <- unlist(extract(tmax, town, ID = FALSE))
 
 res <- thermify(tmin_town, tmax_town, input = "monthly", latitude = -35.97,
-                temporal = "native", interpolation = "pchip_mp",
+                temporal = "native", interpolation = "pchip_mp_smooth",
                 indices = c("gdd", "ch", "cu", "cp"),
                 gdd_methods = c("average", "single_sine", "double_sine"),
                 base = c(5, 10), ch_methods = c("sine", "hourly"))
@@ -164,7 +164,7 @@ indices, their units and layers:
 ```{r rasters}
 maps <- thermify_rast(
   tmin, tmax, output_dir = file.path(tempdir(), "cauquenes-rasters"),
-  temporal = "native", interpolation = "pchip_mp",
+  temporal = "native", interpolation = "pchip_mp_smooth",
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"), base = 10,
   ch_methods = c("sine", "hourly"), progress = FALSE)

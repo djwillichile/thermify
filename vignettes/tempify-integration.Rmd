@@ -30,8 +30,9 @@ variability is still absent.
   as raw float64 buffers, which avoids any dependence on reticulate's NumPy
   ABI support. The tempify version and git commit are stored in the
   provenance.
-* `engine = "native"`: a pure R implementation of `"pchip"` and `"pchip_mp"`
-  that reproduces tempify to within 1e-13 degC (tested for 365 and 366 days).
+* `engine = "native"`: a pure R implementation of `"pchip"`, `"pchip_mp"`
+  and `"pchip_mp_smooth"`; it reproduces tempify to within 1e-13 degC
+  (tested for 365 and 366 days).
 
 ### Installing tempify
 
@@ -105,10 +106,10 @@ season totals: at the 12 INIA stations of the
 [validation](https://djwillichile.github.io/thermify/articles/validation-inia.html), the season totals of
 degree-days, chilling hours, Utah units and chill portions estimated from
 the monthly climatologies change by less than 1.5 % at any station, and
-the pooled biases by less than 0.2 percentage points. `pchip_mp` remains
-the default because it is the tempify reference algorithm; tempify does not
-offer `pchip_mp_smooth`, so with `engine = "tempify"` its PCHIP curve is
-corrected in R.
+the pooled biases by less than 0.2 percentage points. `pchip_mp_smooth` is
+the default after thermify 0.5.1 (up to 0.5.1 it was `pchip_mp`). tempify does not offer
+it, so with `engine = "tempify"` the tempify PCHIP curve is corrected in R;
+`pchip_mp` remains available and is identical in both engines.
 
 ## Physical consistency
 

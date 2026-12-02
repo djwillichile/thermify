@@ -1,20 +1,22 @@
 #' Densify monthly climatologies to daily values
 #'
 #' Converts 12 monthly values (one climatological year) to daily values for a
-#' reference calendar year. The default `"pchip_mp"` method fits a cyclic
+#' reference calendar year. The mean-preserving methods fit a cyclic
 #' piecewise cubic Hermite interpolant (PCHIP, Fritsch-Butland derivatives as
 #' in `scipy.interpolate.PchipInterpolator`) through the monthly values placed
-#' at mid-month and then corrects each month so that the mean of its daily
-#' values equals the input monthly value (mean-preserving step).
+#' at mid-month and then correct it so that the mean of the daily values of
+#' each month equals the input monthly value. The default,
+#' `"pchip_mp_smooth"`, applies a smooth correction; `"pchip_mp"`, the
+#' tempify algorithm, a uniform one within each month (see below).
 #'
 #' @section Engines:
 #' * `engine = "tempify"` calls the Python package
 #'   [tempify](https://github.com/djwillichile/tempify) through `reticulate`.
 #'   It is the reference implementation and supports all tempify methods.
-#' * `engine = "native"` is a pure R implementation of `"pchip"` and
-#'   `"pchip_mp"` that follows the tempify algorithm (cyclic padding with two
-#'   nodes on each side, mid-month anchors, uniform monthly correction). It
-#'   needs no Python and is tested against tempify to within 1e-9 degrees C.
+#' * `engine = "native"` is a pure R implementation of `"pchip"`,
+#'   `"pchip_mp"` and `"pchip_mp_smooth"`. It follows the tempify algorithm
+#'   (cyclic padding with two nodes on each side, mid-month anchors), needs
+#'   no Python and is tested against tempify to within 1e-9 degrees C.
 #' * `engine = "auto"` uses tempify when it is importable and native
 #'   otherwise.
 #'
@@ -49,8 +51,8 @@
 #'   location and 12 columns (January to December), in degrees Celsius.
 #' @param year Reference calendar year. Default 2023 (365 days); leap years
 #'   give 366 days.
-#' @param method Interpolation method. `"pchip_mp"` (default),
-#'   `"pchip_mp_smooth"` or `"pchip"` for both engines; tempify also offers
+#' @param method Interpolation method. `"pchip_mp_smooth"` (default),
+#'   `"pchip_mp"` or `"pchip"` for both engines; tempify also offers
 #'   `"linear"`, `"akima"`, `"cubic"` and `"fourier"`.
 #' @param engine `"auto"`, `"tempify"` or `"native"`.
 #' @param consistency `"check"` or `"mean_range"`.
@@ -74,7 +76,8 @@
 #' # Monthly means are preserved
 #' tapply(d$tmin[1, ], format(d$dates, "%m"), mean)
 #' @export
-densify_monthly <- function(tmin, tmax, year = 2023, method = "pchip_mp",
+densify_monthly <- function(tmin, tmax, year = 2023,
+                            method = "pchip_mp_smooth",
                             engine = c("auto", "tempify", "native"),
                             consistency = c("check", "mean_range")) {
   engine <- match.arg(engine)

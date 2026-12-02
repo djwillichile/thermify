@@ -46,7 +46,7 @@
 - [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
   : Compute several thermal indices for one location
 - [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
-  : Thermal indices from monthly climatology rasters
+  : Thermal indices from monthly or daily temperature rasters
 - [`plot(`*`<thermify_rast>`*`)`](https://djwillichile.github.io/thermify/reference/plot.thermify_rast.md)
   [`print(`*`<thermify_rast>`*`)`](https://djwillichile.github.io/thermify/reference/plot.thermify_rast.md)
   : Plot and print the maps produced by thermify_rast()

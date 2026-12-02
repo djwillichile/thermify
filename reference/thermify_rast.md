@@ -1,13 +1,15 @@
-# Thermal indices from monthly climatology rasters
+# Thermal indices from monthly or daily temperature rasters
 
 Spatial version of
-[`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
-for 12-layer monthly `SpatRaster` stacks (for example WorldClim 2.1
-`tmin` and `tmax`). Rasters are processed in blocks of rows: for each
-block, valid cells are densified to daily values, hourly temperatures
-are reconstructed when needed, indices are computed and only the
-aggregated layers are written to disk. Daily or hourly rasters are never
-held for the whole extent.
+[`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md).
+With `input = "monthly"` (the default) `tmin` and `tmax` are 12-layer
+monthly climatologies (for example WorldClim 2.1); with
+`input = "daily"` they are daily series, one layer per day (for example
+CR2MET or ERA5-Land daily extremes). Rasters are processed in blocks of
+rows: for each block, valid cells are densified to daily values (monthly
+input), hourly temperatures are reconstructed when needed, indices are
+computed and only the aggregated layers are written to disk. Hourly
+rasters are never held for the whole extent.
 
 ## Usage
 
@@ -38,7 +40,9 @@ thermify_rast(
   format = "GTiff",
   keep_daily = FALSE,
   overwrite = FALSE,
-  progress = getOption("thermify.progress", interactive())
+  progress = getOption("thermify.progress", interactive()),
+  input = c("monthly", "daily"),
+  dates = NULL
 )
 ```
 
@@ -46,8 +50,9 @@ thermify_rast(
 
 - tmin, tmax:
 
-  `SpatRaster` objects with 12 layers (January to December) in degrees
-  Celsius and identical geometry.
+  `SpatRaster` objects in degrees Celsius with identical geometry: 12
+  monthly layers (January to December) for `input = "monthly"`, or one
+  layer per day for `input = "daily"`.
 
 - output_dir:
 
@@ -163,6 +168,15 @@ thermify_rast(
   in interactive sessions. In non-interactive runs a status line is
   written at most every 10 seconds, so logs show the process is alive.
 
+- input:
+
+  `"monthly"` (climatology) or `"daily"` (daily series).
+
+- dates:
+
+  Dates of the layers for `input = "daily"` (class Date, consecutive
+  days). By default `terra::time(tmin)`.
+
 ## Value
 
 An object of class `"thermify_rast"`: a named list of file-backed
@@ -170,6 +184,31 @@ An object of class `"thermify_rast"`: a named list of file-backed
 It has
 [plot()](https://djwillichile.github.io/thermify/reference/plot.thermify_rast.md)
 and [`print()`](https://rdrr.io/r/base/print.html) methods.
+
+## Daily input
+
+`dates` gives the date of each layer (consecutive days); when it is
+`NULL`, the dates are taken from `terra::time(tmin)`. The series is not
+treated as a climatological cycle: indices are accumulated over each
+season in the series, and only complete seasons, years and months are
+reported. With `temporal_aggregation`:
+
+- `"season"`: one layer per complete season, `season_<year>` (the year
+  in which the season starts), and `season`, their mean;
+
+- `"annual"` (GDD and chilling hours): `annual_<year>` for each complete
+  calendar year, and `annual`, their mean;
+
+- `"monthly"`: `m01` ... `m12`, the mean total of each calendar month
+  over its complete occurrences (for Utah and Dynamic models, days
+  inside the chill period only). The mean layers keep
+  [plot()](https://djwillichile.github.io/thermify/reference/plot.thermify_rast.md)
+  and
+  [summary()](https://djwillichile.github.io/thermify/reference/summary.thermify_rast.md)
+  working as for monthly input. Cells with any missing day are `NA`.
+  Double sine and triangle methods need the next day's minimum, so they
+  are `NA` for the last day of the series, and a season that ends on
+  that day is left out of their mean.
 
 ## Outputs
 
@@ -186,9 +225,12 @@ jsonlite) file records parameters and versions.
 ## Memory
 
 Peak memory is roughly proportional to `max_cells` times the number of
-hours in a year (8760 values per cell) when hourly-based indices are
-requested. Lower `max_cells` to reduce memory; results do not depend on
-the block size.
+hours in the series (8760 values per cell and year) when hourly-based
+indices are requested. Lower `max_cells` to reduce memory; results do
+not depend on the block size. With daily input and hourly-based indices
+the cells are also computed in batches of at most about 20 million
+hourly values (also within a single raster row), so long series need
+bounded memory.
 
 ## Examples
 
@@ -214,5 +256,20 @@ out$gdd_single_sine_b10
 #> min values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...
 #> max values  : 1686.064087, 1865.361572, 310, 280, 236.363266, 152.88443, ...
 #> unit        : degC day
+
+# Daily input: one layer per day, dates in terra::time() or `dates`
+dates <- seq(as.Date("2020-05-01"), as.Date("2021-08-31"), by = "day")
+doy <- as.integer(format(dates, "%j"))
+d <- rast(nrows = 3, ncols = 3, nlyrs = length(dates),
+          xmin = -72.4, xmax = -72.3, ymin = -36, ymax = -35.9)
+cycle <- 8 + 6 * cos(2 * pi * (doy - 15) / 365)
+dmin <- setValues(d, rep(cycle, each = 9))
+dmax <- dmin + 12
+out_d <- thermify_rast(dmin, dmax, output_dir = tempfile(),
+                       input = "daily", dates = dates,
+                       indices = c("gdd", "cp"), gdd_methods = "average",
+                       base = 10, temporal_aggregation = "season")
+names(out_d$cp_dynamic)   # season (mean), season_2020, season_2021
+#> [1] "season"      "season_2020" "season_2021"
 # }
 ```

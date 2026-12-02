@@ -4,6 +4,20 @@
 
 ### New features
 
+- [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
+  accepts daily rasters with `input = "daily"`
+  ([\#6](https://github.com/djwillichile/thermify/issues/6)): one layer
+  per day (for example CR2MET or ERA5-Land daily extremes), with dates
+  from `dates` or
+  [`terra::time()`](https://rspatial.github.io/terra/reference/time.html).
+  The series is processed block by block without a climatological cycle;
+  each complete season and calendar year gets its own layer
+  (`season_<year>`, `annual_<year>`), together with their means
+  (`season`, `annual`) and mean monthly totals (`m01` to `m12`), so
+  [`plot()`](https://rspatial.github.io/terra/reference/plot.html) and
+  [`summary()`](https://rspatial.github.io/terra/reference/summary.html)
+  work as for monthly input. With hourly-based indices the block size is
+  capped to bound memory on long series.
 - New densification method `"pchip_mp_smooth"` in
   [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md),
   [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)

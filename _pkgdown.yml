@@ -48,6 +48,7 @@ reference:
       - thermify
       - thermify_rast
       - plot.thermify_rast
+      - summary.thermify_rast
       - season_days
       - threshold_date
   - title: Validation

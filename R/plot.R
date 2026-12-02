@@ -209,7 +209,10 @@ print.thermify_rast <- function(x, ...) {
       terra::nrow(r), "x", terra::ncol(r), "cells")
   if (!is.null(p$n_valid_cells)) cat(",", p$n_valid_cells, "valid")
   cat("\n")
-  if (!is.null(p)) {
+  if (identical(p$input, "daily")) {
+    cat("daily input:", p$dates[1], "to", p$dates[2], "(", p$n_days,
+        "days )\n")
+  } else if (!is.null(p)) {
     cat("engine:", p$engine, "| interpolation:", p$interpolation,
         "| reference year:", p$year, "\n")
   }

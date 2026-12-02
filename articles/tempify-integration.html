@@ -165,24 +165,41 @@ exactly.</li>
 <span>          <span class="fl">24.9</span>, <span class="fl">28.2</span><span class="op">)</span></span>
 <span><span class="va">mp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densify_monthly.html">densify_monthly</a></span><span class="op">(</span><span class="va">tmin</span>, <span class="va">tmax</span>, engine <span class="op">=</span> <span class="st">"native"</span>, method <span class="op">=</span> <span class="st">"pchip_mp"</span><span class="op">)</span></span>
 <span><span class="va">pc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densify_monthly.html">densify_monthly</a></span><span class="op">(</span><span class="va">tmin</span>, <span class="va">tmax</span>, engine <span class="op">=</span> <span class="st">"native"</span>, method <span class="op">=</span> <span class="st">"pchip"</span><span class="op">)</span></span>
+<span><span class="va">ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/densify_monthly.html">densify_monthly</a></span><span class="op">(</span><span class="va">tmin</span>, <span class="va">tmax</span>, engine <span class="op">=</span> <span class="st">"native"</span>,</span>
+<span>                      method <span class="op">=</span> <span class="st">"pchip_mp_smooth"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">dates</span>, <span class="va">mp</span><span class="op">$</span><span class="va">tmax</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span>, col <span class="op">=</span> <span class="st">"#E8702A"</span>, lwd <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>     ylab <span class="op">=</span> <span class="st">"Tmax (degC)"</span>, xlab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">dates</span>, <span class="va">ms</span><span class="op">$</span><span class="va">tmax</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"#0B5563"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">pc</span><span class="op">$</span><span class="va">dates</span>, <span class="va">pc</span><span class="op">$</span><span class="va">tmax</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, col <span class="op">=</span> <span class="st">"grey40"</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"bottom"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pchip_mp"</span>, <span class="st">"pchip"</span><span class="op">)</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#E8702A"</span>, <span class="st">"grey40"</span><span class="op">)</span>,</span>
-<span>       lty <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"bottom"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pchip_mp"</span>, <span class="st">"pchip_mp_smooth"</span>, <span class="st">"pchip"</span><span class="op">)</span>,</span>
+<span>       col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#E8702A"</span>, <span class="st">"#0B5563"</span>, <span class="st">"grey40"</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>,</span>
+<span>       lwd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="tempify-integration_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>pchip <span class="op">=</span> <span class="fu"><a href="../reference/densify_diagnostics.html">densify_diagnostics</a></span><span class="op">(</span><span class="va">pc</span><span class="op">$</span><span class="va">tmax</span>, <span class="va">tmax</span>, <span class="va">pc</span><span class="op">$</span><span class="va">dates</span><span class="op">)</span>,</span>
-<span>      pchip_mp <span class="op">=</span> <span class="fu"><a href="../reference/densify_diagnostics.html">densify_diagnostics</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">tmax</span>, <span class="va">tmax</span>, <span class="va">mp</span><span class="op">$</span><span class="va">dates</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;          max_abs_mean_error max_boundary_step max_interior_step</span></span>
-<span><span class="co">#&gt; pchip             0.1584262         0.1641311         0.1666196</span></span>
-<span><span class="co">#&gt; pchip_mp          0.0000000         0.2729854         0.1666196</span></span></code></pre></div>
+<span>      pchip_mp <span class="op">=</span> <span class="fu"><a href="../reference/densify_diagnostics.html">densify_diagnostics</a></span><span class="op">(</span><span class="va">mp</span><span class="op">$</span><span class="va">tmax</span>, <span class="va">tmax</span>, <span class="va">mp</span><span class="op">$</span><span class="va">dates</span><span class="op">)</span>,</span>
+<span>      pchip_mp_smooth <span class="op">=</span> <span class="fu"><a href="../reference/densify_diagnostics.html">densify_diagnostics</a></span><span class="op">(</span><span class="va">ms</span><span class="op">$</span><span class="va">tmax</span>, <span class="va">tmax</span>, <span class="va">ms</span><span class="op">$</span><span class="va">dates</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                 max_abs_mean_error max_boundary_step max_interior_step</span></span>
+<span><span class="co">#&gt; pchip                    0.1584262         0.1641311         0.1666196</span></span>
+<span><span class="co">#&gt; pchip_mp                 0.0000000         0.2729854         0.1666196</span></span>
+<span><span class="co">#&gt; pchip_mp_smooth          0.0000000         0.1640270         0.1663080</span></span></code></pre></div>
 <p>Plain PCHIP passes through the mid-month values but does not conserve
 monthly means. The uniform correction of <code>pchip_mp</code> conserves
 them exactly but introduces small steps at month boundaries, reported by
-<code><a href="../reference/densify_diagnostics.html">densify_diagnostics()</a></code>. A smoother mean-preserving scheme
-(full Rymes &amp; Myers 2001 neighbour smoothing) would remove those
-steps; this is a candidate improvement for tempify.</p>
+<code><a href="../reference/densify_diagnostics.html">densify_diagnostics()</a></code>. <code>pchip_mp_smooth</code>
+conserves the means exactly too, with a smooth correction instead of a
+uniform one (the correction with the smallest second differences over
+the year), so that the steps at month boundaries are no larger than the
+day-to-day changes within months.</p>
+<p>The difference matters for daily values near a threshold, but hardly
+for season totals: at the 12 INIA stations of the <a href="https://djwillichile.github.io/thermify/articles/validation-inia.html">validation</a>,
+the season totals of degree-days, chilling hours, Utah units and chill
+portions estimated from the monthly climatologies change by less than
+1.5 % at any station, and the pooled biases by less than 0.2 percentage
+points. <code>pchip_mp</code> remains the default because it is the
+tempify reference algorithm; tempify does not offer
+<code>pchip_mp_smooth</code>, so with <code>engine = "tempify"</code>
+its PCHIP curve is corrected in R.</p>
 </div>
 <div class="section level2">
 <h2 id="physical-consistency">Physical consistency<a class="anchor" aria-label="anchor" href="#physical-consistency"></a>

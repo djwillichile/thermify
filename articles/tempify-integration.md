@@ -76,11 +76,15 @@ tmax <- c(29.6, 29.2, 26.5, 21.9, 17.2, 13.9, 13.6, 15.3, 17.9, 21.2,
           24.9, 28.2)
 mp <- densify_monthly(tmin, tmax, engine = "native", method = "pchip_mp")
 pc <- densify_monthly(tmin, tmax, engine = "native", method = "pchip")
+ms <- densify_monthly(tmin, tmax, engine = "native",
+                      method = "pchip_mp_smooth")
 plot(mp$dates, mp$tmax[1, ], type = "l", col = "#E8702A", lwd = 2,
      ylab = "Tmax (degC)", xlab = "")
+lines(ms$dates, ms$tmax[1, ], col = "#0B5563", lwd = 2)
 lines(pc$dates, pc$tmax[1, ], col = "grey40", lty = 2)
-legend("bottom", c("pchip_mp", "pchip"), col = c("#E8702A", "grey40"),
-       lty = 1:2, bty = "n")
+legend("bottom", c("pchip_mp", "pchip_mp_smooth", "pchip"),
+       col = c("#E8702A", "#0B5563", "grey40"), lty = c(1, 1, 2),
+       lwd = c(2, 2, 1), bty = "n")
 ```
 
 ![](tempify-integration_files/figure-html/unnamed-chunk-2-1.png)
@@ -88,19 +92,32 @@ legend("bottom", c("pchip_mp", "pchip"), col = c("#E8702A", "grey40"),
 ``` r
 
 rbind(pchip = densify_diagnostics(pc$tmax, tmax, pc$dates),
-      pchip_mp = densify_diagnostics(mp$tmax, tmax, mp$dates))
-#>          max_abs_mean_error max_boundary_step max_interior_step
-#> pchip             0.1584262         0.1641311         0.1666196
-#> pchip_mp          0.0000000         0.2729854         0.1666196
+      pchip_mp = densify_diagnostics(mp$tmax, tmax, mp$dates),
+      pchip_mp_smooth = densify_diagnostics(ms$tmax, tmax, ms$dates))
+#>                 max_abs_mean_error max_boundary_step max_interior_step
+#> pchip                    0.1584262         0.1641311         0.1666196
+#> pchip_mp                 0.0000000         0.2729854         0.1666196
+#> pchip_mp_smooth          0.0000000         0.1640270         0.1663080
 ```
 
 Plain PCHIP passes through the mid-month values but does not conserve
 monthly means. The uniform correction of `pchip_mp` conserves them
 exactly but introduces small steps at month boundaries, reported by
 [`densify_diagnostics()`](https://djwillichile.github.io/thermify/reference/densify_diagnostics.md).
-A smoother mean-preserving scheme (full Rymes & Myers 2001 neighbour
-smoothing) would remove those steps; this is a candidate improvement for
-tempify.
+`pchip_mp_smooth` conserves the means exactly too, with a smooth
+correction instead of a uniform one (the correction with the smallest
+second differences over the year), so that the steps at month boundaries
+are no larger than the day-to-day changes within months.
+
+The difference matters for daily values near a threshold, but hardly for
+season totals: at the 12 INIA stations of the
+[validation](https://djwillichile.github.io/thermify/articles/validation-inia.html),
+the season totals of degree-days, chilling hours, Utah units and chill
+portions estimated from the monthly climatologies change by less than
+1.5 % at any station, and the pooled biases by less than 0.2 percentage
+points. `pchip_mp` remains the default because it is the tempify
+reference algorithm; tempify does not offer `pchip_mp_smooth`, so with
+`engine = "tempify"` its PCHIP curve is corrected in R.
 
 ## Physical consistency
 

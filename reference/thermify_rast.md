@@ -71,7 +71,9 @@ thermify_rast(
 
 - interpolation:
 
-  Densification method, default `"pchip_mp"`.
+  Densification method, default `"pchip_mp"`; `"pchip_mp_smooth"`
+  removes the steps at month boundaries (see
+  [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md)).
 
 - consistency:
 

@@ -4,6 +4,19 @@
 
 ### New features
 
+- New densification method `"pchip_mp_smooth"` in
+  [`densify_monthly()`](https://djwillichile.github.io/thermify/reference/densify_monthly.md),
+  [`thermify()`](https://djwillichile.github.io/thermify/reference/thermify.md)
+  and
+  [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
+  ([\#4](https://github.com/djwillichile/thermify/issues/4)). Like
+  `"pchip_mp"` it reproduces the monthly means exactly, but it corrects
+  the PCHIP curve smoothly instead of uniformly within each month: the
+  changes from one day to the next at month boundaries (about 0.27
+  degrees C with `"pchip_mp"` for a typical seasonal cycle) are no
+  larger than those within months. Season totals hardly change: by less
+  than 1.5 % at the 12 INIA validation stations. `"pchip_mp"` remains
+  the default, as the tempify reference algorithm.
 - [`summary()`](https://rspatial.github.io/terra/reference/summary.html)
   method for the results of
   [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md):

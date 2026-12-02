@@ -97,9 +97,9 @@ give 366 days.</p></dd>
 
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
-<dd><p>Interpolation method. <code>"pchip_mp"</code> (default) or <code>"pchip"</code>
-for both engines; tempify also offers <code>"linear"</code>, <code>"akima"</code>, <code>"cubic"</code>
-and <code>"fourier"</code>.</p></dd>
+<dd><p>Interpolation method. <code>"pchip_mp"</code> (default),
+<code>"pchip_mp_smooth"</code> or <code>"pchip"</code> for both engines; tempify also offers
+<code>"linear"</code>, <code>"akima"</code>, <code>"cubic"</code> and <code>"fourier"</code>.</p></dd>
 
 
 <dt id="arg-engine">engine<a class="anchor" aria-label="anchor" href="#arg-engine"></a></dt>
@@ -134,11 +134,20 @@ otherwise.</p></li>
     <h2 id="mean-preservation-and-its-side-effects">Mean preservation and its side effects<a class="anchor" aria-label="anchor" href="#mean-preservation-and-its-side-effects"></a></h2>
 
 
-<p>The tempify mean-preserving step adds the residual of each month uniformly
-to its days. Monthly means are therefore reproduced exactly (up to the
-convergence tolerance), but the daily curve is piecewise shifted and can
-show small steps at month boundaries. <code><a href="densify_diagnostics.html">densify_diagnostics()</a></code> reports the
-magnitude of those steps.</p>
+<p>The tempify mean-preserving step (<code>"pchip_mp"</code>) adds the residual of each
+month uniformly to its days. Monthly means are therefore reproduced
+exactly (up to the convergence tolerance), but the daily curve is
+piecewise shifted and shows small steps at month boundaries (up to about
+0.3 degrees C for a typical seasonal cycle, larger than the day-to-day
+changes within months). <code><a href="densify_diagnostics.html">densify_diagnostics()</a></code> reports the magnitude of
+those steps.</p>
+<p><code>"pchip_mp_smooth"</code> removes the steps. It starts from the same PCHIP curve
+and adds a smooth correction instead of a uniform one: of all the
+corrections that make every monthly mean exact, the one with the
+smallest sum of squared second differences over the (cyclic) year. The
+correction is linear in the monthly residuals, so it is exact in one
+step, and it is the same with both engines (the PCHIP curve comes from
+the engine, the correction is computed in R).</p>
     </div>
     <div class="section level2">
     <h2 id="physical-consistency">Physical consistency<a class="anchor" aria-label="anchor" href="#physical-consistency"></a></h2>

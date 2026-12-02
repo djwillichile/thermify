@@ -34,9 +34,9 @@ densify_monthly(
 
 - method:
 
-  Interpolation method. `"pchip_mp"` (default) or `"pchip"` for both
-  engines; tempify also offers `"linear"`, `"akima"`, `"cubic"` and
-  `"fourier"`.
+  Interpolation method. `"pchip_mp"` (default), `"pchip_mp_smooth"` or
+  `"pchip"` for both engines; tempify also offers `"linear"`, `"akima"`,
+  `"cubic"` and `"fourier"`.
 
 - engine:
 
@@ -70,12 +70,22 @@ versions and diagnostics). Rows with any missing month are `NA`.
 
 ## Mean preservation and its side effects
 
-The tempify mean-preserving step adds the residual of each month
-uniformly to its days. Monthly means are therefore reproduced exactly
-(up to the convergence tolerance), but the daily curve is piecewise
-shifted and can show small steps at month boundaries.
+The tempify mean-preserving step (`"pchip_mp"`) adds the residual of
+each month uniformly to its days. Monthly means are therefore reproduced
+exactly (up to the convergence tolerance), but the daily curve is
+piecewise shifted and shows small steps at month boundaries (up to about
+0.3 degrees C for a typical seasonal cycle, larger than the day-to-day
+changes within months).
 [`densify_diagnostics()`](https://djwillichile.github.io/thermify/reference/densify_diagnostics.md)
 reports the magnitude of those steps.
+
+`"pchip_mp_smooth"` removes the steps. It starts from the same PCHIP
+curve and adds a smooth correction instead of a uniform one: of all the
+corrections that make every monthly mean exact, the one with the
+smallest sum of squared second differences over the (cyclic) year. The
+correction is linear in the monthly residuals, so it is exact in one
+step, and it is the same with both engines (the PCHIP curve comes from
+the engine, the correction is computed in R).
 
 ## Physical consistency
 

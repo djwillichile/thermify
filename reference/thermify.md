@@ -173,7 +173,7 @@ res
 #> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)
 #> Hourly temperatures: linvill
 #>                  key aggregation  value       units
-#>       gdd_average_b5      season 2833.5    degC day
+#>       gdd_average_b5      season 2833.6    degC day
 #>       gdd_average_b5      annual 3386.1    degC day
 #>      gdd_average_b10      season 1623.6    degC day
 #>      gdd_average_b10      annual 1663.1    degC day

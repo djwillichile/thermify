@@ -195,7 +195,7 @@ citation("thermify")
 
 This DOI always resolves to the latest version. To cite a specific version,
 use its own DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.23841856)
-(for example v0.6.1: 10.5281/zenodo.24752057) and the version reported by
+(for example v0.6.2: 10.5281/zenodo.24758046) and the version reported by
 `packageVersion("thermify")`.
 
 Please also cite the original publications of the methods you use; they are

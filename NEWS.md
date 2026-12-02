@@ -1,6 +1,9 @@
+# thermify (development version)
+
 # thermify 0.6.2
 
 Resubmission to CRAN. Computed results are unchanged.
+Archived on Zenodo: <https://doi.org/10.5281/zenodo.24758046>.
 
 * A test of `cauquenes_boundary()` compared the stored coordinate reference
   system with the EPSG:5360 definition of the installed PROJ database, which

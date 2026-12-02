@@ -24,6 +24,19 @@
   5th percentile, median, 95th percentile, maximum) with their units
   ([\#29](https://github.com/djwillichile/thermify/issues/29)).
 
+### Verification
+
+- The upper-threshold cutoffs of
+  [`degree_days()`](https://djwillichile.github.io/thermify/reference/degree_days.md)
+  are tested against the UC IPM definitions after Zalom et al. (1983),
+  for the four sine and triangle methods and a worked single-triangle
+  example ([\#2](https://github.com/djwillichile/thermify/issues/2)).
+  While temperatures stay below 2U - L (U and L, the upper and lower
+  thresholds), the intermediate cutoff equals the published rule, “the
+  area above the upper threshold is subtracted twice”; above 2U - L
+  thermify floors the development rate at zero, which the documentation
+  now states.
+
 ### Documentation
 
 - Article “Projected change of thermal indices”: new section with the

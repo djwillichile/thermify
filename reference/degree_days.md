@@ -116,7 +116,11 @@ With an upper threshold \\T_u\\:
 - `"intermediate"`: development decreases linearly above \\T_u\\ with
   slope -1 (the area above \\T_u\\ is subtracted a second time), with
   the rate floored at zero. The floor only matters when temperatures
-  exceed \\2T_u - T_b\\.
+  exceed \\2T_u - T_b\\; below that, the result equals the UC IPM
+  definition after Zalom et al. (1983), in which "the area above the
+  upper threshold is subtracted twice from the area above the lower
+  threshold". Without the floor that rule would give a negative
+  development rate above \\2T_u - T_b\\.
 
 The three cutoffs coincide when temperatures stay below `upper` and give
 different results otherwise; they are not interchangeable.

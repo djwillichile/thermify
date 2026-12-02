@@ -165,6 +165,10 @@ whole area under the curve during those hours is removed.</p></li>
 <li><p><code>"intermediate"</code>: development decreases linearly above \(T_u\) with
 slope -1 (the area above \(T_u\) is subtracted a second time), with the
 rate floored at zero. The floor only matters when temperatures exceed
+\(2T_u - T_b\); below that, the result equals the UC IPM definition
+after Zalom et al. (1983), in which "the area above the upper threshold
+is subtracted twice from the area above the lower threshold". Without
+the floor that rule would give a negative development rate above
 \(2T_u - T_b\).</p></li>
 </ul><p>The three cutoffs coincide when temperatures stay below <code>upper</code> and give
 different results otherwise; they are not interchangeable.</p>

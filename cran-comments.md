@@ -4,12 +4,13 @@ This is a new submission.
 
 ## Test environments
 
+Version 0.6.1:
+
 * GitHub Actions: Ubuntu (R release and oldrel-1), Windows (R release),
   macOS (R release).
-* R-hub v2: Linux, Windows, macOS (x86_64) and macOS (arm64), all with
-  R-devel.
-* win-builder: Windows, R-devel.
-* Local: Ubuntu 24.04, R release, `R CMD check --as-cran`.
+* R-hub v2: Linux, Windows and macOS, all with R-devel.
+* win-builder: Windows, R-devel and R-release.
+* Local: Ubuntu, R release, `R CMD check --as-cran`.
 
 ## R CMD check results
 
@@ -19,13 +20,17 @@ This is a new submission.
 
 ## Notes for the CRAN team
 
-* Network access. `worldclim_monthly()`, `worldclim_region()` and
-  `worldclim_future_region()` download WorldClim 2.1 data (current
-  climate and downscaled CMIP6 projections). Their examples are wrapped in
-  `\dontrun{}`, and the tests that read remote data run only when
-  `THERMIFY_ONLINE_TESTS=true`. `worldclim_region()` and
-  `worldclim_future_region()` read only the bytes of the requested region
-  from the remote files instead of downloading the global files.
+* Network access. `worldclim_monthly()`, `worldclim_region()`,
+  `worldclim_future_region()` and `chelsa_region()` download climate data
+  (WorldClim 2.1 current climate and downscaled CMIP6 projections, CHELSA
+  V2.1). Their examples are wrapped in `\dontrun{}` because they need a
+  network connection and the remote servers throttle or refuse requests
+  under load, and the tests that read remote data run only when
+  `THERMIFY_ONLINE_TESTS=true`. `worldclim_region()`,
+  `worldclim_future_region()` and `chelsa_region()` read only the bytes of
+  the requested region from the remote files instead of downloading the
+  global files, and fail with an informative error when the server cannot
+  be reached.
 * Vignettes. The vignettes that need WorldClim data show their code
   without evaluating it during package checks; they are evaluated when
   the documentation website is built. The remaining vignettes run offline
@@ -45,8 +50,9 @@ This is a new submission.
   the user (`output_dir`, and `path`, which has no default) or to
   `tempdir()` in examples, tests and vignettes.
 * Messages. When `thermify()` or `thermify_rast()` is called without
-  `ch_methods`, a note about a change of default is shown once per
-  session with `message()`, so it can be suppressed. Likewise, when the
+  `ch_methods`, or without `interpolation` for monthly input, a note about
+  a change of default is shown once per session with `message()`, so it
+  can be suppressed. Likewise, when the
   automatic engine falls back to the native one because 'tempify' is not
   installed, a note says once per session how to install it; it is never
   shown during package checks and can be turned off with

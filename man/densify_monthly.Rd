@@ -8,7 +8,7 @@ densify_monthly(
   tmin,
   tmax,
   year = 2023,
-  method = "pchip_mp",
+  method = "pchip_mp_smooth",
   engine = c("auto", "tempify", "native"),
   consistency = c("check", "mean_range")
 )
@@ -20,8 +20,8 @@ location and 12 columns (January to December), in degrees Celsius.}
 \item{year}{Reference calendar year. Default 2023 (365 days); leap years
 give 366 days.}
 
-\item{method}{Interpolation method. \code{"pchip_mp"} (default),
-\code{"pchip_mp_smooth"} or \code{"pchip"} for both engines; tempify also offers
+\item{method}{Interpolation method. \code{"pchip_mp_smooth"} (default),
+\code{"pchip_mp"} or \code{"pchip"} for both engines; tempify also offers
 \code{"linear"}, \code{"akima"}, \code{"cubic"} and \code{"fourier"}.}
 
 \item{engine}{\code{"auto"}, \code{"tempify"} or \code{"native"}.}
@@ -35,11 +35,13 @@ method, versions and diagnostics). Rows with any missing month are \code{NA}.
 }
 \description{
 Converts 12 monthly values (one climatological year) to daily values for a
-reference calendar year. The default \code{"pchip_mp"} method fits a cyclic
+reference calendar year. The mean-preserving methods fit a cyclic
 piecewise cubic Hermite interpolant (PCHIP, Fritsch-Butland derivatives as
 in \code{scipy.interpolate.PchipInterpolator}) through the monthly values placed
-at mid-month and then corrects each month so that the mean of its daily
-values equals the input monthly value (mean-preserving step).
+at mid-month and then correct it so that the mean of the daily values of
+each month equals the input monthly value. The default,
+\code{"pchip_mp_smooth"}, applies a smooth correction; \code{"pchip_mp"}, the
+tempify algorithm, a uniform one within each month (see below).
 }
 \section{Engines}{
 
@@ -47,10 +49,10 @@ values equals the input monthly value (mean-preserving step).
 \item \code{engine = "tempify"} calls the Python package
 \href{https://github.com/djwillichile/tempify}{tempify} through \code{reticulate}.
 It is the reference implementation and supports all tempify methods.
-\item \code{engine = "native"} is a pure R implementation of \code{"pchip"} and
-\code{"pchip_mp"} that follows the tempify algorithm (cyclic padding with two
-nodes on each side, mid-month anchors, uniform monthly correction). It
-needs no Python and is tested against tempify to within 1e-9 degrees C.
+\item \code{engine = "native"} is a pure R implementation of \code{"pchip"},
+\code{"pchip_mp"} and \code{"pchip_mp_smooth"}. It follows the tempify algorithm
+(cyclic padding with two nodes on each side, mid-month anchors), needs
+no Python and is tested against tempify to within 1e-9 degrees C.
 \item \code{engine = "auto"} uses tempify when it is importable and native
 otherwise.
 }

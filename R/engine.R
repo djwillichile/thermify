@@ -184,6 +184,16 @@ index_units <- function(key) {
 }
 
 # Once per session: tell users who rely on the default that it changed.
+note_interpolation_default <- function() {
+  if (isTRUE(the$interpolation_default_noted)) return(invisible())
+  the$interpolation_default_noted <- TRUE
+  message("`interpolation` now defaults to \"pchip_mp_smooth\" (after ",
+          "thermify 0.5.1), which removes the steps at month boundaries. ",
+          "Set `interpolation = \"pchip_mp\"` for the previous estimate. ",
+          "This message is shown once per session.")
+  invisible()
+}
+
 note_ch_default <- function() {
   if (isTRUE(the$ch_default_noted)) return(invisible())
   the$ch_default_noted <- TRUE

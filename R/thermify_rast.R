@@ -61,7 +61,7 @@
 thermify_rast <- function(tmin, tmax, output_dir, year = 2023,
                           latitude = NULL,
                           temporal = c("auto", "tempify", "native"),
-                          interpolation = "pchip_mp",
+                          interpolation = "pchip_mp_smooth",
                           consistency = c("check", "mean_range"),
                           indices = c("gdd", "ch", "cu", "cp"),
                           gdd_methods = c("average", "single_sine"),
@@ -79,6 +79,7 @@ thermify_rast <- function(tmin, tmax, output_dir, year = 2023,
                           progress = getOption("thermify.progress",
                                                interactive())) {
   if (missing(ch_methods) && "ch" %in% indices) note_ch_default()
+  if (missing(interpolation)) note_interpolation_default()
   temporal <- match.arg(temporal)
   consistency <- match.arg(consistency)
   hourly_method <- match.arg(hourly_method)

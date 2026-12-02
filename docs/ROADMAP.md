@@ -57,8 +57,9 @@ summarised under "Next". `NEWS.md` has the full change log.
 - [ ] Validations in other climates and countries (#59; regional calls
       #60-#63).
 - [ ] Daily `SpatRaster` input in `thermify_rast()` (#6).
-- [ ] `summary()` method for `thermify_rast()` results (#29).
-- [ ] Remove month-boundary steps of the `pchip_mp` correction (#4).
+- [x] `summary()` method for `thermify_rast()` results (#29).
+- [x] Remove month-boundary steps of the `pchip_mp` correction (#4):
+      `pchip_mp_smooth`, the new default.
 - [ ] Verify the intermediate cutoff against the original Zalom et al.
       (1983) tables (#2).
 - [ ] CHELSA climatologies: documented example (#31) and

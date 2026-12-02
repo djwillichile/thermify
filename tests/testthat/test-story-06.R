@@ -11,7 +11,7 @@ test_that("single-site results carry provenance", {
   expect_identical(p$thermify, as.character(utils::packageVersion("thermify")))
   d <- p$densification
   expect_identical(d$engine, "native")
-  expect_identical(d$method, "pchip_mp")
+  expect_identical(d$method, "pchip_mp_smooth")
   expect_equal(d$year, 2023)
   expect_identical(d$consistency, "check")
   expect_lt(d$max_abs_mean_error, 1e-8)

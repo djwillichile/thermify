@@ -122,3 +122,33 @@ test_that("invalid daily input is rejected", {
                              progress = FALSE),
                "no complete season")
 })
+
+test_that("wide rows are computed in batches with the same result", {
+  f <- daily_fixture()
+  run <- function(cap) {
+    withr::local_options(thermify.max_hourly_values = cap)
+    out <- thermify_rast(f$tmin, f$tmax, withr::local_tempdir(),
+                         input = "daily", indices = c("cp", "ch"),
+                         progress = FALSE)
+    list(values = lapply(out, terra::values),
+         batch = attr(out, "provenance")$max_cells_per_batch)
+  }
+  # A cap of 2 cells per batch, smaller than one row of 3 cells.
+  small <- run(2 * 24 * length(f$dates))
+  big <- run(2e7)
+  expect_identical(small$batch, 2L)
+  expect_equal(small$values, big$values)
+})
+
+test_that("monthly calls with a positional year keep working", {
+  r <- terra::rast(nrows = 2, ncols = 2, nlyrs = 12, xmin = -72.4,
+                   xmax = -72.3, ymin = -36, ymax = -35.9)
+  tmin <- terra::setValues(r, rep(c(11, 11, 9, 7, 5, 4, 3, 4, 5, 6, 8, 10),
+                                  each = 4))
+  tmax <- tmin + 15
+  out <- thermify_rast(tmin, tmax, withr::local_tempdir(), 2020,
+                       temporal = "native", indices = "gdd",
+                       gdd_methods = "average", base = 10, progress = FALSE)
+  expect_identical(attr(out, "provenance")$year, 2020)
+  expect_identical(attr(out, "provenance")$input, "monthly")
+})

@@ -8,8 +8,6 @@ thermify_rast(
   tmin,
   tmax,
   output_dir,
-  input = c("monthly", "daily"),
-  dates = NULL,
   year = 2023,
   latitude = NULL,
   temporal = c("auto", "tempify", "native"),
@@ -32,7 +30,9 @@ thermify_rast(
   format = "GTiff",
   keep_daily = FALSE,
   overwrite = FALSE,
-  progress = getOption("thermify.progress", interactive())
+  progress = getOption("thermify.progress", interactive()),
+  input = c("monthly", "daily"),
+  dates = NULL
 )
 }
 \arguments{
@@ -41,11 +41,6 @@ geometry: 12 monthly layers (January to December) for
 \code{input = "monthly"}, or one layer per day for \code{input = "daily"}.}
 
 \item{output_dir}{Directory for the output files (created if needed).}
-
-\item{input}{\code{"monthly"} (climatology) or \code{"daily"} (daily series).}
-
-\item{dates}{Dates of the layers for \code{input = "daily"} (class Date,
-consecutive days). By default \code{terra::time(tmin)}.}
 
 \item{year}{Reference calendar year for monthly input. Default 2023.}
 
@@ -110,6 +105,11 @@ ensemble; there are no default weights.}
 estimated time remaining). Defaults to the option \code{thermify.progress},
 or \code{TRUE} in interactive sessions. In non-interactive runs a status line
 is written at most every 10 seconds, so logs show the process is alive.}
+
+\item{input}{\code{"monthly"} (climatology) or \code{"daily"} (daily series).}
+
+\item{dates}{Dates of the layers for \code{input = "daily"} (class Date,
+consecutive days). By default \code{terra::time(tmin)}.}
 }
 \value{
 An object of class \code{"thermify_rast"}: a named list of file-backed
@@ -168,8 +168,9 @@ Peak memory is roughly proportional to \code{max_cells} times the number of
 hours in the series (8760 values per cell and year) when hourly-based
 indices are requested. Lower \code{max_cells} to reduce memory; results do not
 depend on the block size. With daily input and hourly-based indices the
-block is also limited to about 20 million hourly values, so long series
-are read in fewer cells at a time.
+cells are also computed in batches of at most about 20 million hourly
+values (also within a single raster row), so long series need bounded
+memory.
 }
 
 \examples{

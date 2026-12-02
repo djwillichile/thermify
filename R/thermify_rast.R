@@ -44,8 +44,9 @@
 #' hours in the series (8760 values per cell and year) when hourly-based
 #' indices are requested. Lower `max_cells` to reduce memory; results do not
 #' depend on the block size. With daily input and hourly-based indices the
-#' block is also limited to about 20 million hourly values, so long series
-#' are read in fewer cells at a time.
+#' cells are also computed in batches of at most about 20 million hourly
+#' values (also within a single raster row), so long series need bounded
+#' memory.
 #'
 #' @param tmin,tmax `SpatRaster` objects in degrees Celsius with identical
 #'   geometry: 12 monthly layers (January to December) for
@@ -99,9 +100,7 @@
 #' names(out_d$cp_dynamic)   # season (mean), season_2020, season_2021
 #' }
 #' @export
-thermify_rast <- function(tmin, tmax, output_dir,
-                          input = c("monthly", "daily"), dates = NULL,
-                          year = 2023,
+thermify_rast <- function(tmin, tmax, output_dir, year = 2023,
                           latitude = NULL,
                           temporal = c("auto", "tempify", "native"),
                           interpolation = "pchip_mp",
@@ -120,7 +119,8 @@ thermify_rast <- function(tmin, tmax, output_dir,
                           max_cells = 2000L, format = "GTiff",
                           keep_daily = FALSE, overwrite = FALSE,
                           progress = getOption("thermify.progress",
-                                               interactive())) {
+                                               interactive()),
+                          input = c("monthly", "daily"), dates = NULL) {
   if (missing(ch_methods) && "ch" %in% indices) note_ch_default()
   input <- match.arg(input)
   temporal <- match.arg(temporal)
@@ -201,8 +201,13 @@ thermify_rast <- function(tmin, tmax, output_dir,
 
   nc <- terra::ncol(tmin)
   block_cells <- max_cells
+  # Cells computed together: with daily input and hourly-based indices, at
+  # most about 2e7 hourly values, also when one row is wider than that.
+  batch_cells <- .Machine$integer.max
   if (daily_input && needs_hourly(cfg)) {
-    block_cells <- min(max_cells, max(1, 2e7 %/% (24 * length(dates))))
+    batch_cells <- max(1L, as.integer(
+      getOption("thermify.max_hourly_values", 2e7) %/% (24 * length(dates))))
+    block_cells <- min(max_cells, batch_cells)
   }
   rows_per_block <- max(1L, as.integer(block_cells %/% nc))
   starts <- seq(1L, terra::nrow(tmin), by = rows_per_block)
@@ -227,19 +232,27 @@ thermify_rast <- function(tmin, tmax, output_dir,
         stop(sprintf("Daily `tmin` exceeds `tmax` in %d cell-day(s) of rows %d-%d.",
                      bad, row, row + nr - 1L), call. = FALSE)
       }
-      lat <- latitude
-      if (is.null(lat) && needs_hourly(cfg) && hourly_method == "linvill") {
+      lat_all <- latitude
+      if (is.null(lat_all) && needs_hourly(cfg) &&
+          hourly_method == "linvill") {
         cells <- terra::cellFromRowCol(tmin, rep(row:(row + nr - 1L),
                                                  each = nc),
                                        rep(seq_len(nc), nr))[valid]
-        lat <- cell_latitude(tmin, cells)
+        lat_all <- cell_latitude(tmin, cells)
       }
-      daily <- compute_daily(vmin[valid, , drop = FALSE],
-                             vmax[valid, , drop = FALSE], dates,
-                             cyclic = FALSE, cfg = cfg, latitude = lat)
-      agg <- aggregate_series(daily, dates, cfg, temporal_aggregation)
-      for (k in keys) block_out[[k]][valid, ] <- agg[[k]][, layer_names[[k]],
+      rows_valid <- which(valid)
+      batches <- split(seq_along(rows_valid),
+                       ceiling(seq_along(rows_valid) / batch_cells))
+      for (bi in batches) {
+        rv <- rows_valid[bi]
+        lat <- if (length(lat_all) > 1L) lat_all[bi] else lat_all
+        daily <- compute_daily(vmin[rv, , drop = FALSE],
+                               vmax[rv, , drop = FALSE], dates,
+                               cyclic = FALSE, cfg = cfg, latitude = lat)
+        agg <- aggregate_series(daily, dates, cfg, temporal_aggregation)
+        for (k in keys) block_out[[k]][rv, ] <- agg[[k]][, layer_names[[k]],
                                                          drop = FALSE]
+      }
     } else if (any(valid)) {
       dens <- densify_monthly(vmin[valid, , drop = FALSE],
                               vmax[valid, , drop = FALSE], year = year,
@@ -314,7 +327,10 @@ thermify_rast <- function(tmin, tmax, output_dir,
     crs = terra::crs(tmin, describe = TRUE)$code,
     resolution = terra::res(tmin), extent = as.vector(terra::ext(tmin)),
     n_cells = terra::ncell(tmin), n_valid_cells = n_valid,
-    max_cells_per_block = block_cells, n_blocks = length(starts),
+    max_cells_per_block = block_cells,
+    max_cells_per_batch = if (daily_input && needs_hourly(cfg)) batch_cells
+                          else NULL,
+    n_blocks = length(starts),
     elapsed_seconds = elapsed, outputs = unname(basename(files)))
   write_provenance(provenance, output_dir)
   attr(result, "provenance") <- provenance

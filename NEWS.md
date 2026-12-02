@@ -1,4 +1,19 @@
-# thermify (development version)
+# thermify 0.6.0
+
+Second empirical validation, a new default for monthly densification and
+new inputs. Results computed from monthly climatologies change slightly
+(see the first bullet); results from daily or hourly data are unchanged.
+
+* **Changed default.** Monthly climatologies are now densified with
+  `"pchip_mp_smooth"`, which removes the steps of the previous default,
+  `"pchip_mp"`, at month boundaries. Season totals change by less than
+  1.5 % at the validation stations; set `interpolation = "pchip_mp"` for
+  the previous estimate. A one-time message per session announces it.
+* Second validation against observed hourly records, at 12 INIA stations
+  of the Maule region, and a summary across both networks.
+* Daily rasters in `thermify_rast()`, CHELSA V2.1 climatologies with
+  `chelsa_region()`, and `summary()` for raster results.
+* README in Spanish (`README.es.md`).
 
 ## New features
 

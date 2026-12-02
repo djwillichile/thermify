@@ -21,7 +21,7 @@ R.**
 </p>
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")
+remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
 **Demostración:** [ejemplo completo para la provincia de Cauquenes,
@@ -51,7 +51,7 @@ después de una densificación temporal que conserva las medias.
 ## Instalación
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")   # release
+remotes::install_github("djwillichile/thermify@v0.6.0")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 
@@ -165,9 +165,9 @@ avance (bloques terminados, tiempo transcurrido y tiempo restante estimado).
 * **Síntesis entre redes**: ambas validaciones lado a lado,
   [síntesis](https://djwillichile.github.io/thermify/articles/validation-summary.html).
 
-* Unas 620 expectativas en pruebas unitarias, de aceptación (una por
+* Unas 730 expectativas en pruebas unitarias, de aceptación (una por
   [historia de usuario](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)),
-  de integración y de rutas de error, con 88 % de cobertura de líneas sin las
+  de integración y de rutas de error, con 89 % de cobertura de líneas sin las
   pruebas opcionales de red y de Python; ver
   [`docs/TESTING.md`](https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md).
 

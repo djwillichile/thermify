@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">thermify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,9 +51,15 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="thermify-development-version">thermify (development version)<a class="anchor" aria-label="anchor" href="#thermify-development-version"></a></h2>
-<div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h2 class="pkg-version" data-toc-text="0.6.0" id="thermify-060">thermify 0.6.0<a class="anchor" aria-label="anchor" href="#thermify-060"></a></h2>
+<p>Second empirical validation, a new default for monthly densification and new inputs. Results computed from monthly climatologies change slightly (see the first bullet); results from daily or hourly data are unchanged.</p>
+<ul><li>
+<strong>Changed default.</strong> Monthly climatologies are now densified with <code>"pchip_mp_smooth"</code>, which removes the steps of the previous default, <code>"pchip_mp"</code>, at month boundaries. Season totals change by less than 1.5 % at the validation stations; set <code>interpolation = "pchip_mp"</code> for the previous estimate. A one-time message per session announces it.</li>
+<li>Second validation against observed hourly records, at 12 INIA stations of the Maule region, and a summary across both networks.</li>
+<li>Daily rasters in <code><a href="../reference/thermify_rast.html">thermify_rast()</a></code>, CHELSA V2.1 climatologies with <code><a href="../reference/chelsa_region.html">chelsa_region()</a></code>, and <code><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary()</a></code> for raster results.</li>
+<li>README in Spanish (<code>README.es.md</code>).</li>
+</ul><div class="section level3">
+<h3 id="new-features-0-6-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-6-0"></a></h3>
 <ul><li>
 <code><a href="../reference/chelsa_region.html">chelsa_region()</a></code> reads the CHELSA V2.1 monthly climatologies (1981-2010) of minimum and maximum temperature for a region only, like <code><a href="../reference/worldclim_region.html">worldclim_region()</a></code>: partial remote reads, retries when the server throttles, a local cache and layers <code>m01</code> to <code>m12</code> in degrees C (the scale and offset stored in the files are applied once, and the result is checked) (<a href="https://github.com/djwillichile/thermify/issues/67" class="external-link">#67</a>).</li>
 <li>
@@ -65,11 +71,11 @@
 <code><a href="https://rspatial.github.io/terra/reference/summary.html" class="external-link">summary()</a></code> method for the results of <code><a href="../reference/thermify_rast.html">thermify_rast()</a></code>: spatial statistics of one layer of every index (cells, mean, minimum, 5th percentile, median, 95th percentile, maximum) with their units (<a href="https://github.com/djwillichile/thermify/issues/29" class="external-link">#29</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="verification-development-version">Verification<a class="anchor" aria-label="anchor" href="#verification-development-version"></a></h3>
+<h3 id="verification-0-6-0">Verification<a class="anchor" aria-label="anchor" href="#verification-0-6-0"></a></h3>
 <ul><li>The upper-threshold cutoffs of <code><a href="../reference/degree_days.html">degree_days()</a></code> are tested against the UC IPM definitions after Zalom et al. (1983), for the four sine and triangle methods and a worked single-triangle example (<a href="https://github.com/djwillichile/thermify/issues/2" class="external-link">#2</a>). While temperatures stay below 2U - L (U and L, the upper and lower thresholds), the intermediate cutoff equals the published rule, “the area above the upper threshold is subtracted twice”; above 2U - L thermify floors the development rate at zero, which the documentation now states.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-0-6-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-6-0"></a></h3>
 <ul><li><p>README in Spanish, <code>README.es.md</code>, linked from the English README (<a href="https://github.com/djwillichile/thermify/issues/30" class="external-link">#30</a>).</p></li>
 <li><p>Article “Projected change of thermal indices”: new section with the delta method at the 12 INIA stations of the Maule region (<code>data-raw/climate-change/04-inia-stations.R</code>), and a comparison of the north and the Maule region with the same method and per degree of warming. Winter chill is two to more than three times as sensitive to warming in the semi-arid north; degree-days respond alike. Under the same warming, the monthly method of the Cauquenes maps gives the same change of chill portions as the observed records but more than three times their loss of chilling hours; the text on chilling hours against chill portions is corrected accordingly.</p></li>
 <li><p>New article “Validation across networks: summary”: the CEAZA-Met and INIA validations side by side (all methods, the three levels of information). The two network articles now share one structure and the same tables and figures.</p></li>

@@ -115,10 +115,10 @@ season totals: at the 12 INIA stations of the
 the season totals of degree-days, chilling hours, Utah units and chill
 portions estimated from the monthly climatologies change by less than
 1.5 % at any station, and the pooled biases by less than 0.2 percentage
-points. `pchip_mp_smooth` is the default after thermify 0.5.1 (up to
-0.5.1 it was `pchip_mp`). tempify does not offer it, so with
-`engine = "tempify"` the tempify PCHIP curve is corrected in R;
-`pchip_mp` remains available and is identical in both engines.
+points. `pchip_mp_smooth` is the default since thermify 0.6.0 (before,
+`pchip_mp`). tempify does not offer it, so with `engine = "tempify"` the
+tempify PCHIP curve is corrected in R; `pchip_mp` remains available and
+is identical in both engines.
 
 ## Physical consistency
 

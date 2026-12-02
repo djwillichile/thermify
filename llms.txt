@@ -12,7 +12,7 @@ Cauquenes, Chile, computed by thermify from WorldClim
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.5.1")
+remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
 **Live demo:** [worked example for the province of Cauquenes,
@@ -42,7 +42,7 @@ after a mean-preserving temporal densification.
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.5.1")   # release
+remotes::install_github("djwillichile/thermify@v0.6.0")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 
@@ -174,9 +174,9 @@ time and estimated time remaining).
 - **Summary across networks**: both validations side by side,
   [summary](https://djwillichile.github.io/thermify/articles/validation-summary.html).
 
-- About 620 expectations in unit, acceptance (one per [user
+- About 730 expectations in unit, acceptance (one per [user
   story](https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md)),
-  integration and error-path tests, with 88 % line coverage without the
+  integration and error-path tests, with 89 % line coverage without the
   optional network and Python tests; see
   [`docs/TESTING.md`](https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md).
 

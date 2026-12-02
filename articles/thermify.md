@@ -72,7 +72,7 @@ res <- thermify(tmin_m, tmax_m, input = "monthly", latitude = -35.97,
                 temporal = "native", gdd_methods = c("average", "single_sine"),
                 base = c(5, 10))
 #> `ch_methods` now defaults to "hourly" (thermify 0.5.0). Set `ch_methods = "sine"` for the previous estimate. This message is shown once per session.
-#> `interpolation` now defaults to "pchip_mp_smooth" (after thermify 0.5.1), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
+#> `interpolation` now defaults to "pchip_mp_smooth" (thermify 0.6.0), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
 res
 #> <thermify> monthly input, 365 days (climatological cycle)
 #> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)

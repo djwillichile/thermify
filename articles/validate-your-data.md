@@ -135,7 +135,7 @@ v <- validate_station(st, latitude = -33,
                       indices = c("gdd", "ch", "cu", "cp"), base = 10,
                       chill_period = c("05-01", "08-31"),
                       heat_period = c("09-01", "04-30"))
-#> `interpolation` now defaults to "pchip_mp_smooth" (after thermify 0.5.1), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
+#> `interpolation` now defaults to "pchip_mp_smooth" (thermify 0.6.0), which removes the steps at month boundaries. Set `interpolation = "pchip_mp"` for the previous estimate. This message is shown once per session.
 v
 #> <thermify_validation> 7 season(s) evaluated, 3 excluded
 #>  index   level          method n    bias    mae   rmse rel_bias    r

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">thermify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,7 @@
 <p align="center">
 <img src="reference/figures/thermify-demo.gif" width="620" alt="Mapa animado: grados-día mensuales en la provincia de Cauquenes, Chile, calculados por thermify a partir de WorldClim 2.1"></p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify@v0.5.1"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify@v0.6.0"</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Demostración:</strong> <a href="https://djwillichile.github.io/thermify/articles/cauquenes.html">ejemplo completo para la provincia de Cauquenes, Chile</a>, con mapas, tablas y código, recalculado desde WorldClim 2.1 cada vez que se construye el sitio (en inglés).</p>
 <p><code>thermify</code> calcula índices de acumulación de calor y de frío a partir de temperaturas diarias u horarias, y de climatologías mensuales como WorldClim después de una densificación temporal que conserva las medias.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Familia</th>
@@ -82,7 +82,7 @@
 <div class="section level2">
 <h2 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a></h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify@v0.5.1"</span><span class="op">)</span>   <span class="co"># release</span></span>
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify@v0.6.0"</span><span class="op">)</span>   <span class="co"># release</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify"</span><span class="op">)</span>          <span class="co"># development</span></span></code></pre></div>
 <p>Si falta <code>remotes</code>, ejecuta primero <code>install.packages("remotes")</code>.</p>
 <p><code><a href="https://github.com/djwillichile/thermify" class="external-link">library(thermify)</a></code> también carga <code>terra</code>, de modo que <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast()</a></code>, <code><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect()</a></code>, <code><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot()</a></code> y las demás funciones de <code>terra</code> quedan disponibles directamente. El motor opcional <a href="https://github.com/djwillichile/tempify" class="external-link">tempify</a> solo se instala cuando lo pides, con <code><a href="reference/install_tempify.html">install_tempify()</a></code> u <code>options(thermify.tempify_auto = TRUE)</code> (ver <code><a href="reference/install_tempify.html">?install_tempify</a></code>). Sin él, <code>thermify</code> usa un motor nativo en R equivalente.</p>
@@ -143,7 +143,7 @@
 <li><p><strong>Validación empírica</strong> con temperatura horaria observada en 30 estaciones de CEAZA-Met en el centro-norte de Chile (264 temporadas de calor y 313 de frío): <a href="https://djwillichile.github.io/thermify/articles/validation-ceaza.html">resultados</a>. A partir de los extremos diarios, las horas de frío con la reconstrucción de Linvill quedan dentro de 1 % y los grados-día se sobrestiman entre 5 y 8 %, según el método.</p></li>
 <li><p><strong>Segunda validación empírica</strong> en 12 estaciones de la red agrometeorológica de INIA en la región del Maule (108 temporadas de calor y 121 de frío): <a href="https://djwillichile.github.io/thermify/articles/validation-inia.html">resultados</a>. A partir de los extremos diarios, las porciones de frío y las unidades Utah con la reconstrucción de Linvill quedan dentro de 1 %, y el sesgo de los grados-día con el método del promedio es de -1,5 %. Las horas de frío con la reconstrucción de Linvill, dentro de 1 % en el norte, aquí se sobrestiman en 10 %.</p></li>
 <li><p><strong>Síntesis entre redes</strong>: ambas validaciones lado a lado, <a href="https://djwillichile.github.io/thermify/articles/validation-summary.html">síntesis</a>.</p></li>
-<li><p>Unas 620 expectativas en pruebas unitarias, de aceptación (una por <a href="https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md" class="external-link">historia de usuario</a>), de integración y de rutas de error, con 88 % de cobertura de líneas sin las pruebas opcionales de red y de Python; ver <a href="https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md" class="external-link"><code>docs/TESTING.md</code></a>.</p></li>
+<li><p>Unas 730 expectativas en pruebas unitarias, de aceptación (una por <a href="https://github.com/djwillichile/thermify/blob/main/docs/USER_STORIES.md" class="external-link">historia de usuario</a>), de integración y de rutas de error, con 89 % de cobertura de líneas sin las pruebas opcionales de red y de Python; ver <a href="https://github.com/djwillichile/thermify/blob/main/docs/TESTING.md" class="external-link"><code>docs/TESTING.md</code></a>.</p></li>
 </ul><p>La verificación computacional no es validación empírica; ver <code><a href="articles/validation.html">vignette("validation")</a></code> para el protocolo basado en estaciones.</p>
 </div>
 <div class="section level2">

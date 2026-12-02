@@ -23,8 +23,8 @@ Subsecretaría de Desarrollo Regional y Administrativo (SUBDERE),
 Unidad de Investigación Territorial (2023). \emph{División Político
 Administrativa 2023} (file \code{DivisionPoliticoAdministrativa2023},
 shapefile; commune and province layers), published 3 August 2023 through
-IDE Chile. Contact: División de Políticas y Estudios, SUBDERE
-(\url{https://www.subdere.gov.cl}). Extracted with \code{data-raw/cauquenes.R}.
+IDE Chile (\url{https://www.ide.cl}). Contact: División de Políticas y
+Estudios, SUBDERE. Extracted with \code{data-raw/cauquenes.R}.
 }
 \usage{
 cauquenes

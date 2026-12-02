@@ -27,6 +27,8 @@ Chile, calculados por thermify a partir de WorldClim
 remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
+Si usas thermify en tu trabajo, por favor [cítalo](#cita).
+
 **Demostración:** [ejemplo completo para la provincia de Cauquenes,
 Chile](https://djwillichile.github.io/thermify/articles/cauquenes.html),
 con mapas, tablas y código, recalculado desde WorldClim 2.1 cada vez que
@@ -217,6 +219,10 @@ cambio proyectado de los índices bajo cambio climático.
 
 ## Cita
 
+Si usas thermify en una publicación, informe o presentación, por favor
+cítalo. `citation("thermify")` entrega la referencia y una entrada
+BibTeX:
+
 ``` r
 
 citation("thermify")
@@ -233,7 +239,9 @@ Zenodo](https://doi.org/10.5281/zenodo.23841856) (por ejemplo, v0.6.0:
 `packageVersion("thermify")`.
 
 Cita también las publicaciones originales de los métodos que uses; están
-en la página de ayuda de cada función.
+en la página de ayuda de cada función. Cita además las fuentes de los
+datos (por ejemplo WorldClim, CHELSA o las redes de estaciones), según
+sus condiciones de uso.
 
 ## Contribuir
 

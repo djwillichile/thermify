@@ -78,7 +78,7 @@ res
 #> Densification: pchip_mp_smooth via native (max |monthly mean error| = 0 degC)
 #> Hourly temperatures: linvill
 #>                  key aggregation  value       units
-#>       gdd_average_b5      season 2833.5    degC day
+#>       gdd_average_b5      season 2833.6    degC day
 #>       gdd_average_b5      annual 3386.1    degC day
 #>      gdd_average_b10      season 1623.6    degC day
 #>      gdd_average_b10      annual 1663.1    degC day
@@ -129,11 +129,26 @@ Missing days before the threshold make the date `NA` unless
 ## Rasters
 
 [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
-takes two 12-layer `SpatRaster` objects and writes one multi-layer file
-per index (season, annual and monthly totals), reporting progress by
-blocks with elapsed and estimated remaining time (`progress = TRUE`, or
+takes two 12-layer monthly `SpatRaster` objects, or two daily series
+with `input = "daily"`, and writes one multi-layer file per index
+(season, annual and monthly totals), reporting progress by blocks with
+elapsed and estimated remaining time (`progress = TRUE`, or
 `options(thermify.progress = TRUE)`). For WorldClim 2.1 at 30
 arc-seconds,
 [`worldclim_region()`](https://djwillichile.github.io/thermify/reference/worldclim_region.md)
 reads only the region of interest. See
 [`vignette("cauquenes")`](https://djwillichile.github.io/thermify/articles/cauquenes.md).
+
+## Citing thermify
+
+If you use thermify in a publication, report or presentation, please
+cite it:
+
+``` r
+
+citation("thermify")
+```
+
+Please also cite the original publications of the methods you use
+(listed in the References of each function’s help page) and the sources
+of the data, following their terms of use.

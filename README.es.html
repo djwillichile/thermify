@@ -60,6 +60,7 @@
 <img src="reference/figures/thermify-demo.gif" width="620" alt="Mapa animado: grados-día mensuales en la provincia de Cauquenes, Chile, calculados por thermify a partir de WorldClim 2.1"></p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"djwillichile/thermify@v0.6.0"</span><span class="op">)</span></span></code></pre></div>
+<p>Si usas thermify en tu trabajo, por favor <a href="#cita">cítalo</a>.</p>
 <p><strong>Demostración:</strong> <a href="https://djwillichile.github.io/thermify/articles/cauquenes.html">ejemplo completo para la provincia de Cauquenes, Chile</a>, con mapas, tablas y código, recalculado desde WorldClim 2.1 cada vez que se construye el sitio (en inglés).</p>
 <p><code>thermify</code> calcula índices de acumulación de calor y de frío a partir de temperaturas diarias u horarias, y de climatologías mensuales como WorldClim después de una densificación temporal que conserva las medias.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Familia</th>
@@ -156,13 +157,14 @@
 </div>
 <div class="section level2">
 <h2 id="cita">Cita<a class="anchor" aria-label="anchor" href="#cita"></a></h2>
+<p>Si usas thermify en una publicación, informe o presentación, por favor cítalo. <code>citation("thermify")</code> entrega la referencia y una entrada BibTeX:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"thermify"</span><span class="op">)</span></span></code></pre></div>
 <blockquote>
 <p>Fuentes-Jaque, G. (2026). <em>thermify: Efficient Agroclimatic Thermal Indices</em> [R package]. Zenodo. <a href="https://doi.org/10.5281/zenodo.23841856" class="external-link uri">https://doi.org/10.5281/zenodo.23841856</a></p>
 </blockquote>
 <p>Este DOI siempre apunta a la versión más reciente. Para citar una versión específica, usa su propio DOI del <a href="https://doi.org/10.5281/zenodo.23841856" class="external-link">registro en Zenodo</a> (por ejemplo, v0.6.0: 10.5281/zenodo.24749819) y la versión que entrega <code>packageVersion("thermify")</code>.</p>
-<p>Cita también las publicaciones originales de los métodos que uses; están en la página de ayuda de cada función.</p>
+<p>Cita también las publicaciones originales de los métodos que uses; están en la página de ayuda de cada función. Cita además las fuentes de los datos (por ejemplo WorldClim, CHELSA o las redes de estaciones), según sus condiciones de uso.</p>
 </div>
 <div class="section level2">
 <h2 id="contribuir">Contribuir<a class="anchor" aria-label="anchor" href="#contribuir"></a></h2>

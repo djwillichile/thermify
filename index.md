@@ -15,6 +15,8 @@ Cauquenes, Chile, computed by thermify from WorldClim
 remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
+If you use thermify in your work, please [cite it](#citation).
+
 **Live demo:** [worked example for the province of Cauquenes,
 Chile](https://djwillichile.github.io/thermify/articles/cauquenes.html),
 with maps, tables and code, recomputed from WorldClim 2.1 each time the
@@ -201,6 +203,9 @@ and the projected change of the indices under climate change.
 
 ## Citation
 
+If you use thermify in a publication, report or presentation, please
+cite it. `citation("thermify")` gives the reference and a BibTeX entry:
+
 ``` r
 
 citation("thermify")
@@ -217,7 +222,9 @@ record](https://doi.org/10.5281/zenodo.23841856) (for example v0.6.0:
 `packageVersion("thermify")`.
 
 Please also cite the original publications of the methods you use; they
-are listed in each function’s help page.
+are listed in each function’s help page. Cite the sources of the data as
+well (for example WorldClim, CHELSA or the station networks), following
+their terms of use.
 
 ## Contributing
 

@@ -46,6 +46,9 @@ identifiers:
     value: 10.5281/zenodo.23841856
     description: "All versions on Zenodo (concept DOI, resolves to the latest)"
   - type: doi
+    value: 10.5281/zenodo.24758046
+    description: "Archived release v0.6.2 on Zenodo"
+  - type: doi
     value: 10.5281/zenodo.24752057
     description: "Archived release v0.6.1 on Zenodo"
   - type: doi

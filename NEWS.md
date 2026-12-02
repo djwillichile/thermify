@@ -1,8 +1,11 @@
+# thermify (development version)
+
 # thermify 0.6.0
 
 Second empirical validation, a new default for monthly densification and
 new inputs. Results computed from monthly climatologies change slightly
 (see the first bullet); results from daily or hourly data are unchanged.
+Archived on Zenodo: <https://doi.org/10.5281/zenodo.24749819>.
 
 * **Changed default.** Monthly climatologies are now densified with
   `"pchip_mp_smooth"`, which removes the steps of the previous default,

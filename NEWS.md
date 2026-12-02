@@ -2,6 +2,21 @@
 
 ## New features
 
+* `chelsa_region()` reads the CHELSA V2.1 monthly climatologies (1981-2010)
+  of minimum and maximum temperature for a region only, like
+  `worldclim_region()`: partial remote reads, retries when the server
+  throttles, a local cache and layers `m01` to `m12` in degrees C (the scale
+  and offset stored in the files are applied once, and the result is
+  checked) (#67).
+* `thermify_rast()` accepts daily rasters with `input = "daily"` (#6): one
+  layer per day (for example CR2MET or ERA5-Land daily extremes), with
+  dates from `dates` or `terra::time()`. The series is processed block by
+  block without a climatological cycle; each complete season and calendar
+  year gets its own layer (`season_<year>`, `annual_<year>`), together with
+  their means (`season`, `annual`) and mean monthly totals (`m01` to
+  `m12`), so `plot()` and `summary()` work as for monthly input. With
+  hourly-based indices the block size is capped to bound memory on long
+  series.
 * New densification method `"pchip_mp_smooth"` in `densify_monthly()`,
   `thermify()` and `thermify_rast()` (#4). Like `"pchip_mp"` it reproduces
   the monthly means exactly, but it corrects the PCHIP curve smoothly

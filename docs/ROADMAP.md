@@ -61,6 +61,6 @@ summarised under "Next". `NEWS.md` has the full change log.
 - [ ] Remove month-boundary steps of the `pchip_mp` correction (#4).
 - [x] Verify the intermediate cutoff against the UC IPM definitions of
       Zalom et al. (1983) (#2).
-- [ ] CHELSA climatologies: documented example (#31) and
-      `chelsa_region()` (#67).
+- [x] `chelsa_region()` for CHELSA V2.1 climatologies (#67).
+- [ ] CHELSA documented example in the Cauquenes tutorial (#31, PR #64).
 - [ ] README in Spanish (#30).

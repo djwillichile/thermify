@@ -2,6 +2,12 @@
 
 ## New features
 
+* `chelsa_region()` reads the CHELSA V2.1 monthly climatologies (1981-2010)
+  of minimum and maximum temperature for a region only, like
+  `worldclim_region()`: partial remote reads, retries when the server
+  throttles, a local cache and layers `m01` to `m12` in degrees C (the scale
+  and offset stored in the files are applied once, and the result is
+  checked) (#67).
 * New densification method `"pchip_mp_smooth"` in `densify_monthly()`,
   `thermify()` and `thermify_rast()` (#4). Like `"pchip_mp"` it reproduces
   the monthly means exactly, but it corrects the PCHIP curve smoothly

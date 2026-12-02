@@ -1,3 +1,5 @@
+citHeader("To cite thermify in publications, reports and presentations, please use:")
+
 bibentry(
   bibtype = "Manual",
   title = "{thermify}: Efficient Agroclimatic Thermal Indices",
@@ -13,3 +15,9 @@ bibentry(
     "https://doi.org/10.5281/zenodo.23841856"
   )
 )
+
+citFooter(paste(
+  "Please also cite the original publications of the methods you use",
+  "(listed in the References of each function's help page, for example",
+  "?degree_days and ?chill_portions) and the sources of the data",
+  "(for example WorldClim, CHELSA or the station networks)."))

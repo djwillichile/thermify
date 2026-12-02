@@ -24,6 +24,8 @@ R.**
 remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
+Si usas thermify en tu trabajo, por favor [cítalo](#cita).
+
 **Demostración:** [ejemplo completo para la provincia de Cauquenes,
 Chile](https://djwillichile.github.io/thermify/articles/cauquenes.html), con
 mapas, tablas y código, recalculado desde WorldClim 2.1 cada vez que se
@@ -192,6 +194,9 @@ climático.
 
 ## Cita
 
+Si usas thermify en una publicación, informe o presentación, por favor
+cítalo. `citation("thermify")` entrega la referencia y una entrada BibTeX:
+
 ```r
 citation("thermify")
 ```
@@ -206,7 +211,9 @@ v0.6.0: 10.5281/zenodo.24749819) y la versión que entrega
 `packageVersion("thermify")`.
 
 Cita también las publicaciones originales de los métodos que uses; están en
-la página de ayuda de cada función.
+la página de ayuda de cada función. Cita además las fuentes de los datos
+(por ejemplo WorldClim, CHELSA o las redes de estaciones), según sus
+condiciones de uso.
 
 ## Contribuir
 

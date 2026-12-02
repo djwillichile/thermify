@@ -1,6 +1,9 @@
+# thermify (development version)
+
 # thermify 0.6.1
 
 Prepares the first submission to CRAN. Computed results are unchanged.
+Archived on Zenodo: <https://doi.org/10.5281/zenodo.24752057>.
 
 * The maintainer's contact address is now guillermo.f1990@gmail.com.
 * `DESCRIPTION` declares the optional use of Python and the tempify

@@ -56,7 +56,7 @@ summarised under "Next". `NEWS.md` has the full change log.
 - [ ] Submit to CRAN.
 - [ ] Validations in other climates and countries (#59; regional calls
       #60-#63).
-- [ ] Daily `SpatRaster` input in `thermify_rast()` (#6).
+- [x] Daily `SpatRaster` input in `thermify_rast()` (#6).
 - [ ] `summary()` method for `thermify_rast()` results (#29).
 - [ ] Remove month-boundary steps of the `pchip_mp` correction (#4).
 - [x] Verify the intermediate cutoff against the UC IPM definitions of

@@ -63,4 +63,4 @@ summarised under "Next". `NEWS.md` has the full change log.
       Zalom et al. (1983) (#2).
 - [ ] CHELSA climatologies: documented example (#31) and
       `chelsa_region()` (#67).
-- [ ] README in Spanish (#30).
+- [x] README in Spanish (#30).

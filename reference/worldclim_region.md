@@ -89,7 +89,9 @@ Journal of Climatology*, 37(12), 4302-4315.
 
 [`worldclim_monthly()`](https://djwillichile.github.io/thermify/reference/worldclim_monthly.md),
 [`study_window()`](https://djwillichile.github.io/thermify/reference/study_window.md),
-[`check_monthly_climate()`](https://djwillichile.github.io/thermify/reference/check_monthly_climate.md).
+[`check_monthly_climate()`](https://djwillichile.github.io/thermify/reference/check_monthly_climate.md),
+[`chelsa_region()`](https://djwillichile.github.io/thermify/reference/chelsa_region.md)
+for CHELSA V2.1.
 
 ## Examples
 

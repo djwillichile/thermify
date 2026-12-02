@@ -4,6 +4,14 @@
 
 ### New features
 
+- [`chelsa_region()`](https://djwillichile.github.io/thermify/reference/chelsa_region.md)
+  reads the CHELSA V2.1 monthly climatologies (1981-2010) of minimum and
+  maximum temperature for a region only, like
+  [`worldclim_region()`](https://djwillichile.github.io/thermify/reference/worldclim_region.md):
+  partial remote reads, retries when the server throttles, a local cache
+  and layers `m01` to `m12` in degrees C (the scale and offset stored in
+  the files are applied once, and the result is checked)
+  ([\#67](https://github.com/djwillichile/thermify/issues/67)).
 - [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md)
   accepts daily rasters with `input = "daily"`
   ([\#6](https://github.com/djwillichile/thermify/issues/6)): one layer

@@ -2,6 +2,12 @@
 
 ## New features
 
+* `chelsa_region()` reads the CHELSA V2.1 monthly climatologies (1981-2010)
+  of minimum and maximum temperature for a region only, like
+  `worldclim_region()`: partial remote reads, retries when the server
+  throttles, a local cache and layers `m01` to `m12` in degrees C (the scale
+  and offset stored in the files are applied once, and the result is
+  checked) (#67).
 * `thermify_rast()` accepts daily rasters with `input = "daily"` (#6): one
   layer per day (for example CR2MET or ERA5-Land daily extremes), with
   dates from `dates` or `terra::time()`. The series is processed block by

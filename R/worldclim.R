@@ -149,7 +149,7 @@ worldclim_monthly <- function(var = c("tmin", "tmax"), res = 2.5, path,
 #' resolution climate surfaces for global land areas. *International Journal
 #' of Climatology*, 37(12), 4302-4315.
 #' @seealso [worldclim_monthly()], [study_window()],
-#'   [check_monthly_climate()].
+#'   [check_monthly_climate()], [chelsa_region()] for CHELSA V2.1.
 #' @examples
 #' \dontrun{
 #' win <- study_window(-72.3225, -35.9671, size_km = 20)

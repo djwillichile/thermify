@@ -1,3 +1,5 @@
+# thermify (development version)
+
 # thermify 0.6.2
 
 Resubmission to CRAN. Computed results are unchanged.

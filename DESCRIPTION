@@ -1,6 +1,6 @@
 Package: thermify
 Title: Efficient Agroclimatic Thermal Indices
-Version: 0.6.2
+Version: 0.6.2.9000
 Authors@R: person("Guillermo", "Fuentes-Jaque", role = c("aut", "cre"),
     email = "guillermo.f1990@gmail.com",
     comment = c(ORCID = "0000-0002-7864-4899"))

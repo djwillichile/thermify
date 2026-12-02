@@ -13,9 +13,15 @@ Version 0.6.2:
 
 * GitHub Actions: Ubuntu (R release and oldrel-1), Windows (R release),
   macOS (R release).
+* win-builder: Windows, R-devel.
+* Local: Ubuntu, R release, `R CMD check --as-cran`.
+
+Version 0.6.1 (same code; only one test differs):
+
 * R-hub v2: Linux, Windows and macOS, all with R-devel.
 * win-builder: Windows, R-devel and R-release.
-* Local: Ubuntu, R release, `R CMD check --as-cran`.
+* CRAN incoming pretest: Windows and Debian, R-devel (the test failure on
+  Debian is fixed in 0.6.2).
 
 ## R CMD check results
 

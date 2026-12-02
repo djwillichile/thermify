@@ -92,6 +92,7 @@ much smaller ones in Maule.
 | Day length | chillR 0.77 | < 1e-14 |
 | Linvill hourly (`night = "chillr"`) | chillR 0.77 | < 1e-13 |
 | GDD sine/triangle, single/double, horizontal | degday 0.4.0 (UC IPM) | < 1e-12 |
+| GDD cutoffs: horizontal, intermediate (below \(2T_u - T_b\)), vertical | UC IPM definitions (Zalom et al. 1983); worked triangle example | < 1e-12 |
 | `pchip_mp`, 365 and 366 days | tempify 0.1.6 | < 1e-13 |
 
 ## Protocol for empirical validation with hourly stations

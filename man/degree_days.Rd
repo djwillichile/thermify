@@ -92,6 +92,10 @@ whole area under the curve during those hours is removed.
 \item \code{"intermediate"}: development decreases linearly above \eqn{T_u} with
 slope -1 (the area above \eqn{T_u} is subtracted a second time), with the
 rate floored at zero. The floor only matters when temperatures exceed
+\eqn{2T_u - T_b}; below that, the result equals the UC IPM definition
+after Zalom et al. (1983), in which "the area above the upper threshold
+is subtracted twice from the area above the lower threshold". Without
+the floor that rule would give a negative development rate above
 \eqn{2T_u - T_b}.
 }
 

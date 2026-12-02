@@ -59,8 +59,8 @@ summarised under "Next". `NEWS.md` has the full change log.
 - [ ] Daily `SpatRaster` input in `thermify_rast()` (#6).
 - [ ] `summary()` method for `thermify_rast()` results (#29).
 - [ ] Remove month-boundary steps of the `pchip_mp` correction (#4).
-- [ ] Verify the intermediate cutoff against the original Zalom et al.
-      (1983) tables (#2).
+- [x] Verify the intermediate cutoff against the UC IPM definitions of
+      Zalom et al. (1983) (#2).
 - [ ] CHELSA climatologies: documented example (#31) and
       `chelsa_region()` (#67).
 - [ ] README in Spanish (#30).

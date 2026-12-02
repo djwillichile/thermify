@@ -21,7 +21,7 @@ R.**
 </p>
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")
+remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
 **Demostración:** [ejemplo completo para la provincia de Cauquenes,
@@ -51,7 +51,7 @@ después de una densificación temporal que conserva las medias.
 ## Instalación
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")   # release
+remotes::install_github("djwillichile/thermify@v0.6.0")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 

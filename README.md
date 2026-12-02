@@ -20,7 +20,7 @@ station to a whole region, in one R call.**
 </p>
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")
+remotes::install_github("djwillichile/thermify@v0.6.0")
 ```
 
 **Live demo:** [worked example for the province of Cauquenes,
@@ -48,7 +48,7 @@ mean-preserving temporal densification.
 ## Installation
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.5.1")   # release
+remotes::install_github("djwillichile/thermify@v0.6.0")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 

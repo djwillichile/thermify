@@ -428,7 +428,7 @@ variability, which the historical and observed series show.
   future period, so that the warming already contained in the record is
   not counted twice. All three are shown as **relative change from
   2005-2023**, the period of the record: the historical series and the
-  observed record differ in level (about 76 chill portions per season at
+  observed record differ in level (about 75 chill portions per season at
   the 2.5-arc-minute cell with the monthly method, against 37 observed at
   the station; the cell averages about 4.6 km of terrain around a station
   on the valley floor, and the monthly method has its own biases), so only

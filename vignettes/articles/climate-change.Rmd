@@ -233,12 +233,25 @@ monthly climatology.
 ```{r inia-table}
 inia_cc <- read.csv("data/cc-inia-stations.csv")
 inia_st <- read.csv("data/inia-stations.csv", encoding = "UTF-8")
-inia_med <- stats::aggregate(
-  cbind(baseline, change, monthly_baseline, monthly_change, delta_tmin,
-        delta_tmax) ~ station + ssp + index, data = inia_cc,
-  FUN = stats::median)
-inia_med$rel <- 100 * inia_med$change / inia_med$baseline
-inia_med$mrel <- 100 * inia_med$monthly_change / inia_med$monthly_baseline
+# Relative changes are computed for each model before taking the median
+# over the 14 GCMs: the monthly baseline includes each model's warming up
+# to the record period, so it differs between models.
+model_rel <- function(d) {
+  d <- d[abs(d$baseline) > 1e-9, ]
+  d$rel <- 100 * d$change / d$baseline
+  d$dt <- (d$delta_tmin + d$delta_tmax) / 2
+  d$per_degree <- d$rel / d$dt
+  if ("monthly_change" %in% names(d)) {
+    d$mrel <- 100 * d$monthly_change / d$monthly_baseline
+  }
+  d
+}
+station_median <- function(d) {
+  cols <- intersect(c("rel", "mrel", "per_degree", "dt", "delta_tmin",
+                      "delta_tmax"), names(d))
+  stats::aggregate(d[cols], d[c("station", "ssp", "index")], stats::median)
+}
+inia_med <- station_median(model_rel(inia_cc))
 pct <- function(v) sprintf("%+.0f", ifelse(abs(v) < 0.5, 0, v))
 pct_range <- function(v) sprintf("%s %% (%s to %s)", pct(stats::median(v)),
                                  pct(min(v)), pct(max(v)))
@@ -303,7 +316,7 @@ both estimates receive the same warming).
 * **Chill portions are robust to the data, chilling hours are not.** With
   the same warming, the observed records and the monthly climatology give
   almost the same change of chill portions, but the monthly climatology
-  triples the loss of chilling hours, and at some coastal stations it
+  more than triples the loss of chilling hours, and at some coastal stations it
   loses more than half of them where the observed records lose a fifth or
   less. The validation showed the same weakness: densified monthly
   climatologies overestimate present-day chilling hours by about a third
@@ -326,19 +339,14 @@ periods. The table therefore also gives the change per degree of warming
 (the mean of the changes of the minimum and maximum temperature).
 
 ```{r networks-compare}
-ceaza_med <- stats::aggregate(
-  cbind(baseline, change, delta_tmin, delta_tmax) ~ station + ssp + index,
-  data = stations_cc, FUN = stats::median)
+ceaza_med <- station_median(model_rel(stations_cc))
 per_network <- function(d, net) {
-  d <- d[abs(d$baseline) > 1e-9, ]
   do.call(rbind, lapply(c("245", "585"), function(s) {
     do.call(rbind, lapply(names(index_label), function(ix) {
       z <- d[d$ssp == as.integer(s) & d$index == ix, ]
-      rel <- 100 * z$change / z$baseline
-      dt <- (z$delta_tmin + z$delta_tmax) / 2
       data.frame(network = net, ssp = s, index = ix,
-                 warming = stats::median(dt), rel = stats::median(rel),
-                 per_degree = stats::median(rel / dt))
+                 warming = stats::median(z$dt), rel = stats::median(z$rel),
+                 per_degree = stats::median(z$per_degree))
     }))
   }))
 }
@@ -377,8 +385,8 @@ pd <- function(net, ix, s = "245") {
 
 * **Degree-days respond alike in both regions**, about
   `r pd("inia", "gdd")` % more per degree of warming.
-* **Winter chill is two to three times more sensitive in the semi-arid
-  north.** Per degree of warming, chill portions fall by about
+* **Winter chill is two to more than three times as sensitive in the
+  semi-arid north.** Per degree of warming, chill portions fall by about
   `r pd("ceaza", "cp")` % in the north against `r pd("inia", "cp")` % in
   the Maule region, chilling hours by `r pd("ceaza", "ch")` % against
   `r pd("inia", "ch")` %, and Utah units by `r pd("ceaza", "cu")` % against
@@ -636,8 +644,8 @@ from the projections.
   Cauquenes; chill portions were less affected (-11 % and +6 %). Changes
   are less affected than absolute values but not immune: at the INIA
   stations, under the same warming, the monthly method gives the same
-  change of chill portions as the observed records but about three times
-  their loss of chilling hours. The station analysis avoids this by using
+  change of chill portions as the observed records but more than three
+  times their loss of chilling hours. The station analysis avoids this by using
   the observed hourly records, but assumes that day-to-day and diurnal
   variability stay as they are.
 * **Model spread.** The table shows the range of 14 GCMs; some (for

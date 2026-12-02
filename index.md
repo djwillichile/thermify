@@ -1,5 +1,8 @@
 # thermify
 
+**English** \|
+[Español](https://github.com/djwillichile/thermify/blob/main/README.es.md)
+
 **Degree-days and winter chill from any temperature data, from a weather
 station to a whole region, in one R call.**
 

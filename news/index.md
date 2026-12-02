@@ -72,6 +72,9 @@
 
 ### Documentation
 
+- README in Spanish, `README.es.md`, linked from the English README
+  ([\#30](https://github.com/djwillichile/thermify/issues/30)).
+
 - Article “Projected change of thermal indices”: new section with the
   delta method at the 12 INIA stations of the Maule region
   (`data-raw/climate-change/04-inia-stations.R`), and a comparison of
@@ -82,14 +85,17 @@
   change of chill portions as the observed records but more than three
   times their loss of chilling hours; the text on chilling hours against
   chill portions is corrected accordingly.
+
 - New article “Validation across networks: summary”: the CEAZA-Met and
   INIA validations side by side (all methods, the three levels of
   information). The two network articles now share one structure and the
   same tables and figures.
+
 - [`vignette("thermify")`](https://djwillichile.github.io/thermify/articles/thermify.md):
   the architecture diagram is now a vector figure drawn with R
   (`data-raw/architecture.R`), laid out vertically so that it reads well
   on narrow and wide screens, followed by the same steps as a list.
+
 - New article “Validation with observed hourly temperature: INIA
   agrometeorological network”: second empirical validation, at 12
   stations of the Maule region (108 heat and 121 chill seasons,
@@ -101,6 +107,7 @@
   against +1 % in the north) and from monthly climatologies (+34 %,
   against -25 %). Scripts in `data-raw/validation-inia/`; the 15-minute
   records are not stored in the repository.
+
 - [`vignette("validation")`](https://djwillichile.github.io/thermify/articles/validation.md)
   compares the two validations and gives guidance for choosing a method;
   the documentation of `ch_methods` in
@@ -109,6 +116,7 @@
   [`thermify_rast()`](https://djwillichile.github.io/thermify/reference/thermify_rast.md),
   the GDD methods vignette, the climate-change and synthetic-comparison
   articles and the Cauquenes tutorial now reflect both regions.
+
 - New article “How to validate thermify with your own stations”: a
   step-by-step guide (reading the data, quality control, seasons in
   either hemisphere, the three levels of

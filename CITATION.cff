@@ -38,7 +38,7 @@ keywords:
 license: MIT
 repository-code: "https://github.com/djwillichile/thermify"
 url: "https://djwillichile.github.io/thermify/"
-version: "0.6.1"
+version: "0.6.2"
 doi: 10.5281/zenodo.23841856
 date-released: "2026-12-02"
 identifiers:

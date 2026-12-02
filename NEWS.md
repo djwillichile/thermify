@@ -13,6 +13,13 @@ Prepares the first submission to CRAN. Computed results are unchanged.
   thermify, the original publications of the methods and the sources of
   the data.
 
+## Documentation
+
+* The README (English and Spanish), `vignette("thermify")`, the package
+  help page (`?"thermify-package"`) and `citation("thermify")` ask users to cite
+  thermify, the original publications of the methods and the sources of
+  the data.
+
 # thermify 0.6.0
 
 Second empirical validation, a new default for monthly densification and

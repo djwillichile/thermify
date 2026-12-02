@@ -59,7 +59,7 @@ test_that("diagnostics report boundary steps", {
 test_that("native engine matches tempify", {
   skip_if_not(tempify_available(), "tempify not available")
   m <- rbind(tmin_m, tmin_m + 1.3, rep(NA, 12))
-  for (yr in c(2023, 2024)) for (meth in c("pchip", "pchip_mp")) {
+  for (yr in c(2023, 2024)) for (meth in c("pchip", "pchip_mp", "pchip_mp_smooth")) {
     a <- densify_monthly(m, m + 15, year = yr, method = meth,
                          engine = "native")
     b <- densify_monthly(m, m + 15, year = yr, method = meth,
@@ -69,6 +69,38 @@ test_that("native engine matches tempify", {
   }
   v <- tempify_version()
   expect_true(all(c("tempify", "commit", "python") %in% names(v)))
+})
+
+test_that("pchip_mp_smooth preserves means without month-boundary steps", {
+  m <- rbind(tmin_m, tmin_m + 2.5, c(NA, tmin_m[-1]))
+  for (yr in c(2023, 2024)) {
+    d <- densify_monthly(m, m + 15, year = yr, method = "pchip_mp_smooth",
+                         engine = "native")
+    expect_equal(ncol(d$tmin), if (yr == 2024) 366L else 365L)
+    expect_lt(d$provenance$max_abs_mean_error, 1e-10)
+    expect_true(all(is.na(d$tmin[3, ])))
+    diag <- densify_diagnostics(d$tmin[1:2, ], m[1:2, ], d$dates)
+    # Boundary steps are no larger than steps within months...
+    expect_true(all(diag$max_boundary_step <=
+                      diag$max_interior_step + 1e-9))
+    # ...and clearly smaller than with the uniform correction.
+    u <- densify_monthly(m[1:2, ], m[1:2, ] + 15, year = yr,
+                         method = "pchip_mp", engine = "native")
+    du <- densify_diagnostics(u$tmin, m[1:2, ], u$dates)
+    expect_true(all(diag$max_boundary_step < 0.75 * du$max_boundary_step))
+  }
+})
+
+test_that("pchip_mp_smooth stays close to pchip_mp and works in thermify()", {
+  a <- densify_monthly(tmin_m, tmax_m, method = "pchip_mp", engine = "native")
+  b <- densify_monthly(tmin_m, tmax_m, method = "pchip_mp_smooth",
+                       engine = "native")
+  expect_lt(max(abs(a$tmin - b$tmin)), 0.5)
+  expect_lt(max(abs(a$tmax - b$tmax)), 0.5)
+  r <- thermify(tmin_m, tmax_m, input = "monthly", latitude = -35.9,
+                temporal = "native", interpolation = "pchip_mp_smooth",
+                indices = "gdd", gdd_methods = "average")
+  expect_true(is.finite(r$summary$value[1]))
 })
 
 test_that("input validation", {

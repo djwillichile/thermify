@@ -55,15 +55,20 @@ can lose little chill, or even gain some, from a moderate warming.
 
 ### The choice of chill model changes the conclusion
 
-Under the same warming, **chilling hours fall by about half, but chill
-portions fall by less than a tenth**. Chilling hours count every hour
-between 0 and 7.2 degrees C and ignore that slightly warmer hours still
-contribute to chill accumulation; the Dynamic model, which describes
-chill accumulation and its reversal by heat, responds much less to a
-moderate warming. Studies that report future chill only as chilling
-hours therefore tend to overstate the loss (Luedeling et al. 2011). For
-planning, **prefer chill portions**, and report chilling hours only for
-comparison with older literature.
+In these maps, **chilling hours fall by about half, but chill portions
+fall by less than a tenth**. Part of that contrast is real: chilling
+hours count every hour between 0 and 7.2 degrees C and ignore that
+slightly warmer hours still contribute to chill accumulation, while the
+Dynamic model, which describes chill accumulation and its reversal by
+heat, responds much less to a moderate warming (Luedeling et al. 2011).
+But a large part comes from the monthly data: the observed hourly
+records of the INIA stations in the same area show a much smaller loss
+of chilling hours under the same warming
+([below](#inia-stations-maule-region-delta-method)), while the change of
+chill portions is the same with both kinds of data. For planning,
+**prefer chill portions**: their change is robust to the data used, and
+chilling hours are best reported only for comparison with older
+literature.
 
 ## CEAZA-Met stations (north-central Chile): delta method
 
@@ -120,19 +125,124 @@ and +1.4 degC. {.table}
 Because the changes are measured from the period of the records (about
 2015), the warming applied at the stations, about +1.0 degrees C under
 SSP2-4.5 and +1.4 degrees C under SSP5-8.5, is smaller than in the
-Cauquenes maps, which are measured from 1970-2000. Even so, the
-semi-arid north loses a larger share of its chill: the median station
+Cauquenes maps, which are measured from 1970-2000. The median station
 loses about **a fifth of its chill portions** (19 % under SSP2-4.5, 25 %
-under SSP5-8.5), against less than a tenth in Cauquenes for a larger
-warming. Under SSP2-4.5 the losses are largest on the coast (about 37 %
-at Coquimbo and Caleta El Toro and 31-33 % at La Serena, below 170 m)
-and smallest at the highest station (4 % at Los Molles, 2,543 m). No
-station loses all its chill portions. Chilling hours fall by about a
-third at the median station and disappear only at Caleta El Toro under
-SSP5-8.5, where the observed baseline is below 2 hours per season. Utah
-units can be negative because the Utah model subtracts chill for warm
-hours, so their relative changes are unstable near zero and exceed -100
-% at some stations; use them with care in mild climates.
+under SSP5-8.5); the comparison with the Maule region, with the same
+method, is given in the next section. Under SSP2-4.5 the losses are
+largest on the coast (about 37 % at Coquimbo and Caleta El Toro and
+31-33 % at La Serena, below 170 m) and smallest at the highest station
+(4 % at Los Molles, 2,543 m). No station loses all its chill portions.
+Chilling hours fall by about a third at the median station and disappear
+only at Caleta El Toro under SSP5-8.5, where the observed baseline is
+below 2 hours per season. Utah units can be negative because the Utah
+model subtracts chill for warm hours, so their relative changes are
+unstable near zero and exceed -100 % at some stations; use them with
+care in mild climates.
+
+## INIA stations (Maule region): delta method
+
+The same delta method is applied to the 12 stations of the [INIA
+validation](https://djwillichile.github.io/thermify/articles/validation-inia.md),
+in the coastal secano and central valley of the Maule region; 7 of them
+are in the province of Cauquenes. Their records cover 2009-2025, and
+their midpoints (about 2017-2021) are later than those of the CEAZA-Met
+records, so the warming applied to them is smaller.
+
+![Red Agrometeorológica de
+INIA](../reference/figures/inia-agromet-logo.png)
+
+Red Agrometeorológica de INIA
+
+Data: Red Agrometeorológica de INIA (1 December 2026). Agrometeorología:
+red agrometeorológica del Instituto de Investigaciones Agropecuarias
+(INIA). Available at:
+[www.agrometeorologia.cl](https://agrometeorologia.cl). The data were
+obtained in a collaboration between INIA and Universidad San Sebastián;
+only season means derived from them are published. Script:
+`data-raw/climate-change/04-inia-stations.R`.
+
+To test the method of the Cauquenes maps, **the same warming** is also
+applied to the WorldClim 1970-2000 monthly values of each station’s
+cell, and the indices are computed with the method of the maps (monthly
+values densified to daily, hourly reconstruction with the Linvill
+model). Both estimates then receive exactly the same change, so their
+difference isolates the effect of the data: observed hourly records
+against a monthly climatology.
+
+| Scenario | Index | Observed records | Monthly climatology | Stations where all GCMs agree on the sign |
+|:---|:---|:---|:---|:---|
+| SSP2-4.5 | Degree-days (base 10 degC) | +10 % (+9 to +16) | +12 % (+11 to +13) | 12 of 12 |
+| SSP2-4.5 | Chilling hours (0-7.2 degC) | -12 % (-20 to -7) | -40 % (-75 to -16) | 12 of 12 |
+| SSP2-4.5 | Utah chill units | -9 % (-15 to -6) | -12 % (-14 to -10) | 12 of 12 |
+| SSP2-4.5 | Chill portions (Dynamic) | -6 % (-9 to -5) | -6 % (-9 to +0) | 12 of 12 |
+| SSP5-8.5 | Degree-days (base 10 degC) | +15 % (+13 to +23) | +17 % (+16 to +19) | 12 of 12 |
+| SSP5-8.5 | Chilling hours (0-7.2 degC) | -15 % (-27 to -10) | -47 % (-86 to -22) | 12 of 12 |
+| SSP5-8.5 | Utah chill units | -13 % (-21 to -10) | -18 % (-21 to -15) | 12 of 12 |
+| SSP5-8.5 | Chill portions (Dynamic) | -8 % (-14 to -7) | -9 % (-12 to -2) | 12 of 12 |
+
+INIA stations, relative change to 2041-2060: median over the 12 stations
+(each station: median of 14 GCMs) and range over the stations, from the
+observed hourly records and from the WorldClim monthly values with the
+same warming. Median warming applied: SSP2-4.5 +0.7 degC (Tmin) and +0.8
+degC (Tmax); SSP5-8.5 +1.0 and +1.2 degC. {.table}
+
+![](climate-change_files/figure-html/inia-methods-1.png)
+
+Each row is a station, ordered by elevation (median of 14 GCMs,
+SSP2-4.5; both estimates receive the same warming).
+
+- **Chill portions are robust to the data, chilling hours are not.**
+  With the same warming, the observed records and the monthly
+  climatology give almost the same change of chill portions, but the
+  monthly climatology more than triples the loss of chilling hours, and
+  at some coastal stations it loses more than half of them where the
+  observed records lose a fifth or less. The validation showed the same
+  weakness: densified monthly climatologies overestimate present-day
+  chilling hours by about a third in this region. A plausible
+  explanation, not tested here, is that a climatology without day-to-day
+  variability puts most winter nights inside the 0-7.2 degrees C window,
+  so that a warming moves them out of it together; in the observed
+  records, part of the loss is offset by frosty hours below 0 degrees C
+  that warm into the window.
+- **Every model projects a loss of chill and a gain of degree-days at
+  every station.** Under SSP2-4.5 the loss of chill portions ranges from
+  -4.5 % at Lomas – INIA to -8.9 % at Chanco – INIA, far less than in
+  the north.
+
+### The north and the Maule region compared
+
+Both networks are now analysed with the same method, but the warming
+applied differs between them, because their records cover different
+periods. The table therefore also gives the change per degree of warming
+(the mean of the changes of the minimum and maximum temperature).
+
+| Scenario | Index                       | North (CEAZA-Met)  | Maule (INIA)       |
+|:---------|:----------------------------|:-------------------|:-------------------|
+| SSP2-4.5 | Degree-days (base 10 degC)  | +13 % (+14 %/degC) | +10 % (+13 %/degC) |
+| SSP2-4.5 | Chilling hours (0-7.2 degC) | -30 % (-32 %/degC) | -12 % (-15 %/degC) |
+| SSP2-4.5 | Utah chill units            | -37 % (-37 %/degC) | -9 % (-11 %/degC)  |
+| SSP2-4.5 | Chill portions (Dynamic)    | -19 % (-20 %/degC) | -6 % (-7 %/degC)   |
+| SSP5-8.5 | Degree-days (base 10 degC)  | +19 % (+14 %/degC) | +15 % (+13 %/degC) |
+| SSP5-8.5 | Chilling hours (0-7.2 degC) | -38 % (-29 %/degC) | -15 % (-14 %/degC) |
+| SSP5-8.5 | Utah chill units            | -49 % (-38 %/degC) | -13 % (-12 %/degC) |
+| SSP5-8.5 | Chill portions (Dynamic)    | -25 % (-19 %/degC) | -8 % (-8 %/degC)   |
+
+Median relative change over the stations of each network to 2041-2060,
+and change per degree of warming, from the observed hourly records
+(delta method). Median warming applied (mean of Tmin and Tmax): SSP2-4.5
++1.0 degC in the north and +0.8 degC in the Maule region; SSP5-8.5 +1.3
+and +1.1 degC. {.table}
+
+- **Degree-days respond alike in both regions**, about 13 % more per
+  degree of warming.
+- **Winter chill is two to more than three times as sensitive in the
+  semi-arid north.** Per degree of warming, chill portions fall by about
+  20 % in the north against 7 % in the Maule region, chilling hours by
+  32 % against 15 %, and Utah units by 37 % against 11 %. This is
+  consistent with the Dynamic model, in which a cold winter loses little
+  chill from a moderate warming while a mild one loses much more, as the
+  coldest part of the province of Cauquenes already showed in the maps
+  above.
 
 ## Through time: historical series and four scenarios
 
@@ -226,9 +336,12 @@ values at 2030, 2050, 2070 and 2090 come from the projections.
   from monthly climatologies were underestimated by about 25 % in the
   semi-arid north and overestimated by 34 % in the Maule region, which
   includes Cauquenes; chill portions were less affected (-11 % and +6
-  %). Changes are less affected than absolute values but not immune. The
-  station analysis avoids this by using the observed hourly records, but
-  assumes that day-to-day and diurnal variability stay as they are.
+  %). Changes are less affected than absolute values but not immune: at
+  the INIA stations, under the same warming, the monthly method gives
+  the same change of chill portions as the observed records but more
+  than three times their loss of chilling hours. The station analysis
+  avoids this by using the observed hourly records, but assumes that
+  day-to-day and diurnal variability stay as they are.
 - **Model spread.** The table shows the range of 14 GCMs; some (for
   example CanESM5 and UKESM1-0-LL) warm more than most models. The
   median is the summary to use.

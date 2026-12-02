@@ -8,6 +8,16 @@
 
 ## Documentation
 
+* Article "Projected change of thermal indices": new section with the delta
+  method at the 12 INIA stations of the Maule region
+  (`data-raw/climate-change/04-inia-stations.R`), and a comparison of the
+  north and the Maule region with the same method and per degree of
+  warming. Winter chill is two to three times more sensitive to warming in
+  the semi-arid north; degree-days respond alike. Under the same warming,
+  the monthly method of the Cauquenes maps gives the same change of chill
+  portions as the observed records but about three times their loss of
+  chilling hours; the text on chilling hours against chill portions is
+  corrected accordingly.
 * New article "Validation across networks: summary": the CEAZA-Met and INIA
   validations side by side (all methods, the three levels of information).
   The two network articles now share one structure and the same tables and

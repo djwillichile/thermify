@@ -1,10 +1,15 @@
-## Submission
+## Resubmission
 
-This is a new submission.
+This is a resubmission of a new package. In version 0.6.1 one test failed
+on r-devel-linux-x86_64-debian-gcc: it compared the coordinate reference
+system stored in the `cauquenes` dataset with the definition of EPSG:5360 in
+the installed PROJ database, which differs in recent EPSG versions. The test
+now compares the authority code (EPSG:5360). Package code and results are
+unchanged.
 
 ## Test environments
 
-Version 0.6.1:
+Version 0.6.2:
 
 * GitHub Actions: Ubuntu (R release and oldrel-1), Windows (R release),
   macOS (R release).

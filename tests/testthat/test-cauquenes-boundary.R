@@ -20,7 +20,13 @@ test_that("English aliases, case and several levels are accepted", {
 test_that("crs projects the boundary without changing its area", {
   ll <- cauquenes_boundary("comuna", crs = "EPSG:4326")
   expect_true(terra::same.crs(ll, "EPSG:4326"))
-  expect_true(terra::same.crs(cauquenes_boundary("comuna"), "EPSG:5360"))
+  # Compare the authority code, not the full definition: recent EPSG
+  # databases describe SIRGAS-Chile 2002 differently from the WKT stored in
+  # the dataset, so same.crs() depends on the installed PROJ version.
+  com <- cauquenes_boundary("comuna")
+  expect_true(terra::is.lonlat(com))
+  expect_equal(terra::crs(com, describe = TRUE)$authority, "EPSG")
+  expect_equal(terra::crs(com, describe = TRUE)$code, "5360")
   expect_equal(terra::expanse(ll, unit = "km"), 2124.54, tolerance = 1e-3)
 })
 

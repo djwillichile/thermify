@@ -21,7 +21,7 @@ R.**
 </p>
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.6.1")
+remotes::install_github("djwillichile/thermify@v0.6.2")
 ```
 
 Si usas thermify en tu trabajo, por favor [cítalo](#cita).
@@ -53,7 +53,7 @@ después de una densificación temporal que conserva las medias.
 ## Instalación
 
 ```r
-remotes::install_github("djwillichile/thermify@v0.6.1")   # release
+remotes::install_github("djwillichile/thermify@v0.6.2")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 

@@ -39,9 +39,9 @@ geographic coordinates) and 8 attributes:
 Subsecretaría de Desarrollo Regional y Administrativo (SUBDERE), Unidad
 de Investigación Territorial (2023). *División Político Administrativa
 2023* (file `DivisionPoliticoAdministrativa2023`, shapefile; commune and
-province layers), published 3 August 2023 through IDE Chile. Contact:
-División de Políticas y Estudios, SUBDERE
-(<https://www.subdere.gov.cl>). Extracted with `data-raw/cauquenes.R`.
+province layers), published 3 August 2023 through IDE Chile
+(<https://www.ide.cl>). Contact: División de Políticas y Estudios,
+SUBDERE. Extracted with `data-raw/cauquenes.R`.
 
 ## Details
 

@@ -11,8 +11,8 @@ degree-hours, chilling hours, Utah model chill units (Richardson et al.
 'WorldClim' 2.1 (Fick and Hijmans (2017)
 [doi:10.1002/joc.5086](https://doi.org/10.1002/joc.5086) ) can be
 densified to daily values with a mean-preserving interpolation, natively
-or through the 'tempify' Python package, and then to hourly values with
-sine or Linvill (1990)
+or through the 'tempify' 'Python' package, and then to hourly values
+with sine or Linvill (1990)
 [doi:10.21273/HORTSCI.25.1.14](https://doi.org/10.21273/HORTSCI.25.1.14)
 diurnal models. Raster workflows based on 'terra' process data in
 blocks. Outputs based on monthly climatologies are model-based

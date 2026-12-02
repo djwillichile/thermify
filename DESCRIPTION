@@ -1,8 +1,8 @@
 Package: thermify
 Title: Efficient Agroclimatic Thermal Indices
-Version: 0.6.0.9000
+Version: 0.6.1
 Authors@R: person("Guillermo", "Fuentes-Jaque", role = c("aut", "cre"),
-    email = "gfuentesj@correo.uss.cl",
+    email = "guillermo.f1990@gmail.com",
     comment = c(ORCID = "0000-0002-7864-4899"))
 Description: Computes growing degree-days (average, single and double sine,
     single and double triangle methods with horizontal, vertical and
@@ -17,6 +17,8 @@ Description: Computes growing degree-days (average, single and double sine,
     <doi:10.21273/HORTSCI.25.1.14> diurnal models. Raster workflows based on
     'terra' process data in blocks. Outputs based on monthly climatologies
     are model-based estimates, not observations.
+SystemRequirements: Python (>= 3.9) and the Python package tempify
+    (optional, used through reticulate)
 License: MIT + file LICENSE
 URL: https://github.com/djwillichile/thermify,
     https://djwillichile.github.io/thermify/

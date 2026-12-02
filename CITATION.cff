@@ -6,7 +6,7 @@ authors:
   - family-names: Fuentes-Jaque
     given-names: Guillermo
     orcid: https://orcid.org/0000-0002-7864-4899
-    email: gfuentesj@correo.uss.cl
+    email: guillermo.f1990@gmail.com
     affiliation: >-
       EARTH Lab, Faculty of Engineering, Universidad San Sebastián,
       Concepción, Chile; Instituto de Ciencias y Tecnología Ambiental
@@ -38,7 +38,7 @@ keywords:
 license: MIT
 repository-code: "https://github.com/djwillichile/thermify"
 url: "https://djwillichile.github.io/thermify/"
-version: "0.6.0"
+version: "0.6.1"
 doi: 10.5281/zenodo.23841856
 date-released: "2026-12-02"
 identifiers:

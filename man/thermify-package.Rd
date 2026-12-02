@@ -29,7 +29,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Guillermo Fuentes-Jaque \email{gfuentesj@correo.uss.cl} (\href{https://orcid.org/0000-0002-7864-4899}{ORCID})
+\strong{Maintainer}: Guillermo Fuentes-Jaque \email{guillermo.f1990@gmail.com} (\href{https://orcid.org/0000-0002-7864-4899}{ORCID})
 
 }
 \keyword{internal}

@@ -29,9 +29,9 @@
 #'   hourly model.
 #' @param temporal Densification engine for monthly input: `"auto"`,
 #'   `"tempify"` or `"native"` (see [densify_monthly()]).
-#' @param interpolation Densification method, default `"pchip_mp"`;
-#'   `"pchip_mp_smooth"` removes the steps at month boundaries (see
-#'   [densify_monthly()]).
+#' @param interpolation Densification method: `"pchip_mp_smooth"`
+#'   (default), `"pchip_mp"` (the tempify algorithm, with small steps at
+#'   month boundaries) or `"pchip"` (see [densify_monthly()]).
 #' @param consistency `"check"` or `"mean_range"` (see [densify_monthly()]).
 #' @param indices Any of `"gdd"`, `"ch"`, `"cu"`, `"cp"`.
 #' @param gdd_methods GDD methods: `"average"`, `"modified_average"`,
@@ -76,7 +76,7 @@ thermify <- function(tmin = NULL, tmax = NULL, temperature = NULL,
                      input = c("monthly", "daily", "hourly"),
                      dates = NULL, year = 2023, latitude = NULL,
                      temporal = c("auto", "tempify", "native"),
-                     interpolation = "pchip_mp",
+                     interpolation = "pchip_mp_smooth",
                      consistency = c("check", "mean_range"),
                      indices = c("gdd", "ch", "cu", "cp"),
                      gdd_methods = c("average", "single_sine"),
@@ -88,6 +88,7 @@ thermify <- function(tmin = NULL, tmax = NULL, temperature = NULL,
                      gdd_weights = NULL) {
   if (missing(ch_methods) && "ch" %in% indices) note_ch_default()
   input <- match.arg(input)
+  if (missing(interpolation) && input == "monthly") note_interpolation_default()
   temporal <- match.arg(temporal)
   consistency <- match.arg(consistency)
   hourly_method <- match.arg(hourly_method)

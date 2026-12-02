@@ -37,7 +37,7 @@ mean-preserving temporal densification.
 | Chilling hours | analytical sine and triangle estimates from daily extremes; counts on hourly data |
 | Chill units | Utah model (Richardson et al. 1974) |
 | Chill portions | Dynamic model (Fishman et al. 1987; Erez et al. 1990), resumable across blocks |
-| Temporal reconstruction | monthly to daily (`pchip_mp`, natively or via [tempify](https://github.com/djwillichile/tempify)); daily to hourly (sine or Linvill) |
+| Temporal reconstruction | monthly to daily (mean-preserving PCHIP, `pchip_mp_smooth`, natively or via [tempify](https://github.com/djwillichile/tempify)); daily to hourly (sine or Linvill) |
 | Spatial | block-wise processing of `terra::SpatRaster` stacks, GeoTIFF and NetCDF output; regional WorldClim 2.1 reads; official DPA 2023 boundaries of Cauquenes (`cauquenes_boundary()`) |
 
 > [!IMPORTANT]
@@ -91,7 +91,7 @@ tmin <- c(11.4, 11.1, 9.2, 6.8, 5.3, 3.9, 3.1, 3.6, 4.6, 6.3, 8.4, 10.3)
 tmax <- c(29.6, 29.2, 26.5, 21.9, 17.2, 13.9, 13.6, 15.3, 17.9, 21.2,
           24.9, 28.2)
 res <- thermify(tmin, tmax, input = "monthly", latitude = -35.97,
-                temporal = "auto", interpolation = "pchip_mp",
+                temporal = "auto", interpolation = "pchip_mp_smooth",
                 indices = c("gdd", "ch", "cu", "cp"))
 res$summary
 ```
@@ -133,7 +133,7 @@ progress (blocks done, elapsed time and estimated time remaining).
   `degday` (UC IPM degree-day formulas). Current differences are below
   1e-12, except for one documented convention in the pre-dawn Linvill curve
   (`night = "chillr"` reproduces chillR exactly).
-* The native `pchip_mp` engine reproduces tempify to within 1e-13 degC.
+* The native engine reproduces tempify (`pchip`, `pchip_mp`) to within 1e-13 degC.
 * A controlled experiment on **synthetic** temperatures (generated from
   WorldClim normals at four Maule sites) compares every degree-day method
   against hourly integrals at the daily, monthly and climatological levels:

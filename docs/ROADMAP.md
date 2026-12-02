@@ -56,11 +56,12 @@ summarised under "Next". `NEWS.md` has the full change log.
 - [ ] Submit to CRAN.
 - [ ] Validations in other climates and countries (#59; regional calls
       #60-#63).
-- [ ] Daily `SpatRaster` input in `thermify_rast()` (#6).
-- [ ] `summary()` method for `thermify_rast()` results (#29).
-- [ ] Remove month-boundary steps of the `pchip_mp` correction (#4).
+- [x] Daily `SpatRaster` input in `thermify_rast()` (#6).
+- [x] `summary()` method for `thermify_rast()` results (#29).
+- [x] Remove month-boundary steps of the `pchip_mp` correction (#4):
+      `pchip_mp_smooth`, the new default.
 - [x] Verify the intermediate cutoff against the UC IPM definitions of
       Zalom et al. (1983) (#2).
-- [ ] CHELSA climatologies: documented example (#31) and
-      `chelsa_region()` (#67).
+- [x] `chelsa_region()` for CHELSA V2.1 climatologies (#67).
+- [ ] CHELSA documented example in the Cauquenes tutorial (#31, PR #64).
 - [x] README in Spanish (#30).

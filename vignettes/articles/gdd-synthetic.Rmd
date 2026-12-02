@@ -54,7 +54,7 @@ page (seed 20261119, about 10 seconds).
 1. **Sites.** Four WorldClim 2.1 cells in the Maule Region: coast (Chanco
    area, 69 m), coastal dryland (Cauquenes, 157 m), central valley (Talca
    area, 98 m) and Andean foothills (480 m).
-2. **Daily extremes.** The monthly normals densified with `pchip_mp`, plus
+2. **Daily extremes.** The monthly normals densified with `pchip_mp_smooth`, plus
    day-to-day anomalies (first-order autoregressive, lag-1 correlation 0.7,
    standard deviation 2.8 degrees C for the maximum and 2.0 for the minimum,
    correlated shocks) and a yearly anomaly. 31 years per site.
@@ -69,7 +69,7 @@ page (seed 20261119, about 10 seconds).
    * **daily**: the daily minimum and maximum of the hourly series with
      each daily method, and the Linvill hourly reconstruction;
    * **monthly**: each year's monthly means of those extremes, densified
-     with `pchip_mp`, then each daily method;
+     with `pchip_mp_smooth`, then each daily method;
    * **climatology**: the 30-year mean monthly extremes, densified once and
      compared with every year.
 6. **Metrics** for the heat season (1 September - 30 April), 30 seasons per

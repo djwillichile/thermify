@@ -107,7 +107,7 @@ much smaller ones in Maule.
 3. **Estimates to evaluate.**
    (a) daily extremes from the station plus each daily method (analytical
    GDD and chilling hours; Linvill or sine reconstruction for Utah/Dynamic);
-   (b) monthly station climatology densified with `pchip_mp`;
+   (b) monthly station climatology densified with `pchip_mp_smooth`;
    (c) WorldClim cell containing the station.
    Level (a) isolates the diurnal model error, (b) adds densification error,
    (c) adds spatial interpolation error.

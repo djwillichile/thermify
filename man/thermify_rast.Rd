@@ -2,7 +2,7 @@
 % Please edit documentation in R/thermify_rast.R
 \name{thermify_rast}
 \alias{thermify_rast}
-\title{Thermal indices from monthly climatology rasters}
+\title{Thermal indices from monthly or daily temperature rasters}
 \usage{
 thermify_rast(
   tmin,
@@ -11,7 +11,7 @@ thermify_rast(
   year = 2023,
   latitude = NULL,
   temporal = c("auto", "tempify", "native"),
-  interpolation = "pchip_mp",
+  interpolation = "pchip_mp_smooth",
   consistency = c("check", "mean_range"),
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"),
@@ -30,12 +30,15 @@ thermify_rast(
   format = "GTiff",
   keep_daily = FALSE,
   overwrite = FALSE,
-  progress = getOption("thermify.progress", interactive())
+  progress = getOption("thermify.progress", interactive()),
+  input = c("monthly", "daily"),
+  dates = NULL
 )
 }
 \arguments{
-\item{tmin, tmax}{\code{SpatRaster} objects with 12 layers (January to December)
-in degrees Celsius and identical geometry.}
+\item{tmin, tmax}{\code{SpatRaster} objects in degrees Celsius with identical
+geometry: 12 monthly layers (January to December) for
+\code{input = "monthly"}, or one layer per day for \code{input = "daily"}.}
 
 \item{output_dir}{Directory for the output files (created if needed).}
 
@@ -48,9 +51,9 @@ EPSG:4326 when the CRS is not geographic).}
 \item{temporal}{Densification engine for monthly input: \code{"auto"},
 \code{"tempify"} or \code{"native"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
-\item{interpolation}{Densification method, default \code{"pchip_mp"};
-\code{"pchip_mp_smooth"} removes the steps at month boundaries (see
-\code{\link[=densify_monthly]{densify_monthly()}}).}
+\item{interpolation}{Densification method: \code{"pchip_mp_smooth"}
+(default), \code{"pchip_mp"} (the tempify algorithm, with small steps at
+month boundaries) or \code{"pchip"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
 \item{consistency}{\code{"check"} or \code{"mean_range"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
@@ -102,6 +105,11 @@ ensemble; there are no default weights.}
 estimated time remaining). Defaults to the option \code{thermify.progress},
 or \code{TRUE} in interactive sessions. In non-interactive runs a status line
 is written at most every 10 seconds, so logs show the process is alive.}
+
+\item{input}{\code{"monthly"} (climatology) or \code{"daily"} (daily series).}
+
+\item{dates}{Dates of the layers for \code{input = "daily"} (class Date,
+consecutive days). By default \code{terra::time(tmin)}.}
 }
 \value{
 An object of class \code{"thermify_rast"}: a named list of file-backed
@@ -109,13 +117,38 @@ An object of class \code{"thermify_rast"}: a named list of file-backed
 It has \link[=plot.thermify_rast]{plot()} and \code{print()} methods.
 }
 \description{
-Spatial version of \code{\link[=thermify]{thermify()}} for 12-layer monthly \code{SpatRaster} stacks
-(for example WorldClim 2.1 \code{tmin} and \code{tmax}). Rasters are processed in
-blocks of rows: for each block, valid cells are densified to daily values,
-hourly temperatures are reconstructed when needed, indices are computed
-and only the aggregated layers are written to disk. Daily or hourly
-rasters are never held for the whole extent.
+Spatial version of \code{\link[=thermify]{thermify()}}. With \code{input = "monthly"} (the default)
+\code{tmin} and \code{tmax} are 12-layer monthly climatologies (for example
+WorldClim 2.1); with \code{input = "daily"} they are daily series, one layer
+per day (for example CR2MET or ERA5-Land daily extremes). Rasters are
+processed in blocks of rows: for each block, valid cells are densified to
+daily values (monthly input), hourly temperatures are reconstructed when
+needed, indices are computed and only the aggregated layers are written
+to disk. Hourly rasters are never held for the whole extent.
 }
+\section{Daily input}{
+
+\code{dates} gives the date of each layer (consecutive days); when it is
+\code{NULL}, the dates are taken from \code{terra::time(tmin)}. The series is not
+treated as a climatological cycle: indices are accumulated over each
+season in the series, and only complete seasons, years and months are
+reported. With \code{temporal_aggregation}:
+\itemize{
+\item \code{"season"}: one layer per complete season, \verb{season_<year>} (the year in
+which the season starts), and \code{season}, their mean;
+\item \code{"annual"} (GDD and chilling hours): \verb{annual_<year>} for each complete
+calendar year, and \code{annual}, their mean;
+\item \code{"monthly"}: \code{m01} ... \code{m12}, the mean total of each calendar month
+over its complete occurrences (for Utah and Dynamic models, days inside
+the chill period only).
+The mean layers keep \link[=plot.thermify_rast]{plot()} and
+\link[=summary.thermify_rast]{summary()} working as for monthly input. Cells
+with any missing day are \code{NA}. Double sine and triangle methods need the
+next day's minimum, so they are \code{NA} for the last day of the series, and
+a season that ends on that day is left out of their mean.
+}
+}
+
 \section{Outputs}{
 
 One GeoTIFF per index key (for example \code{gdd_single_sine_b10.tif}) is
@@ -132,9 +165,12 @@ parameters and versions.
 \section{Memory}{
 
 Peak memory is roughly proportional to \code{max_cells} times the number of
-hours in a year (8760 values per cell) when hourly-based indices are
-requested. Lower \code{max_cells} to reduce memory; results do not depend on
-the block size.
+hours in the series (8760 values per cell and year) when hourly-based
+indices are requested. Lower \code{max_cells} to reduce memory; results do not
+depend on the block size. With daily input and hourly-based indices the
+cells are also computed in batches of at most about 20 million hourly
+values (also within a single raster row), so long series need bounded
+memory.
 }
 
 \examples{
@@ -149,5 +185,19 @@ out <- thermify_rast(tmin, tmax, output_dir = tempfile(),
                      temporal = "native", indices = c("gdd", "cp"),
                      gdd_methods = "single_sine", base = 10)
 out$gdd_single_sine_b10
+
+# Daily input: one layer per day, dates in terra::time() or `dates`
+dates <- seq(as.Date("2020-05-01"), as.Date("2021-08-31"), by = "day")
+doy <- as.integer(format(dates, "\%j"))
+d <- rast(nrows = 3, ncols = 3, nlyrs = length(dates),
+          xmin = -72.4, xmax = -72.3, ymin = -36, ymax = -35.9)
+cycle <- 8 + 6 * cos(2 * pi * (doy - 15) / 365)
+dmin <- setValues(d, rep(cycle, each = 9))
+dmax <- dmin + 12
+out_d <- thermify_rast(dmin, dmax, output_dir = tempfile(),
+                       input = "daily", dates = dates,
+                       indices = c("gdd", "cp"), gdd_methods = "average",
+                       base = 10, temporal_aggregation = "season")
+names(out_d$cp_dynamic)   # season (mean), season_2020, season_2021
 }
 }

@@ -13,7 +13,7 @@ thermify(
   year = 2023,
   latitude = NULL,
   temporal = c("auto", "tempify", "native"),
-  interpolation = "pchip_mp",
+  interpolation = "pchip_mp_smooth",
   consistency = c("check", "mean_range"),
   indices = c("gdd", "ch", "cu", "cp"),
   gdd_methods = c("average", "single_sine"),
@@ -49,9 +49,9 @@ hourly model.}
 \item{temporal}{Densification engine for monthly input: \code{"auto"},
 \code{"tempify"} or \code{"native"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
-\item{interpolation}{Densification method, default \code{"pchip_mp"};
-\code{"pchip_mp_smooth"} removes the steps at month boundaries (see
-\code{\link[=densify_monthly]{densify_monthly()}}).}
+\item{interpolation}{Densification method: \code{"pchip_mp_smooth"}
+(default), \code{"pchip_mp"} (the tempify algorithm, with small steps at
+month boundaries) or \code{"pchip"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 
 \item{consistency}{\code{"check"} or \code{"mean_range"} (see \code{\link[=densify_monthly]{densify_monthly()}}).}
 

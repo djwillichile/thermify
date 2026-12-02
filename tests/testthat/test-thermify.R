@@ -53,8 +53,13 @@ test_that("chilling hours default to the hourly count, with a one-time note", {
             27.3)
   the <- getFromNamespace("the", "thermify")
   old <- the$ch_default_noted
-  on.exit(the$ch_default_noted <- old)
+  old_i <- the$interpolation_default_noted
+  on.exit({
+    the$ch_default_noted <- old
+    the$interpolation_default_noted <- old_i
+  })
   the$ch_default_noted <- NULL
+  the$interpolation_default_noted <- TRUE
   expect_message(
     res <- thermify(tmin, tmax, input = "monthly", latitude = -35.97,
                     temporal = "native", indices = "ch"),
@@ -68,4 +73,27 @@ test_that("chilling hours default to the hourly count, with a one-time note", {
   expect_no_message(thermify(tmin, tmax, input = "monthly", latitude = -35.97,
                              temporal = "native", indices = "ch",
                              ch_methods = "sine"))
+})
+
+test_that("monthly densification defaults to pchip_mp_smooth, with a one-time note", {
+  tmin <- c(11.4, 11.1, 9.2, 6.8, 5.3, 3.9, 3.1, 3.6, 4.6, 6.3, 8.4, 10.3)
+  tmax <- tmin + 16
+  the <- getFromNamespace("the", "thermify")
+  old <- the$interpolation_default_noted
+  on.exit(the$interpolation_default_noted <- old)
+  the$interpolation_default_noted <- NULL
+  expect_message(
+    res <- thermify(tmin, tmax, input = "monthly", latitude = -35.97,
+                    temporal = "native", indices = "gdd",
+                    gdd_methods = "average"),
+    "now defaults to \"pchip_mp_smooth\"")
+  expect_identical(res$provenance$densification$method, "pchip_mp_smooth")
+  expect_no_message(thermify(tmin, tmax, input = "monthly", latitude = -35.97,
+                             temporal = "native", indices = "gdd",
+                             gdd_methods = "average"))
+  the$interpolation_default_noted <- NULL
+  expect_no_message(thermify(tmin, tmax, input = "monthly", latitude = -35.97,
+                             temporal = "native", indices = "gdd",
+                             gdd_methods = "average",
+                             interpolation = "pchip_mp"))
 })

@@ -83,5 +83,5 @@ of Climatology}, 37(12), 4302-4315.
 }
 \seealso{
 \code{\link[=worldclim_monthly]{worldclim_monthly()}}, \code{\link[=study_window]{study_window()}},
-\code{\link[=check_monthly_climate]{check_monthly_climate()}}.
+\code{\link[=check_monthly_climate]{check_monthly_climate()}}, \code{\link[=chelsa_region]{chelsa_region()}} for CHELSA V2.1.
 }

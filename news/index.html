@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">thermify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,12 +47,15 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/djwillichile/thermify/blob/v0.6.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/djwillichile/thermify/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="thermify-development-version">thermify (development version)<a class="anchor" aria-label="anchor" href="#thermify-development-version"></a></h2>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.0" id="thermify-060">thermify 0.6.0<a class="anchor" aria-label="anchor" href="#thermify-060"></a></h2>
-<p>Second empirical validation, a new default for monthly densification and new inputs. Results computed from monthly climatologies change slightly (see the first bullet); results from daily or hourly data are unchanged.</p>
+<p>Second empirical validation, a new default for monthly densification and new inputs. Results computed from monthly climatologies change slightly (see the first bullet); results from daily or hourly data are unchanged. Archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24749819" class="external-link uri">https://doi.org/10.5281/zenodo.24749819</a>.</p>
 <ul><li>
 <strong>Changed default.</strong> Monthly climatologies are now densified with <code>"pchip_mp_smooth"</code>, which removes the steps of the previous default, <code>"pchip_mp"</code>, at month boundaries. Season totals change by less than 1.5 % at the validation stations; set <code>interpolation = "pchip_mp"</code> for the previous estimate. A one-time message per session announces it.</li>
 <li>Second validation against observed hourly records, at 12 INIA stations of the Maule region, and a summary across both networks.</li>

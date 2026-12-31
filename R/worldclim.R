@@ -151,14 +151,19 @@ worldclim_monthly <- function(var = c("tmin", "tmax"), res = 2.5, path,
 #' @seealso [worldclim_monthly()], [study_window()],
 #'   [check_monthly_climate()], [chelsa_region()] for CHELSA V2.1.
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' # Needs internet access; returns NULL if the WorldClim server cannot be
+#' # reached.
 #' win <- study_window(-72.3225, -35.9671, size_km = 20)
-#' tmin <- worldclim_region("tmin", win, path = tempdir())
+#' tmin <- tryCatch(worldclim_region("tmin", win, path = tempdir()),
+#'                  error = function(e) NULL)
 #'
 #' # Mask with a polygon: the Cauquenes commune boundary (DPA 2023),
 #' # distributed with the package
 #' comuna <- cauquenes_boundary("comuna")
-#' tmax <- worldclim_region("tmax", comuna, path = tempdir(), mask = TRUE)
+#' tmax <- tryCatch(worldclim_region("tmax", comuna, path = tempdir(),
+#'                                   mask = TRUE),
+#'                  error = function(e) NULL)
 #'
 #' # Any polygon layer works, for example your own GeoPackage:
 #' # zona <- vect("path/to/area.gpkg")
@@ -357,13 +362,19 @@ check_monthly_climate <- function(tmin, tmax) {
 #' \doi{10.5194/gmd-9-1937-2016}
 #' @seealso [worldclim_region()] for the 1970-2000 baseline.
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' # Needs internet access; returns NULL if the WorldClim server cannot be
+#' # reached.
 #' prov <- cauquenes_boundary("provincia")
-#' now <- worldclim_region("tmin", prov, path = tempdir())
-#' fut <- worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
-#'                                ssp = "245", period = "2041-2060",
-#'                                path = tempdir())
-#' fut - now   # projected change of this model, degrees C
+#' now <- tryCatch(worldclim_region("tmin", prov, path = tempdir()),
+#'                 error = function(e) NULL)
+#' fut <- tryCatch(worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
+#'                                         ssp = "245", period = "2041-2060",
+#'                                         path = tempdir()),
+#'                 error = function(e) NULL)
+#' if (!is.null(now) && !is.null(fut)) {
+#'   fut - now   # projected change of this model, degrees C
+#' }
 #' }
 #' @export
 worldclim_future_region <- function(var = c("tmin", "tmax", "prec"), region,

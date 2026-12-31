@@ -42,7 +42,7 @@ test_that("tempify_available() never starts Python when none is set up", {
 })
 
 test_that("the automatic route can be disabled", {
-  skip_if_not_installed("reticulate")
+  skip_if_not_installed("reticulate", minimum_version = "1.41")
   withr::local_options(thermify.tempify_auto = FALSE)
   withr::local_envvar(RETICULATE_PYTHON = "", RETICULATE_PYTHON_ENV = "")
   local_mocked_bindings(python_initialized = function() FALSE)
@@ -68,7 +68,7 @@ test_that("a Python chosen by the user is respected", {
 })
 
 test_that("an existing r-thermify environment takes precedence", {
-  skip_if_not_installed("reticulate")
+  skip_if_not_installed("reticulate", minimum_version = "1.41")
   withr::local_options(thermify.tempify_auto = TRUE)
   withr::local_envvar(RETICULATE_PYTHON = "", RETICULATE_PYTHON_ENV = "")
   used <- NULL

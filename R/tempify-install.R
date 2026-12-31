@@ -122,11 +122,13 @@ setup_tempify <- function() {
 #' @return The path of the environment's Python, invisibly.
 #' @seealso [tempify_available()], [tempify_version()]
 #' @examples
-#' \dontrun{
-#' install_tempify()
-#' # restart R, then
-#' library(thermify)
-#' tempify_available()
+#' # Installs software, so it only runs when asked for in an interactive
+#' # session.
+#' if (interactive()) {
+#'   install_tempify()
+#'   # restart R, then
+#'   library(thermify)
+#'   tempify_available()
 #' }
 #' @export
 install_tempify <- function(envname = tempify_envname(),

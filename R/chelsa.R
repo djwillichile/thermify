@@ -9,11 +9,13 @@
 #'
 #' @section Units:
 #' CHELSA stores temperature as integers in tenths of a kelvin, with the
-#' scale (0.1) and offset (-273.15) written in each file. terra applies them
-#' when reading, so the values returned are already in degrees C and must
-#' not be converted again (converting twice gives values near -271 degrees
-#' C). The function checks that the values are in a plausible range for
-#' degrees C and stops otherwise.
+#' scale (0.1) written in each file; terra applies it when reading. Files
+#' that also store the offset (-273.15) are read directly in degrees C;
+#' files that store only the scale, as the copies published since December
+#' 2026 do, are read in kelvin and converted. The values returned are in
+#' degrees C and must not be converted again (converting twice gives values
+#' near -271 degrees C). The function checks that the values are in a
+#' plausible range for degrees C and stops otherwise.
 #'
 #' @section Server:
 #' The CHELSA server throttles requests under load (HTTP 503, "SlowDown")
@@ -21,8 +23,10 @@
 #' with up to `retries` attempts and increasing pauses; a layer that still
 #' fails stops the function with a message naming it. If the files move,
 #' set `options(thermify.chelsa_base = "<new base URL>")`, where the base
-#' URL is the part before `/<period>/<variable>/` (see the value of the
-#' `"source"` attribute for the current one).
+#' URL is the part before `/<variable>/<period>/` (see the value of the
+#' `"source"` attribute for the current one). The files moved to
+#' `https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies`
+#' in December 2026.
 #'
 #' @section Terms of use:
 #' CHELSA V2.1 is published on EnviDat (\doi{10.16904/envidat.228}) under
@@ -53,13 +57,15 @@
 #' @seealso [worldclim_region()], [check_monthly_climate()],
 #'   [thermify_rast()].
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' # Needs internet access; returns NULL if the CHELSA server cannot be
+#' # reached.
 #' prov <- cauquenes_boundary("provincia")
-#' tmin <- chelsa_region("tmin", prov, path = tempdir())
-#' tmax <- chelsa_region("tmax", prov, path = tempdir())
-#' check_monthly_climate(tmin, tmax)
-#' maps <- thermify_rast(tmin, tmax, output_dir = tempdir(),
-#'                       indices = c("gdd", "cp"), progress = FALSE)
+#' tmin <- tryCatch(chelsa_region("tmin", prov, path = tempdir()),
+#'                  error = function(e) NULL)
+#' if (!is.null(tmin)) {
+#'   tmin
+#' }
 #' }
 #' @export
 chelsa_region <- function(var = c("tmin", "tmax"), region, path,
@@ -105,18 +111,18 @@ chelsa_region <- function(var = c("tmin", "tmax"), region, path,
 }
 
 chelsa_default_base <- function() {
-  "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies"
+  "https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies"
 }
 
 # The 12 monthly files of CHELSA V2.1, for example
-# <base>/1981-2010/tasmin/CHELSA_tasmin_07_1981-2010_V.2.1.tif. Remote bases
+# <base>/tasmin/1981-2010/CHELSA_tasmin_07_1981-2010_V.2.1.tif. Remote bases
 # are read through /vsicurl/; a local directory can be used for tests.
 chelsa_urls <- function(var, period,
                         base = getOption("thermify.chelsa_base",
                                          chelsa_default_base())) {
   tas <- c(tmin = "tasmin", tmax = "tasmax")[[var]]
   base <- sub("/+$", "", base)
-  urls <- sprintf("%s/%s/%s/CHELSA_%s_%02d_%s_V.2.1.tif", base, period, tas,
+  urls <- sprintf("%s/%s/%s/CHELSA_%s_%02d_%s_V.2.1.tif", base, tas, period,
                   tas, 1:12, period)
   if (grepl("^https?://", base)) urls <- paste0("/vsicurl/", urls)
   urls
@@ -133,7 +139,11 @@ chelsa_read_layer <- function(url, e, retries = 4, label = url,
       if (is.null(terra::intersect(terra::ext(r), e))) {
         stop("The region is outside the CHELSA grid.", call. = FALSE)
       }
-      terra::crop(r, e, snap = "out")
+      x <- terra::crop(r, e, snap = "out")
+      # A file that stores only the scale (0.1) gives kelvin; one that also
+      # stores the offset (-273.15) already gives degrees C.
+      if (chelsa_in_kelvin(r)) x <- x - 273.15
+      x
     }, error = function(err) err)
     if (!inherits(out, "error")) return(out)
     if (grepl("outside the CHELSA grid", conditionMessage(out))) stop(out)
@@ -144,6 +154,13 @@ chelsa_read_layer <- function(url, e, retries = 4, label = url,
        sub("^/vsicurl/", "", url), "): ", conditionMessage(last),
        ". The server may be busy, or the file may have moved; see ",
        "?chelsa_region.", call. = FALSE)
+}
+
+# TRUE when the file's stored scale is applied but no offset is stored, so
+# the values read are in kelvin.
+chelsa_in_kelvin <- function(r) {
+  so <- terra::scoff(r)
+  isTRUE(abs(so[1, 2]) < 1e-9 && abs(so[1, 1] - 1) > 1e-9)
 }
 
 # Temperatures must be in degrees C: values far outside -90..60 suggest raw

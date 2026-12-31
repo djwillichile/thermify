@@ -1,27 +1,35 @@
 ## Resubmission
 
-This is a resubmission of a new package. In version 0.6.1 one test failed
-on r-devel-linux-x86_64-debian-gcc: it compared the coordinate reference
-system stored in the `cauquenes` dataset with the definition of EPSG:5360 in
-the installed PROJ database, which differs in recent EPSG versions. The test
-now compares the authority code (EPSG:5360). Package code and results are
-unchanged.
+This is a resubmission of a new package, following the review of
+version 0.6.2 (Leonore Hochhauser, 31 December 2026). Thank you. Changes:
+
+* References in the Description field: every reference is now linked;
+  the one that was not, Richardson et al. (1974), is given with its DOI,
+  <doi:10.21273/HORTSCI.9.4.331>.
+* `\dontrun{}` replaced: the examples of `worldclim_region()`,
+  `worldclim_future_region()` and `chelsa_region()` now use `\donttest{}`.
+  They need internet access, so the download is wrapped in `tryCatch()`
+  and the example returns `NULL` instead of failing when the server cannot
+  be reached. The example of `install_tempify()` installs software (a
+  Python environment), so it is wrapped in `if (interactive())` instead.
+* While testing the examples we found that the CHELSA data moved to a new
+  bucket, with files that store the scale but not the offset;
+  `chelsa_region()` now reads the new location and converts kelvin to
+  degrees C. Results are unchanged.
 
 ## Test environments
 
-Version 0.6.2:
+Version 0.6.3:
 
 * GitHub Actions: Ubuntu (R release and oldrel-1), Windows (R release),
   macOS (R release).
 * win-builder: Windows, R-devel.
-* Local: Ubuntu, R release, `R CMD check --as-cran`.
+* Local: Ubuntu, R release, `R CMD check --as-cran`, with the
+  `\donttest{}` examples and the online tests run against the servers.
 
-Version 0.6.1 (same code; only one test differs):
-
-* R-hub v2: Linux, Windows and macOS, all with R-devel.
-* win-builder: Windows, R-devel and R-release.
-* CRAN incoming pretest: Windows and Debian, R-devel (the test failure on
-  Debian is fixed in 0.6.2).
+Earlier versions with the same code apart from these changes: R-hub v2
+(Linux, Windows and macOS, R-devel), win-builder (R-release) and the CRAN
+incoming pretest (Windows and Debian, R-devel) for 0.6.1 and 0.6.2.
 
 ## R CMD check results
 
@@ -36,10 +44,9 @@ Version 0.6.1 (same code; only one test differs):
 * Network access. `worldclim_monthly()`, `worldclim_region()`,
   `worldclim_future_region()` and `chelsa_region()` download climate data
   (WorldClim 2.1 current climate and downscaled CMIP6 projections, CHELSA
-  V2.1). Their examples are wrapped in `\dontrun{}` because they need a
-  network connection and the remote servers throttle or refuse requests
-  under load, and the tests that read remote data run only when
-  `THERMIFY_ONLINE_TESTS=true`. `worldclim_region()`,
+  V2.1). Their examples are in `\donttest{}` and return `NULL` when the
+  server cannot be reached, and the tests that read remote data run only
+  when `THERMIFY_ONLINE_TESTS=true`. `worldclim_region()`,
   `worldclim_future_region()` and `chelsa_region()` read only the bytes of
   the requested region from the remote files instead of downloading the
   global files, and fail with an informative error when the server cannot
@@ -57,8 +64,8 @@ Version 0.6.1 (same code; only one test differs):
   non-interactive sessions alike. `tempify_available()` does not start
   Python unless one has been configured. Without Python, all computations
   use an equivalent native R engine (results agree to within 1e-13).
-  `install_tempify()` installs software and its example is therefore
-  wrapped in `\dontrun{}`.
+  `install_tempify()` installs software and its example therefore runs
+  only in interactive sessions.
 * Files. Files written by the package go only to the directories given by
   the user (`output_dir`, and `path`, which has no default) or to
   `tempdir()` in examples, tests and vignettes.

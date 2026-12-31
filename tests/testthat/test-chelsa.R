@@ -1,8 +1,8 @@
 # A local CHELSA-like layer: integers in tenths of a kelvin with the scale
 # and offset stored in the file (through a VRT, which carries them).
 local_chelsa <- function(dir, var = "tasmin", period = "1981-2010",
-                         kelvin10 = NULL) {
-  d <- file.path(dir, period, var)
+                         kelvin10 = NULL, offset = -273.15) {
+  d <- file.path(dir, var, period)
   dir.create(d, recursive = TRUE, showWarnings = FALSE)
   for (m in 1:12) {
     raw <- terra::rast(nrows = 12, ncols = 12, xmin = -73, xmax = -72,
@@ -17,7 +17,7 @@ local_chelsa <- function(dir, var = "tasmin", period = "1981-2010",
       '<SRS>EPSG:4326</SRS>',
       '<GeoTransform>-73, %s, 0, -36, 0, -%s</GeoTransform>',
       '<VRTRasterBand dataType="UInt16" band="1">',
-      '<Offset>-273.15</Offset><Scale>0.1</Scale>',
+      '<Offset>', offset, '</Offset><Scale>0.1</Scale>',
       '<SimpleSource><SourceFilename relativeToVRT="1">%s</SourceFilename>',
       '<SourceBand>1</SourceBand></SimpleSource>',
       '</VRTRasterBand></VRTDataset>'), 1 / 12, 1 / 12, basename(tif))
@@ -33,7 +33,7 @@ test_that("CHELSA URLs follow the V2.1 layout", {
                               base = "https://example.org/chelsa/")
   expect_length(u, 12)
   expect_identical(u[7], paste0("/vsicurl/https://example.org/chelsa/",
-                                "1981-2010/tasmax/",
+                                "tasmax/1981-2010/",
                                 "CHELSA_tasmax_07_1981-2010_V.2.1.tif"))
   expect_false(any(startsWith(thermify:::chelsa_urls("tmin", "1981-2010",
                                                      base = "/data"),
@@ -55,6 +55,19 @@ test_that("chelsa_region() applies the stored scale once and caches", {
   expect_length(attr(r, "source"), 12)
   expect_identical(attr(chelsa_region("tmin", c(-72.8, -72.3, -36.8, -36.2),
                                       path = out), "source"), "cache")
+})
+
+test_that("files that store only the scale are converted from kelvin", {
+  # The copies published since December 2026 store the scale (0.1) but no
+  # offset, so terra returns kelvin.
+  src <- withr::local_tempdir()
+  local_chelsa(src, offset = 0)
+  withr::local_options(thermify.chelsa_base = src)
+  r <- chelsa_region("tmin", c(-72.8, -72.3, -36.8, -36.2),
+                     path = withr::local_tempdir())
+  v <- terra::values(r)
+  expect_true(all(v > 0 & v < 15))
+  expect_equal(mean(v[, 7]), 7 + mean(seq_len(144) / 100), tolerance = 0.1)
 })
 
 test_that("chelsa_region() masks with polygons", {

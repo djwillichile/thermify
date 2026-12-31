@@ -1,4 +1,20 @@
-# thermify (development version)
+# thermify 0.6.3
+
+Resubmission to CRAN, following the review of 0.6.2. Computed results are
+unchanged.
+
+* `chelsa_region()` reads CHELSA V2.1 from its new location
+  (`https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies`,
+  with the variable before the period in the path); the previous bucket now
+  refuses requests. The new files store the scale but not the offset, so
+  their values are read in kelvin and converted to degrees C; files that
+  store both are still read directly.
+* The examples of `worldclim_region()`, `worldclim_future_region()` and
+  `chelsa_region()` use `\donttest{}` instead of `\dontrun{}` and return
+  `NULL` when the server cannot be reached; the example of
+  `install_tempify()` runs only in interactive sessions.
+* The reference of the Utah model in `DESCRIPTION` (Richardson et al., 1974)
+  is linked by its DOI.
 
 # thermify 0.6.2
 

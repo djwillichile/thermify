@@ -65,13 +65,19 @@ Not every model provides every scenario; a missing combination gives an
 informative error.
 }
 \examples{
-\dontrun{
+\donttest{
+# Needs internet access; returns NULL if the WorldClim server cannot be
+# reached.
 prov <- cauquenes_boundary("provincia")
-now <- worldclim_region("tmin", prov, path = tempdir())
-fut <- worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
-                               ssp = "245", period = "2041-2060",
-                               path = tempdir())
-fut - now   # projected change of this model, degrees C
+now <- tryCatch(worldclim_region("tmin", prov, path = tempdir()),
+                error = function(e) NULL)
+fut <- tryCatch(worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
+                                        ssp = "245", period = "2041-2060",
+                                        path = tempdir()),
+                error = function(e) NULL)
+if (!is.null(now) && !is.null(fut)) {
+  fut - now   # projected change of this model, degrees C
+}
 }
 }
 \references{

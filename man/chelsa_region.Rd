@@ -54,11 +54,13 @@ calls.
 \section{Units}{
 
 CHELSA stores temperature as integers in tenths of a kelvin, with the
-scale (0.1) and offset (-273.15) written in each file. terra applies them
-when reading, so the values returned are already in degrees C and must
-not be converted again (converting twice gives values near -271 degrees
-C). The function checks that the values are in a plausible range for
-degrees C and stops otherwise.
+scale (0.1) written in each file; terra applies it when reading. Files
+that also store the offset (-273.15) are read directly in degrees C;
+files that store only the scale, as the copies published since December
+2026 do, are read in kelvin and converted. The values returned are in
+degrees C and must not be converted again (converting twice gives values
+near -271 degrees C). The function checks that the values are in a
+plausible range for degrees C and stops otherwise.
 }
 
 \section{Server}{
@@ -68,8 +70,10 @@ and its paths have changed between releases. Each monthly layer is read
 with up to \code{retries} attempts and increasing pauses; a layer that still
 fails stops the function with a message naming it. If the files move,
 set \code{options(thermify.chelsa_base = "<new base URL>")}, where the base
-URL is the part before \verb{/<period>/<variable>/} (see the value of the
-\code{"source"} attribute for the current one).
+URL is the part before \verb{/<variable>/<period>/} (see the value of the
+\code{"source"} attribute for the current one). The files moved to
+\verb{https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies}
+in December 2026.
 }
 
 \section{Terms of use}{
@@ -82,13 +86,15 @@ dataset (Karger et al. 2021) when you use it; see
 }
 
 \examples{
-\dontrun{
+\donttest{
+# Needs internet access; returns NULL if the CHELSA server cannot be
+# reached.
 prov <- cauquenes_boundary("provincia")
-tmin <- chelsa_region("tmin", prov, path = tempdir())
-tmax <- chelsa_region("tmax", prov, path = tempdir())
-check_monthly_climate(tmin, tmax)
-maps <- thermify_rast(tmin, tmax, output_dir = tempdir(),
-                      indices = c("gdd", "cp"), progress = FALSE)
+tmin <- tryCatch(chelsa_region("tmin", prov, path = tempdir()),
+                 error = function(e) NULL)
+if (!is.null(tmin)) {
+  tmin
+}
 }
 }
 \references{

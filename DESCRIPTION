@@ -1,6 +1,6 @@
 Package: thermify
 Title: Efficient Agroclimatic Thermal Indices
-Version: 0.6.2.9000
+Version: 0.6.3
 Authors@R: person("Guillermo", "Fuentes-Jaque", role = c("aut", "cre"),
     email = "guillermo.f1990@gmail.com",
     comment = c(ORCID = "0000-0002-7864-4899"))
@@ -8,8 +8,9 @@ Description: Computes growing degree-days (average, single and double sine,
     single and double triangle methods with horizontal, vertical and
     intermediate cutoffs; Allen (1976) <doi:10.1093/ee/5.3.388>),
     degree-hours, chilling hours, Utah model chill units (Richardson et al.
-    1974) and Dynamic model chill portions (Fishman et al. (1987)
-    <doi:10.1016/S0022-5193(87)80237-0>) from daily or hourly temperatures.
+    (1974) <doi:10.21273/HORTSCI.9.4.331>) and Dynamic model chill portions
+    (Fishman et al. (1987) <doi:10.1016/S0022-5193(87)80237-0>) from daily or
+    hourly temperatures.
     Monthly climatologies such as 'WorldClim' 2.1 (Fick and Hijmans (2017)
     <doi:10.1002/joc.5086>) can be densified to daily values with a
     mean-preserving interpolation, natively or through the 'tempify' 'Python'

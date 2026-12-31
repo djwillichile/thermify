@@ -96,16 +96,21 @@ for CHELSA V2.1.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
+# Needs internet access; returns NULL if the WorldClim server cannot be
+# reached.
 win <- study_window(-72.3225, -35.9671, size_km = 20)
-tmin <- worldclim_region("tmin", win, path = tempdir())
+tmin <- tryCatch(worldclim_region("tmin", win, path = tempdir()),
+                 error = function(e) NULL)
 
 # Mask with a polygon: the Cauquenes commune boundary (DPA 2023),
 # distributed with the package
 comuna <- cauquenes_boundary("comuna")
-tmax <- worldclim_region("tmax", comuna, path = tempdir(), mask = TRUE)
+tmax <- tryCatch(worldclim_region("tmax", comuna, path = tempdir(),
+                                  mask = TRUE),
+                 error = function(e) NULL)
 
 # Any polygon layer works, for example your own GeoPackage:
 # zona <- vect("path/to/area.gpkg")
-} # }
+# }
 ```

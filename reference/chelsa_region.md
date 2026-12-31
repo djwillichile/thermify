@@ -74,11 +74,13 @@ Attribute `"source"` lists the remote files read (or `"cache"`).
 ## Units
 
 CHELSA stores temperature as integers in tenths of a kelvin, with the
-scale (0.1) and offset (-273.15) written in each file. terra applies
-them when reading, so the values returned are already in degrees C and
-must not be converted again (converting twice gives values near -271
-degrees C). The function checks that the values are in a plausible range
-for degrees C and stops otherwise.
+scale (0.1) written in each file; terra applies it when reading. Files
+that also store the offset (-273.15) are read directly in degrees C;
+files that store only the scale, as the copies published since December
+2026 do, are read in kelvin and converted. The values returned are in
+degrees C and must not be converted again (converting twice gives values
+near -271 degrees C). The function checks that the values are in a
+plausible range for degrees C and stops otherwise.
 
 ## Server
 
@@ -87,8 +89,10 @@ and its paths have changed between releases. Each monthly layer is read
 with up to `retries` attempts and increasing pauses; a layer that still
 fails stops the function with a message naming it. If the files move,
 set `options(thermify.chelsa_base = "<new base URL>")`, where the base
-URL is the part before `/<period>/<variable>/` (see the value of the
-`"source"` attribute for the current one).
+URL is the part before `/<variable>/<period>/` (see the value of the
+`"source"` attribute for the current one). The files moved to
+`https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies`
+in December 2026.
 
 ## Terms of use
 
@@ -121,12 +125,23 @@ areas (Version 2.1). EnviDat.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
+# Needs internet access; returns NULL if the CHELSA server cannot be
+# reached.
 prov <- cauquenes_boundary("provincia")
-tmin <- chelsa_region("tmin", prov, path = tempdir())
-tmax <- chelsa_region("tmax", prov, path = tempdir())
-check_monthly_climate(tmin, tmax)
-maps <- thermify_rast(tmin, tmax, output_dir = tempdir(),
-                      indices = c("gdd", "cp"), progress = FALSE)
-} # }
+tmin <- tryCatch(chelsa_region("tmin", prov, path = tempdir()),
+                 error = function(e) NULL)
+if (!is.null(tmin)) {
+  tmin
+}
+#> class       : SpatRaster
+#> size        : 88, 98, 12  (nrow, ncol, nlyr)
+#> resolution  : 0.008333333, 0.008333333  (x, y)
+#> extent      : -72.79181, -71.97514, -36.26681, -35.53347  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326)
+#> source      : CHELSA_V2.1_tmin_1981-2010_region_29b78fc1.tif
+#> names       :   m01,   m02,   m03,   m04,   m05,   m06, ...
+#> min values  : 10.95, 10.95,  9.75,  7.45,  5.55,  3.95, ...
+#> max values  : 14.05, 14.05, 13.45, 12.05, 10.95, 10.25, ...
+# }
 ```

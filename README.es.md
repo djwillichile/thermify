@@ -24,7 +24,7 @@ Chile, calculados por thermify a partir de WorldClim
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.6.2")
+remotes::install_github("djwillichile/thermify@v0.6.3")
 ```
 
 Si usas thermify en tu trabajo, por favor [cítalo](#cita).
@@ -56,7 +56,7 @@ WorldClim después de una densificación temporal que conserva las medias.
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.6.2")   # release
+remotes::install_github("djwillichile/thermify@v0.6.3")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 

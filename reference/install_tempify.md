@@ -76,10 +76,12 @@ Installing from GitHub needs `git` on the system path.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-install_tempify()
-# restart R, then
-library(thermify)
-tempify_available()
-} # }
+# Installs software, so it only runs when asked for in an interactive
+# session.
+if (interactive()) {
+  install_tempify()
+  # restart R, then
+  library(thermify)
+  tempify_available()
+}
 ```

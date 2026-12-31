@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">thermify</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,8 +51,13 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="thermify-development-version">thermify (development version)<a class="anchor" aria-label="anchor" href="#thermify-development-version"></a></h2>
-</div>
+<h2 class="pkg-version" data-toc-text="0.6.3" id="thermify-063">thermify 0.6.3<a class="anchor" aria-label="anchor" href="#thermify-063"></a></h2>
+<p>Resubmission to CRAN, following the review of 0.6.2. Computed results are unchanged.</p>
+<ul><li>
+<code><a href="../reference/chelsa_region.html">chelsa_region()</a></code> reads CHELSA V2.1 from its new location (<code>https://zhc-c.s3.cloud.switch.ch/chelsa02/chelsa/global/climatologies</code>, with the variable before the period in the path); the previous bucket now refuses requests. The new files store the scale but not the offset, so their values are read in kelvin and converted to degrees C; files that store both are still read directly.</li>
+<li>The examples of <code><a href="../reference/worldclim_region.html">worldclim_region()</a></code>, <code><a href="../reference/worldclim_future_region.html">worldclim_future_region()</a></code> and <code><a href="../reference/chelsa_region.html">chelsa_region()</a></code> use <code>\donttest{}</code> instead of <code>\dontrun{}</code> and return <code>NULL</code> when the server cannot be reached; the example of <code><a href="../reference/install_tempify.html">install_tempify()</a></code> runs only in interactive sessions.</li>
+<li>The reference of the Utah model in <code>DESCRIPTION</code> (Richardson et al., 1974) is linked by its DOI.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.2" id="thermify-062">thermify 0.6.2<a class="anchor" aria-label="anchor" href="#thermify-062"></a></h2>
 <p>Resubmission to CRAN. Computed results are unchanged. Archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24758046" class="external-link uri">https://doi.org/10.5281/zenodo.24758046</a>.</p>

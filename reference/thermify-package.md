@@ -5,7 +5,9 @@ and double triangle methods with horizontal, vertical and intermediate
 cutoffs; Allen (1976)
 [doi:10.1093/ee/5.3.388](https://doi.org/10.1093/ee/5.3.388) ),
 degree-hours, chilling hours, Utah model chill units (Richardson et al.
-1974) and Dynamic model chill portions (Fishman et al. (1987)
+(1974)
+[doi:10.21273/HORTSCI.9.4.331](https://doi.org/10.21273/HORTSCI.9.4.331)
+) and Dynamic model chill portions (Fishman et al. (1987)
 [doi:10.1016/S0022-5193(87)80237-0](https://doi.org/10.1016/S0022-5193%2887%2980237-0)
 ) from daily or hourly temperatures. Monthly climatologies such as
 'WorldClim' 2.1 (Fick and Hijmans (2017)

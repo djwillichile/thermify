@@ -12,7 +12,7 @@ Cauquenes, Chile, computed by thermify from WorldClim
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.6.2")
+remotes::install_github("djwillichile/thermify@v0.6.3")
 ```
 
 If you use thermify in your work, please [cite it](#citation).
@@ -44,7 +44,7 @@ after a mean-preserving temporal densification.
 
 ``` r
 
-remotes::install_github("djwillichile/thermify@v0.6.2")   # release
+remotes::install_github("djwillichile/thermify@v0.6.3")   # release
 remotes::install_github("djwillichile/thermify")          # development
 ```
 

@@ -105,12 +105,28 @@ for the 1970-2000 baseline.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
+# Needs internet access; returns NULL if the WorldClim server cannot be
+# reached.
 prov <- cauquenes_boundary("provincia")
-now <- worldclim_region("tmin", prov, path = tempdir())
-fut <- worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
-                               ssp = "245", period = "2041-2060",
-                               path = tempdir())
-fut - now   # projected change of this model, degrees C
-} # }
+now <- tryCatch(worldclim_region("tmin", prov, path = tempdir()),
+                error = function(e) NULL)
+fut <- tryCatch(worldclim_future_region("tmin", prov, gcm = "MPI-ESM1-2-HR",
+                                        ssp = "245", period = "2041-2060",
+                                        path = tempdir()),
+                error = function(e) NULL)
+if (!is.null(now) && !is.null(fut)) {
+  fut - now   # projected change of this model, degrees C
+}
+#> class       : SpatRaster
+#> size        : 88, 98, 12  (nrow, ncol, nlyr)
+#> resolution  : 0.008333333, 0.008333333  (x, y)
+#> extent      : -72.79167, -71.975, -36.26667, -35.53333  (xmin, xmax, ymin, ymax)
+#> coord. ref. : lon/lat WGS 84 (EPSG:4326)
+#> source(s)   : memory
+#> varname     : wc2.1_30s_tmin_MPI-ESM1-2-HR_ssp245_2041-2060_region_22225b72
+#> names       :      m01, m02, m03, m04, m05, m06, ...
+#> min values  :      0.7,   1,   1, 0.9,   1, 0.5, ...
+#> max values  : 0.900001, 1.3, 1.3, 1.3, 1.3, 0.6, ...
+# }
 ```
